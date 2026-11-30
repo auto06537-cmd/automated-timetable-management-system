@@ -85,3 +85,23 @@
 - `npm run check` ผ่าน 149/149 และ production build ผ่าน HTTP ทดสอบด้วยบัญชี Owner เดียว นำเข้าและยืนยันห้อง จัดตาราง บันทึกร่าง และเผยแพร่สำเร็จ ส่วน Viewer ถูกปฏิเสธในขั้นนำเข้าและจัดตาราง
 - `docker compose -f docker-compose.staging.yml config --quiet` ผ่านด้วยค่าจำลอง ยังต้องทดสอบการ build image การรัน container และความคงอยู่ของ volume ในระบบที่ Docker Engine พร้อม
 - ทดสอบคำสั่ง preflight จากชุดรวมแล้ว ตรวจหน้า login และการจำกัดสิทธิ์ฉบับเผยแพร่ผ่าน ส่วน Google และฟอร์มสมัครถูกแจ้งว่ายังไม่พร้อมเมื่อไม่มีค่าตั้งต้นบริการจริง
+
+---
+
+## 4. ผลตรวจรับรอบวันที่ 30 พฤศจิกายน 2569 บน `codex/setup-development` @ `a330c55`
+
+- **Commit ที่ใช้ตรวจรับ:** `a330c55` (`codex/setup-development`) ใน worktree แยก (`codex/staging-https-acceptance`)
+- **URL Staging จริง (HTTPS):** **ยังไม่มีโฮสต์ทดสอบที่ได้รับอนุญาต** (ไม่พบ CLI โฮสต์ที่ผูกสิทธิ์ไว้และ `.env.local` ยังไม่มีค่า Google OAuth / Mail Provider จริง)
+- **Production Build:** `npx prisma generate && npm run build` ผ่านสมบูรณ์
+
+### 4.1 ผลตรวจแต่ละขั้น (แยกผลบนฐานจำลองออกจากส่วนที่ยังไม่ได้ทดสอบ)
+
+| ขั้นการตรวจรับ | สถานะ | หลักฐาน / ข้อจำกัด |
+| --- | --- | --- |
+| **1. Docker Engine + Build/Run Container + Volume รีสตาร์ต** | **ติดสภาพแวดล้อมเครื่อง (ยังไม่ได้ทดสอบ Container)** | `docker compose -f docker-compose.staging.yml config --quiet` ผ่าน (`exit 0`) แต่เมื่อพยายามเริ่ม Docker Desktop บนเครื่อง Windows นี้ได้ผล `Error response from daemon: Docker Desktop is unable to start` จึงยังไม่ได้ build image, รัน container และทดสอบ volume รีสตาร์ตบน Docker |
+| **2. Staging Preflight (`scripts/staging-preflight.cjs`)** | **ผ่านเฉพาะส่วนจำลอง (`--allow-local`)** | รัน `node scripts/staging-preflight.cjs http://127.0.0.1:3112 --allow-local` (ตั้ง mock mail webhook, ไม่ตั้ง Google OAuth) → `PASS` หน้าเข้าสู่ระบบ (`200`), `PASS` หน้าสมัครอีเมลพบฟอร์ม, `PASS` หน้าอ่านตารางเผยแพร่ปฏิเสธก่อนล็อกอิน (`401`), `FAIL` Google Sign-In (`503` ตามคาดเพราะยังไม่มี OAuth จริง) — รอทดสอบกับ `https://<staging-host>` จริง |
+| **3. สมัครด้วยอีเมล + ตั้งรหัสผ่าน + ออก/เข้ากลับ + ปฏิเสธลิงก์ซ้ำ** | **ผ่านบนฐานจำลอง (mock webhook 202 — ยังไม่ใช่อีเมลกล่องจริง)** | `POST /api/auth/register` (`202`) → mock webhook รับลิงก์ `/verify-email?token=...` → เปิดหน้าตั้งรหัสผ่านใน Chrome จริง → ตั้งรหัสผ่าน (`200`) → เข้า `/api/workspaces` (`200`) → ออก (`401`) → เข้ากลับด้วย `/api/auth/email-login` (`200`) → ใช้ลิงก์เดิมซ้ำถูกปฏิเสธ **`409`** |
+| **4. เส้นทางบัญชี Owner เดียว (Chrome จริง): นำเข้า Excel → จัดตาราง → ย้ายคาบร่วม → เผยแพร่** | **ผ่าน (ฐาน QA จำลอง + Chrome จริง)** | บัญชี Owner เดียว (`user_session`) อัปโหลด `subjects-shared.xlsx` (`COM101`, วิชาสามัญ) ใน `/import` → พรีวิว → ยืนยันนำเข้า → จัดตารางแบบจับคู่ (`ปวช.1/1` + `ปวช.1/2` เรียนร่วมกัน) และเห็นใน `/schedules` → ย้ายคาบร่วมผ่าน `replan/preview` + `replan/confirm` ไปยังวันจันทร์ คาบ 1 → บันทึกร่างและเผยแพร่ฉบับ `v2` สำเร็จ (`200`) |
+| **5. บัญชีครูตรวจตาราง + ดาวน์โหลด Excel + PDF ภาษาไทย (Chrome จริง)** | **ผ่าน (ฐาน QA จำลอง + Chrome จริง)** | เปิด `/published-timetable` เห็นเฉพาะคาบสอนร่วม `COM101` ของตน (ไม่เห็น `DEP102` ของครูอื่น), ขอตารางทั้งชุดงาน/ของครูอื่นได้ **`403`**, ดาวน์โหลด Excel ได้ **1** แถวคาบร่วมที่ระบุทั้ง `ปวช.1/1` และ `ปวช.1/2` ตรงฉบับ, และพิมพ์ PDF ภาษาไทยผ่าน Chrome ได้ไฟล์ `%PDF-` สมบูรณ์ (`82,914 bytes`) |
+| **6. คงฉบับเผยแพร่หลังรีสตาร์ตบริการ + ซ้อมกู้สำเนาลงไฟล์ QA ใหม่** | **ผ่าน (ฐาน QA จำลอง — ไม่ใช่ Docker Volume)** | รีสตาร์ต `next start` บนฐาน QA เดิม → ครูยังเปิดอ่านฉบับ `v2` ได้ (`200`); สำรองด้วย `VACUUM INTO` (`21.96 ms`) → กู้ลงไฟล์ QA ใหม่ (`1.52 ms`) → `PRAGMA integrity_check = ok`, `foreign_key_check = 0` → เปิด `next start` ชี้ไฟล์ที่กู้แล้วครูอ่านฉบับ `v2` ได้ครบ (`200`) |
+| **7. สมัครด้วยอีเมลเข้ากล่องจริง / Google Sign-In บัญชีจริง / Deploy โฮสต์ HTTPS จริง** | **ยังไม่ได้ทดสอบ** | รอโฮสต์ HTTPS Staging ที่อนุมัติ, ค่า Google OAuth จริง, Mail Provider จริง และกล่องอีเมล QA จริง (ดูรายการเดียวที่เจ้าของต้องอนุมัติในหัวข้อ 2 ด้านบน) |
