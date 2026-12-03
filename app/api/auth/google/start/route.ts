@@ -17,6 +17,7 @@ const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
 // ตรวจ config และ next URL, สร้าง OIDC state/nonce/PKCE cookie แล้ว redirect ไป Google Sign-In
 export async function GET(req: NextRequest) {
+  // เตรียม OIDC state และ cookie ก่อนเปลี่ยนเส้นทางไป Google.
   const config = getGoogleOidcConfig();
   if (!config) {
     return NextResponse.json(

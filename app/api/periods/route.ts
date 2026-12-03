@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายการคาบเรียนและเวลาเรียงตามลำดับคาบ
 export async function GET(req: NextRequest) {
+  // อ่านหรือปรับช่วงเวลาคาบเรียนของ workspace.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

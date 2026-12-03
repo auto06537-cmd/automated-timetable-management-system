@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 // รวมข้อมูลตารางและความคืบหน้าตามชั้นปีสำหรับหน้าภาพรวม
 export async function GET(req: NextRequest) {
+  // รวมข้อมูลรายชั้นปีเพื่อให้หน้าภาพรวมแสดงตารางและข้อกำหนด.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

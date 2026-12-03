@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 // ตรวจตารางปัจจุบันกับข้อกำหนด แล้วส่งรายการปัญหาและผลสรุปกลับ
 export async function GET(req: NextRequest) {
+  // รวบรวมตารางและกฎปัจจุบันก่อนตรวจข้อขัดแย้ง.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

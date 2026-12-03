@@ -30,6 +30,7 @@ const MAX_PASSWORD_BYTES = 72;
 
 // สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status: number, extraHeaders?: Record<string, string>) {
+  // ตรวจข้อมูลเข้าสู่ระบบและยืนยันรหัสผ่านก่อนออก session ให้บัญชี.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 }
 

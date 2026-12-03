@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 // สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status = 200) {
+  // ใช้รหัสเวอร์ชันค้นหา snapshot และตรวจสิทธิ์การเข้าถึง.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 

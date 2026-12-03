@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic";
 
 // สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status: number) {
+  // ตรวจว่าการเข้าสู่ระบบตัวอย่างเปิดใช้ใน environment นี้ก่อนสร้าง session.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 

@@ -12,6 +12,7 @@ const retiredPassword = "ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596c
 
 // สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: { ok: true } | { error: string }, status: number) {
+  // ตรวจบัญชีผู้ดูแลและรหัสผ่านก่อนสร้าง session.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 

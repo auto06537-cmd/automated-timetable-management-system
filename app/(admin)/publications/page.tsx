@@ -6,6 +6,7 @@ import { getAuthenticatedSession } from "@/lib/workspace-session";
 
 // โหลดรายการเผยแพร่และประวัติเวอร์ชันสำหรับผู้ดูแล workspace
 export default async function PublicationsPage() {
+  // โหลดข้อมูลฉบับร่างและสถานะเผยแพร่เพื่อเตรียมหน้าจัดการ.
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");
   if (!session.active) redirect("/workspaces");

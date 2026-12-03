@@ -3,6 +3,7 @@ import { isObject, positiveInt } from "../schedules/data";
 
 // ตรวจและจัดรูปแบบข้อมูลวิชาที่รับจากคำขอ API
 export function subjectInput(body: unknown, current?: { isCommon: boolean; pairedMode: string | null; subjectType?: string }) {
+  // ตรวจและแปลงข้อมูลวิชาที่รับจากแบบฟอร์มหรือไฟล์นำเข้า.
   if (!isObject(body)) return;
   const { code, name, pairedMode } = body;
   const subjectType = body.subjectType === undefined ? current?.subjectType ?? "REGULAR" : body.subjectType;

@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายชื่อครูและข้อมูลประกอบสำหรับจัดการผู้สอน
 export async function GET(req: NextRequest) {
+  // อ่านหรือสร้างข้อมูลครูใน workspace ปัจจุบัน.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

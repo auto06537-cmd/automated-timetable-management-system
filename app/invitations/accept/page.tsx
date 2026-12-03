@@ -12,6 +12,7 @@ export default async function AcceptInvitationPage({
 }: {
   searchParams?: { token?: string };
 }) {
+  // อ่าน token คำเชิญและเตรียมข้อมูลที่ต้องใช้ก่อนตอบรับ.
   const token = typeof searchParams?.token === "string" ? searchParams.token.trim() : "";
   const session = await getAuthenticatedSession({ cookies: cookies() });
   let userEmail: string | null = null;

@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // ตรวจและแก้ไขข้อมูลครูที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  // ใช้รหัสครูเพื่ออ่าน แก้ไข หรือลบข้อมูลที่เกี่ยวข้อง.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

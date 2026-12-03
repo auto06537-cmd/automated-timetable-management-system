@@ -6,6 +6,7 @@ import { isObject, positiveInt } from "../../schedules/data";
 
 // ตรวจและแก้ไขข้อมูลห้องเรียนที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  // ตรวจรหัสห้องและรายการใช้งานก่อนเปลี่ยนข้อมูลห้อง.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

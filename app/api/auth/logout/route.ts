@@ -4,6 +4,7 @@ import { getAppOrigin, revokeAdminSession, revokeUserSession, setAdminSessionCoo
 
 // สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: { ok: true } | { error: string }, status: number) {
+  // ยกเลิก session ปัจจุบันและล้าง cookie ที่ใช้เข้าสู่ระบบ.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 

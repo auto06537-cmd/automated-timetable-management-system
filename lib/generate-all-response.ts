@@ -23,6 +23,7 @@ export interface GenerateAllView {
 
 // ตรวจว่าค่าที่รับมาเป็น object ที่ใช้ตรวจ property ต่อได้.
 function isRecord(value: unknown): value is Record<string, unknown> {
+  // แปลง payload และ HTTP status เป็นผลลัพธ์ที่หน้าจอใช้แสดง.
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 

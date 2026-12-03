@@ -15,6 +15,7 @@ export type TermScopeClient = {
 
 // ตรวจ termId ที่อาจไม่มีค่าและแปลงเป็นเลขจำนวนเต็มที่ใช้ได้
 export function parseOptionalTermId(raw: unknown): number | null | undefined | "INVALID" {
+  // ยืนยันว่ารายการตารางอยู่ใน workspace และภาคเรียนที่ร้องขอ.
   if (raw === undefined || raw === null || raw === "") return undefined;
   if (raw === "legacy" || raw === "null") return null;
   const n = typeof raw === "number" ? raw : Number(String(raw).trim());

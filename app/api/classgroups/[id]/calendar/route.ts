@@ -7,6 +7,7 @@ import { positiveInt } from "@/app/api/schedules/data";
 
 // บันทึกกฎปฏิทินของกลุ่มเรียน เช่น วันที่ปิดเรียนและรูปแบบฝึกงาน
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  // อ่านและตรวจวันปิดเรียนกับวันหยุดของกลุ่มที่ระบุ.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const id = positiveInt(params.id);

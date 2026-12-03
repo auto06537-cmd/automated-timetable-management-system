@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 // เพิ่มคาบไม่ว่างของครู
 // ตรวจและเพิ่มช่วงเวลาที่ครูไม่สะดวกสอน
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+  // ตรวจช่วงเวลาที่ครูไม่ว่างก่อนบันทึกลงฐานข้อมูล.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

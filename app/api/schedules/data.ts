@@ -1,6 +1,7 @@
 // ตัวช่วยตรวจและจัดรูปแบบข้อมูลตารางเรียนที่ API ส่งให้หน้าเว็บ.
 // แปลงค่าเป็นจำนวนเต็มบวกหรือคืนค่าไม่สำเร็จเมื่อข้อมูลไม่ถูกต้อง
 export function positiveInt(value: unknown) {
+  // รวมข้อมูลหลักที่หน้าจอใช้แสดงและแก้ไขตารางเรียน.
   if (typeof value !== "number" && (typeof value !== "string" || !/^\d+$/.test(value))) return undefined;
   const number = Number(value);
   return Number.isInteger(number) && number > 0 && number <= 2147483647 ? number : undefined;

@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายการคาบในตารางตาม workspace, ภาคเรียน และตัวกรองที่ส่งมา
 export async function GET(req: NextRequest) {
+  // ค้นหาตารางตามกลุ่มหรือภาคเรียนที่ผู้ใช้กำลังทำงาน.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 
 // วางโครงหน้าส่วนผู้ดูแลและแสดงแถบนำทางร่วมกัน
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  // ยืนยันสิทธิ์ผู้ใช้ก่อนแสดงส่วนจัดการระบบ.
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");
 

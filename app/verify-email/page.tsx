@@ -9,6 +9,7 @@ export default function VerifyEmailPage({
 }: {
   searchParams?: { token?: string };
 }) {
+  // อ่าน token ยืนยันอีเมลและแสดงผลการยืนยันบัญชี.
   const token = typeof searchParams?.token === "string" ? searchParams.token.trim() : "";
 
   return (

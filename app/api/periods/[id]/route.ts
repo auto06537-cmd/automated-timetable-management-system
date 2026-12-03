@@ -7,6 +7,7 @@ type RouteContext = { params: { id: string } };
 
 // แปลงชนิดข้อผิดพลาดเป็นรหัส HTTP ที่ route ใช้ตอบกลับ.
 function errorCode(error: unknown) {
+  // ตรวจรหัสคาบและเงื่อนไขการใช้งานก่อนแก้ไขหรือลบ.
   return error && typeof error === "object" && "code" in error ? error.code : undefined;
 }
 

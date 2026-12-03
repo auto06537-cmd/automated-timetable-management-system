@@ -7,6 +7,7 @@ import { subjectInput, subjectYearsInput } from "../input";
 
 // ตรวจและปรับปรุงข้อมูลวิชาที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  // ใช้รหัสวิชาจาก URL เพื่อตรวจและเปลี่ยนข้อมูลวิชา.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

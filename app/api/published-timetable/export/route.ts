@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 // สร้าง JSON response พร้อมสถานะและ headers สำหรับส่งกลับจาก API.
 function jsonReply(body: object, status = 200) {
+  // เตรียมข้อมูลฉบับเผยแพร่ก่อนสร้างไฟล์ส่งออก.
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 

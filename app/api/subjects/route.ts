@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายชื่อวิชาและข้อมูลที่หน้าจัดการวิชาต้องใช้
 export async function GET(req: NextRequest) {
+  // อ่านหรือสร้างรายวิชาในขอบเขต workspace ปัจจุบัน.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

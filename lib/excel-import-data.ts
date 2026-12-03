@@ -8,6 +8,7 @@ type Fields = Record<string, string>;
 
 // ตรวจข้อมูลนำเข้าเทียบกับข้อมูลใน workspace และรายงานรายการผิดพลาด
 export async function inspectImport(tx: WorkspaceQueries, type: ImportType, rows: ImportRow[]) {
+  // แปลงแถวจาก workbook ให้เป็นข้อมูลที่ระบบตรวจและนำเข้าได้.
   const keyColumn = importKey(type);
   const keys = rows.map(({ values }) => values[keyColumn]);
   const prior = new Map<string, Fields>();

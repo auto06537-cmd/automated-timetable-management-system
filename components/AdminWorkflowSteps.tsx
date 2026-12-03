@@ -15,6 +15,7 @@ export type WorkflowStepKey = (typeof WORKFLOW_STEPS)[number]["key"];
 
 // แสดงลำดับขั้นตอนการตั้งค่าระบบสำหรับผู้ดูแล
 export default function AdminWorkflowSteps({ current }: { current: WorkflowStepKey }) {
+  // จัดลำดับขั้นตอนที่ผู้ดูแลใช้เตรียมและเผยแพร่ตาราง.
   const currentIndex = WORKFLOW_STEPS.findIndex(item => item.key === current);
 
   return (

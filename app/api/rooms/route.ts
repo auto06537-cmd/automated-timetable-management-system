@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายชื่อห้องเรียนของ workspace สำหรับหน้าจัดการและจัดตาราง
 export async function GET(req: NextRequest) {
+  // อ่านหรือสร้างรายการห้องเรียนภายใน workspace.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

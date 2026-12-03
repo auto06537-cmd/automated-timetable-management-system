@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // ตรวจและแก้ไขข้อมูลพื้นฐานของกลุ่มเรียนที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  // ใช้รหัสกลุ่มจาก URL เพื่ออ่านหรือแก้ไขข้อมูลกลุ่มเรียน.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

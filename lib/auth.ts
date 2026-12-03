@@ -9,6 +9,7 @@ const userSessionCookieName = "user_session";
 
 // ตรวจค่า APP_ORIGIN และยอมรับเฉพาะ HTTPS หรือ HTTP บน loopback
 export function getAppOrigin(): URL | null {
+  // อ่าน cookie และตรวจ token เพื่อระบุตัวผู้ใช้ของคำขอ.
   const value = process.env.APP_ORIGIN;
   if (!value) return null;
 

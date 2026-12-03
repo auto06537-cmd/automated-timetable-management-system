@@ -11,6 +11,7 @@ export default function RegisterPage({
 }: {
   searchParams?: { next?: string };
 }) {
+  // เตรียมหน้าสมัครบัญชีและส่งข้อมูลยืนยันอีเมล.
   const googleEnabled = Boolean(
     process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim(),
   );

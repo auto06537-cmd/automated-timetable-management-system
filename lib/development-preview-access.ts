@@ -4,5 +4,6 @@ export function isDevelopmentPreviewEnabled(
   nodeEnv: string | undefined,
   enabledFlag: string | undefined,
 ): boolean {
+  // จำกัดการเข้าถึง preview ตามค่าที่ตั้งไว้ใน environment.
   return nodeEnv === "development" && enabledFlag === "true";
 }

@@ -9,6 +9,7 @@ import { isObject, positiveInt, scheduleForGroup, scheduleInclude, scheduleOrder
 
 // API สร้างตารางของกลุ่มที่ระบุ: ตรวจสิทธิ์และคำขอ แล้วเรียกตัวจัดตารางและบันทึกผลเมื่อจัดครบ
 export async function POST(req: NextRequest) {
+  // โหลดขอบเขต workspace และข้อกำหนดก่อนเรียกตัวจัดตาราง.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

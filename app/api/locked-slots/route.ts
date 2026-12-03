@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านคาบที่ถูกล็อกสำหรับกลุ่มเรียนและภาคเรียนปัจจุบัน
 export async function GET(req: NextRequest) {
+  // ตรวจคาบที่ต้องล็อกไว้ก่อนบันทึกลง workspace.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

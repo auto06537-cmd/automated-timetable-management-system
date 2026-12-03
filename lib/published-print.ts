@@ -32,6 +32,7 @@ const DAY_NAMES = ["", "จันทร์", "อังคาร", "พุธ", 
 
 // แปลงวันที่เป็นชื่อวันภาษาไทยสำหรับเอกสารพิมพ์
 export function thaiWeekday(dayOfWeek: number): string {
+  // จัดข้อมูล snapshot ที่เผยแพร่ให้อยู่ในรูปแบบพร้อมพิมพ์.
   return DAY_NAMES[dayOfWeek] ? `วัน${DAY_NAMES[dayOfWeek]}` : `วันที่ ${dayOfWeek}`;
 }
 

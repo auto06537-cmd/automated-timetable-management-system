@@ -11,6 +11,7 @@ const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 // แปลงเวลา HH:mm เป็นจำนวนนาทีหลังเที่ยงคืน
 export function parseTimeMinutes(value: string): number | null {
+  // แปลงข้อความเวลาและตรวจลำดับเริ่มต้นกับสิ้นสุดของคาบ.
   if (typeof value !== "string") return null;
   const match = TIME_RE.exec(value.trim());
   if (!match) return null;

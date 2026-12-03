@@ -17,6 +17,7 @@ export type PublicationEntry = {
 
 // แสดงรายการคาบในรุ่นเผยแพร่ในรูปแบบตาราง
 export default function PublicationEntriesTable({ entries, empty }: { entries: PublicationEntry[]; empty: string }) {
+  // จัดรูป snapshot เป็นแถวตารางเพื่อให้ตรวจทานก่อนเผยแพร่.
   if (!entries.length) {
     return (
       <p className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">

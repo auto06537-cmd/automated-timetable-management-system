@@ -11,6 +11,7 @@ export const noClassroomDays = "กลุ่มนี้ไม่มีวัน
 
 // ตรวจว่านโยบายปฏิทินระบุวันหรือช่วงที่ไม่มีการเรียนหรือไม่
 export function noClassroomTimetable(group: CalendarPolicy) {
+  // คำนวณช่วงวันที่และวันเรียนโดยใช้วันหยุดของกลุ่ม.
   return group.internshipMode === "BLOCK" || group.internshipMode === "EXCLUDE";
 }
 

@@ -6,6 +6,7 @@ import { getAuthenticatedSession } from "@/lib/workspace-session";
 
 // โหลดตารางเรียนฉบับเผยแพร่เพื่อแสดงแก่ผู้ใช้
 export default async function PublishedTimetablePage() {
+  // โหลดตารางฉบับเผยแพร่ที่ผู้ใช้เลือกดู.
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");
   if (!session.active) redirect("/workspaces");

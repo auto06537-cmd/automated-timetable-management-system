@@ -8,6 +8,7 @@ const { test } = require("node:test");
 
 // รัน migration ที่ test ต้องใช้กับฐานข้อมูลจำลอง.
 function migration(name) {
+  // สร้างฐานข้อมูลชั่วคราวและใช้ migration เพื่อตรวจ schema ที่ได้.
   return readFileSync(join(__dirname, "migrations", name, "migration.sql"), "utf8");
 }
 

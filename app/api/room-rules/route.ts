@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านกฎการล็อกห้องของวิชาและกฎล็อกวิชาของห้อง
 export async function GET(req: NextRequest) {
+  // ตรวจและบันทึกกฎการใช้ห้องของวิชาใน workspace.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;

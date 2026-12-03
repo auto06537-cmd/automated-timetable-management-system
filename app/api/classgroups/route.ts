@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 // อ่านรายชื่อกลุ่มเรียนของ workspace พร้อมเรียงข้อมูลสำหรับหน้าจัดการ
 export async function GET(req: NextRequest) {
+  // อ่านข้อมูลชุดงานก่อนค้นหาหรือบันทึกกลุ่มเรียน.
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
   const { prisma } = authz;
