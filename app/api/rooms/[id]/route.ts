@@ -3,6 +3,7 @@ import { parseRoomSubjectLockInput } from "@/lib/room-rules";
 import { NextRequest, NextResponse } from "next/server";
 import { isObject, positiveInt } from "../../schedules/data";
 
+// ตรวจและแก้ไขข้อมูลห้องเรียนที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -65,6 +66,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
+// ลบห้องเรียนที่ระบุเมื่อไม่มีข้อมูลตารางเรียนอ้างอิงอยู่
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

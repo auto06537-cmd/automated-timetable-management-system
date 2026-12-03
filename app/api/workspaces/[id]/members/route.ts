@@ -10,6 +10,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่านสมาชิกและบทบาทของผู้ใช้ใน workspace
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);
@@ -50,6 +51,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
+// เปลี่ยนบทบาทหรือสถานะสมาชิกตามข้อมูลที่เจ้าของส่งมา
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);
@@ -93,6 +95,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   }
 }
 
+// นำสมาชิกออกจาก workspace หลังตรวจสิทธิ์และข้อจำกัดของเจ้าของ
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);

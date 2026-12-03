@@ -17,6 +17,7 @@ function normalizeEmail(raw: unknown): string | null {
   return email;
 }
 
+// อ่านการผูกบัญชีผู้ใช้กับครูใน workspace
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);
@@ -49,6 +50,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
+// ผูกบัญชีผู้ใช้เข้ากับข้อมูลครูที่ระบุใน workspace
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);
@@ -114,6 +116,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   }
 }
 
+// ยกเลิกการผูกบัญชีผู้ใช้กับครูใน workspace
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);

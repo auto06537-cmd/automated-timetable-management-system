@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายชื่อกลุ่มเรียนของ workspace พร้อมเรียงข้อมูลสำหรับหน้าจัดการ
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -12,6 +13,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(groups);
 }
 
+// ตรวจข้อมูลกลุ่มเรียนใหม่และบันทึกกลุ่มลงใน workspace ปัจจุบัน
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

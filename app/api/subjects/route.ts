@@ -5,6 +5,7 @@ import { subjectInput, subjectYearsInput } from "./input";
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายชื่อวิชาและข้อมูลที่หน้าจัดการวิชาต้องใช้
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -32,6 +33,7 @@ export async function GET(req: NextRequest) {
   }));
 }
 
+// ตรวจและเพิ่มวิชาใหม่ พร้อมข้อมูลจำนวนคาบ ครู และรูปแบบการเรียนที่กำหนด
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

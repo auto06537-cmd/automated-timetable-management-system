@@ -5,6 +5,7 @@ import { isObject, positiveInt } from "../schedules/data";
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายชื่อห้องเรียนของ workspace สำหรับหน้าจัดการและจัดตาราง
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -37,6 +38,7 @@ export async function GET(req: NextRequest) {
   }));
 }
 
+// ตรวจข้อมูลห้องและเพิ่มห้องเรียนใหม่
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

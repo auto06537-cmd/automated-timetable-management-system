@@ -11,6 +11,7 @@ function json(body: object, status = 200) {
 
 class StaleImport extends Error {}
 
+// รับไฟล์นำเข้า ตรวจรูปแบบและข้อมูล แล้วนำข้อมูลที่ผ่านเงื่อนไขเข้าสู่ workspace
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

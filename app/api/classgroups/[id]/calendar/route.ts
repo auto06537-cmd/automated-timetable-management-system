@@ -4,6 +4,7 @@ import { calendarInput } from "@/lib/school-calendar";
 import { readJsonBody, RequestBodyError } from "@/lib/request-json";
 import { positiveInt } from "@/app/api/schedules/data";
 
+// บันทึกกฎปฏิทินของกลุ่มเรียน เช่น วันที่ปิดเรียนและรูปแบบฝึกงาน
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

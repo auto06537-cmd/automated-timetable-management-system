@@ -11,6 +11,7 @@ function jsonReply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// สร้างไฟล์ Excel จาก snapshot ตารางที่เผยแพร่และส่งกลับเป็นไฟล์ดาวน์โหลด
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read");
   if (!authz.ok) return authz.error;

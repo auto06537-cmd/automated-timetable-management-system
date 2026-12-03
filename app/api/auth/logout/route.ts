@@ -5,6 +5,7 @@ function reply(body: { ok: true } | { error: string }, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// เพิกถอน session ที่ส่งมากับคำขอและล้าง cookie เพื่อออกจากระบบ
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบออกจากระบบยังตั้งค่าไม่พร้อม" }, 503);

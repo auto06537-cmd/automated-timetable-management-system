@@ -14,6 +14,7 @@ function reply(body: object, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// เปิด session Local Demo เฉพาะเมื่อระบบอนุญาตโหมดทดลองในเครื่อง
 export async function POST(req: NextRequest) {
   if (!isLocalDemoModeEnabled()) {
     return reply({ error: "โหมดทดลองใช้งานไม่ได้ในสภาพแวดล้อมนี้" }, 404);

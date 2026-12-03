@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { positiveInt } from "../../schedules/data";
 import { subjectInput, subjectYearsInput } from "../input";
 
+// ตรวจและปรับปรุงข้อมูลวิชาที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -57,6 +58,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   });
 }
 
+// ลบวิชาที่ระบุเมื่อไม่ขัดกับข้อมูลการเปิดสอนหรือตารางที่อ้างอิง
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

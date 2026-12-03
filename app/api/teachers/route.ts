@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายชื่อครูและข้อมูลประกอบสำหรับจัดการผู้สอน
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -18,6 +19,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(teachers);
 }
 
+// ตรวจและเพิ่มข้อมูลครูใน workspace
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

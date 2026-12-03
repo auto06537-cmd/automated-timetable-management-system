@@ -10,6 +10,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่าน snapshot ตารางฉบับที่เผยแพร่อยู่สำหรับกลุ่มเรียนหรือครูที่ขอ
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read");
   if (!authz.ok) return authz.error;

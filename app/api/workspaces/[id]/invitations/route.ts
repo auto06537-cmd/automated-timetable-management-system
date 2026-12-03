@@ -26,6 +26,7 @@ function normalizeEmail(raw: unknown): string | null {
   return email;
 }
 
+// สร้างคำเชิญให้ผู้ใช้เข้าร่วม workspace ตามบทบาทที่กำหนด
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);
@@ -87,6 +88,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   }
 }
 
+// เพิกถอนคำเชิญที่ยังไม่ถูกใช้ใน workspace
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const workspaceId = positiveInt(params.id);
   if (!workspaceId) return reply({ error: "รหัสชุดงานไม่ถูกต้อง" }, 400);

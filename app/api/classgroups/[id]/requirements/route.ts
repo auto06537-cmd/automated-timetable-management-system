@@ -10,6 +10,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่านจำนวนคาบรายวิชาที่กำหนดให้กลุ่มเรียนนี้ต่อสัปดาห์
 export async function GET(req: NextRequest, { params }: Context) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -32,6 +33,7 @@ export async function GET(req: NextRequest, { params }: Context) {
   }
 }
 
+// ตรวจและบันทึกข้อกำหนดจำนวนคาบรายวิชาของกลุ่มเรียน
 export async function PUT(req: NextRequest, { params }: Context) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

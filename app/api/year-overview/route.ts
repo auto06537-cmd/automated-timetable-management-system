@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// รวมข้อมูลตารางและความคืบหน้าตามชั้นปีสำหรับหน้าภาพรวม
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;

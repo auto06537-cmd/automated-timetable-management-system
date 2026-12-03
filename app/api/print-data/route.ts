@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// เตรียมข้อมูลตารางเรียนที่หน้าพิมพ์ต้องใช้ โดยจำกัดตามชุดงานและตัวเลือกที่ส่งมา
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;

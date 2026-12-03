@@ -5,6 +5,7 @@ import { positiveInt, scheduleForGroup, scheduleInclude, scheduleOrder } from ".
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายการคาบในตารางตาม workspace, ภาคเรียน และตัวกรองที่ส่งมา
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(schedules);
 }
 
+// ลบตารางของกลุ่มหรือภาคเรียนตามขอบเขตที่ตรวจสอบจากคำขอ
 export async function DELETE(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

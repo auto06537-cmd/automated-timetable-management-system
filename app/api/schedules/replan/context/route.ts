@@ -9,6 +9,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่านข้อมูลปัจจุบันที่หน้า preview ใช้เลือกและแสดงตำแหน่งย้ายคาบ
 export async function GET(req: NextRequest) {
   const scope = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!scope.ok) return scope.error;

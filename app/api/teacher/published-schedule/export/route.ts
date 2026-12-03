@@ -11,6 +11,7 @@ function jsonReply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// สร้างไฟล์ Excel จากตารางที่เผยแพร่ของครูที่เข้าสู่ระบบ
 export async function GET(req: NextRequest) {
   let rawTeacherId: string | null = null;
   let parsedTeacherId: number | undefined;

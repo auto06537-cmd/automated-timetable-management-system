@@ -5,6 +5,7 @@ import { isObject, positiveInt } from "../schedules/data";
 
 export const dynamic = "force-dynamic";
 
+// อ่านกฎการล็อกห้องของวิชาและกฎล็อกวิชาของห้อง
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -41,6 +42,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(rules, { headers: { "Cache-Control": "no-store" } });
 }
 
+// ตรวจและบันทึกกฎว่าบางวิชาต้อง/สามารถใช้ห้องใดบ้าง
 export async function PUT(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -151,6 +153,7 @@ export async function PUT(req: NextRequest) {
   return NextResponse.json({ error: "ประเภทกฎต้องเป็น SUBJECT หรือ ROOM" }, { status: 400 });
 }
 
+// ลบกฎการล็อกห้องตามชนิดและรหัสที่ส่งมา
 export async function DELETE(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

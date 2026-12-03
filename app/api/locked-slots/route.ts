@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// อ่านคาบที่ถูกล็อกสำหรับกลุ่มเรียนและภาคเรียนปัจจุบัน
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(slots);
 }
 
+// ตรวจข้อมูลและสร้างรายการล็อกคาบของกลุ่มเรียน
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -63,6 +65,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json(slot, { status: 201 });
 }
 
+// ลบรายการล็อกคาบตามรหัสที่ระบุ
 export async function DELETE(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

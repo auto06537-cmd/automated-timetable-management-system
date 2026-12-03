@@ -13,6 +13,7 @@ function reply(body: { ok: true } | { error: string }, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// ตรวจข้อมูลเข้าสู่ระบบผู้ดูแลเดิม แล้วออก session เมื่อรหัสผ่านถูกต้อง
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบเข้าสู่ระบบยังตั้งค่าไม่พร้อม" }, 503);

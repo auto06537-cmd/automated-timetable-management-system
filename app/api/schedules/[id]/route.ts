@@ -4,6 +4,7 @@ import { checkRoomAllowedForSubject, evaluateSubjectRoomPolicy } from "@/lib/roo
 import { NextRequest, NextResponse } from "next/server";
 import { isObject, positiveInt, scheduleInclude } from "../data";
 
+// ตรวจตำแหน่งและข้อมูลวิชา/ครู/ห้อง ก่อนแก้ไขคาบเรียนที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -115,6 +116,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   });
 }
 
+// ลบคาบเรียนที่ระบุภายในขอบเขต workspace ที่ได้รับอนุญาต
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

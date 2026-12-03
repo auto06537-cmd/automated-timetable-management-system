@@ -10,6 +10,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่านตารางที่เผยแพร่เฉพาะของครูที่ผูกกับบัญชีผู้ใช้
 export async function GET(req: NextRequest) {
   let rawTeacherId: string | null = null;
   let parsedTeacherId: number | undefined;

@@ -42,6 +42,7 @@ function isUniqueEmailError(error: unknown): boolean {
   return false;
 }
 
+// ตรวจ token ยืนยันอีเมลและเปลี่ยนบัญชีที่ยืนยันสำเร็จให้เข้าสู่สถานะใช้งาน
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบยืนยันอีเมลยังตั้งค่าไม่พร้อม" }, 503);

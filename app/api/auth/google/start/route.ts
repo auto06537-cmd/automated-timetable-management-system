@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
+// ตรวจ config และ next URL, สร้าง OIDC state/nonce/PKCE cookie แล้ว redirect ไป Google Sign-In
 export async function GET(req: NextRequest) {
   const config = getGoogleOidcConfig();
   if (!config) {

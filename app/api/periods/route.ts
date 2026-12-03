@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// อ่านรายการคาบเรียนและเวลาเรียงตามลำดับคาบ
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(periods);
 }
 
+// ตรวจช่วงเวลาและเพิ่มคาบเรียนใหม่ใน workspace
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

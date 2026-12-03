@@ -38,6 +38,7 @@ function fail(origin: URL, message: string, status: number) {
   return response;
 }
 
+// ตรวจ callback จาก Google, ยืนยันตัวตนและผูกบัญชี ก่อนสร้าง session และกลับเข้าระบบ
 export async function GET(req: NextRequest) {
   const config = getGoogleOidcConfig();
   if (!config) {

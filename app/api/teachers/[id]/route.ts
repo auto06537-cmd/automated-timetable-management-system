@@ -1,6 +1,7 @@
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { NextRequest, NextResponse } from "next/server";
 
+// ตรวจและแก้ไขข้อมูลครูที่ระบุ
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -44,6 +45,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
+// ลบครูที่ระบุเมื่อไม่ติดข้อมูลตารางหรือบัญชีที่เชื่อมอยู่
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

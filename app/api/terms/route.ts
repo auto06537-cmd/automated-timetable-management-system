@@ -10,6 +10,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// อ่านรายการภาคเรียนของ workspace และสถานะภาคเรียนที่กำลังใช้งาน
 export async function GET(req: NextRequest) {
   // Allow Owner, Editor, Viewer, Legacy Admin, and Teacher to list terms for their active workspace
   const readAuthz = await authorizeWorkspaceAccess(req, "workspace:read");
@@ -35,6 +36,7 @@ export async function GET(req: NextRequest) {
   return reply({ terms, activeTerm });
 }
 
+// ตรวจและสร้างภาคเรียนใหม่ พร้อมจัดการสถานะใช้งานตามข้อมูลคำขอ
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

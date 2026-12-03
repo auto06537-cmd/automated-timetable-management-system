@@ -12,6 +12,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// สร้าง snapshot ฉบับร่างจากตารางปัจจุบันและส่งผลตรวจความพร้อมกลับ
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

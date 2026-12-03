@@ -38,6 +38,7 @@ function normalizeEmail(raw: unknown): string | null {
   return email;
 }
 
+// ตรวจข้อมูลอีเมลและรหัสผ่านก่อนเข้าสู่ระบบ แล้วสร้าง session ให้บัญชีที่ผ่านเงื่อนไข
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบเข้าสู่ระบบยังตั้งค่าไม่พร้อม" }, 503);

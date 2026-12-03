@@ -16,6 +16,7 @@ function hashInviteToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
+// ตรวจคำเชิญและบัญชีผู้ใช้ แล้วเพิ่มผู้ใช้เข้า workspace ตามบทบาทในคำเชิญ
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบยังตั้งค่าไม่พร้อม" }, 503);

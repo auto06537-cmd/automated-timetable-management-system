@@ -8,6 +8,7 @@ function errorCode(error: unknown) {
   return error && typeof error === "object" && "code" in error ? error.code : undefined;
 }
 
+// ตรวจและแก้ไขเวลา/คุณสมบัติของคาบเรียนที่ระบุ
 export async function PUT(req: NextRequest, { params }: RouteContext) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;
@@ -57,6 +58,7 @@ export async function PUT(req: NextRequest, { params }: RouteContext) {
   }
 }
 
+// ลบคาบเรียนที่ระบุเมื่อยังไม่มีข้อมูลอื่นอ้างอิงขัดกับการลบ
 export async function DELETE(req: NextRequest, { params }: RouteContext) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

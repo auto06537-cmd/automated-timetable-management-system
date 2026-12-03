@@ -19,6 +19,7 @@ function checkCsrf(req: NextRequest) {
   return null;
 }
 
+// อ่าน workspace ที่ผู้ใช้ปัจจุบันมีสิทธิ์เข้าถึง
 export async function GET(req: NextRequest) {
   try {
     const session = await getAuthenticatedSession(req);
@@ -73,6 +74,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
+// สร้าง workspace ใหม่และกำหนดผู้สร้างเป็นเจ้าของชุดงาน
 export async function POST(req: NextRequest) {
   try {
     const session = await getAuthenticatedSession(req);

@@ -5,6 +5,7 @@ import { positiveInt, scheduleInclude, scheduleOrder } from "../schedules/data";
 
 export const dynamic = "force-dynamic";
 
+// อ่านตารางสอนที่ผู้ใช้ครูได้รับอนุญาตให้ดูตามบัญชีที่ผูกไว้
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;

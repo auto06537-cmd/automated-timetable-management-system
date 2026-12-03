@@ -20,6 +20,7 @@ type OfferingInput = {
   periodsPerWeek?: number | null;
 };
 
+// อ่านรายวิชาที่เปิดสอนตามภาคเรียนและชั้นปีที่เลือก
 export async function GET(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:read_draft");
   if (!authz.ok) return authz.error;
@@ -48,6 +49,7 @@ export async function GET(req: NextRequest) {
   return reply({ terms, activeTerm, subjects, offerings });
 }
 
+// ตรวจและบันทึกรายวิชาที่เปิดสอน รวมถึงจำนวนคาบและชั้นปีในภาคเรียน
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

@@ -41,6 +41,7 @@ function shouldExposeLocalhostVerificationLink(origin: URL): boolean {
   return process.env.NODE_ENV !== "production" || process.env.AUTH_LOCAL_VERIFY_PREVIEW === "true";
 }
 
+// ตรวจข้อมูลสมัคร สร้างบัญชีผู้ใช้ และเริ่มขั้นตอนยืนยันอีเมล
 export async function POST(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบสมัครสมาชิกยังตั้งค่าไม่พร้อม" }, 503);
