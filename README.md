@@ -110,3 +110,11 @@ npm run dev
 ## License
 
 ยังไม่ได้กำหนด License สำหรับโครงการนี้
+## เปิดและหยุดเว็บจาก Visual Studio Code
+
+1. เปิดโฟลเดอร์รากของโปรเจกต์ที่มี package.json และ Open-Web.cmd
+2. เลือกเมนู Terminal > Run Task
+3. เลือก Open Web เพื่อเริ่มเว็บและเปิดเบราว์เซอร์ที่ http://localhost:3000
+4. เมื่อต้องการหยุดเว็บ เลือก Terminal > Run Task > Stop Web
+
+เมนู Open Web และ Stop Web กำหนดไว้ในไฟล์ .vscode/tasks.json หากไม่เห็นเมนู ให้เปิดโฟลเดอร์รากของโปรเจกต์อีกครั้ง ปุ่ม Run and Debug ไม่ใช่เมนูสำหรับเปิดเว็บตามวิธีนี้
