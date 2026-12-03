@@ -4,6 +4,7 @@ import { isEmailRegistrationAvailable } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
 
+// เตรียมสถานะการสมัครและแสดงหน้าสร้างบัญชีผู้ใช้
 export default function RegisterPage({
   searchParams,
 }: {

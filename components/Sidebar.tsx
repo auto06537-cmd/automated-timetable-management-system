@@ -18,6 +18,7 @@ const ROLE_META: Record<Exclude<SidebarRole, null>, { label: string; badgeClass:
   TEACHER: { label: "ครูผู้สอน", badgeClass: "bg-amber-100 text-amber-900 border-amber-200" },
 };
 
+// แสดงเมนูหลักและรายการนำทางตามสิทธิ์กับ workspace ปัจจุบัน
 export default function Sidebar({ workspaceName, role, activeTermId }: { workspaceName: string; role: SidebarRole; activeTermId: number | null }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);

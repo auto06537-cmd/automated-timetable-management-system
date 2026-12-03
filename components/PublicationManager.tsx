@@ -83,6 +83,7 @@ function countDifferences(from: PublicationEntry[], to: PublicationEntry[]) {
   return { added, removed: [...remaining.values()].reduce((a, b) => a + b, 0) };
 }
 
+// จัดการฉบับร่าง การเผยแพร่ และการย้อนกลับเวอร์ชันตารางเรียน
 export default function PublicationManager({ canPublish }: { canPublish: boolean }) {
   const [list, setList] = useState<PublicationList | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);

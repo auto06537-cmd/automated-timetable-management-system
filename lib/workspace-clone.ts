@@ -20,6 +20,7 @@ function remap<K>(
   }));
 }
 
+// คัดลอกข้อมูลตั้งต้นของ workspace ไปยัง workspace ปลายทาง
 export async function cloneWorkspaceData(tx: Db, sourceId: number, workspaceId: number) {
   const scope = { where: { workspaceId: sourceId } };
   const [subjects, rooms, groups, periods, teachers] = await Promise.all([

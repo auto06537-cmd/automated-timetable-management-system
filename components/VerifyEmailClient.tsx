@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
+// จัดการการยืนยันอีเมลจากฝั่งเบราว์เซอร์และแสดงผลตอบกลับ
 export default function VerifyEmailClient({ token }: { token: string }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);

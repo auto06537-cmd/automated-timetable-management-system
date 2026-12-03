@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import DevelopmentPreview from "@/components/DevelopmentPreview";
 
+// จัดการแบบฟอร์มเข้าสู่ระบบและแสดงตัวเลือกล็อกอินที่เปิดใช้งาน
 export default function LoginPageClient({
   previewEnabled,
   localDemoEnabled = false,

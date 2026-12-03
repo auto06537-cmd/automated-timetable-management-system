@@ -8,6 +8,7 @@ export type VerificationEmailMessage = {
 
 export type MailTransport = (message: VerificationEmailMessage) => Promise<void>;
 
+// ระบุข้อผิดพลาดเมื่อยังไม่ได้ตั้งค่าผู้ให้บริการส่งอีเมล
 export class MailProviderNotConfiguredError extends Error {
   constructor() {
     super("Email delivery provider is not configured for this environment");
@@ -15,6 +16,7 @@ export class MailProviderNotConfiguredError extends Error {
   }
 }
 
+// ระบุข้อผิดพลาดที่เกิดระหว่างส่งอีเมล
 export class MailDeliveryError extends Error {
   constructor(message = "Email provider rejected the delivery request") {
     super(message);
@@ -37,18 +39,22 @@ function getWebhookTimeoutMs(): number {
   return DEFAULT_WEBHOOK_TIMEOUT_MS;
 }
 
+// กำหนดตัวขนส่งอีเมลที่ใช้ส่งข้อความในระบบ
 export function setMailTransport(transport: MailTransport | null) {
   customTransport = transport;
 }
 
+// อ่านรายการอีเมลจำลองที่เก็บไว้สำหรับโหมดทดสอบ
 export function getMockMailbox(): readonly VerificationEmailMessage[] {
   return mockMailbox;
 }
 
+// ล้างรายการอีเมลจำลองที่เก็บไว้ในหน่วยความจำ
 export function clearMockMailbox() {
   mockMailbox.length = 0;
 }
 
+// ตรวจว่า origin เป็น localhost หรือ loopback address หรือไม่
 export function isLoopbackOrigin(origin: URL | null): boolean {
   if (!origin) return false;
   return ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
@@ -75,14 +81,17 @@ function getConfiguredWebhookProvider(): { url: URL; from: string; apiKey: strin
   }
 }
 
+// ตรวจว่ามีการตั้งค่าผู้ให้บริการส่งอีเมลจริงหรือไม่
 export function hasRealMailProvider(): boolean {
   return customTransport !== null || getConfiguredWebhookProvider() !== null;
 }
 
+// ตรวจว่าสามารถเปิดสมัครสมาชิกด้วยอีเมลในสภาพแวดล้อมนี้ได้หรือไม่
 export function isEmailRegistrationAvailable(origin: URL | null): boolean {
   return hasRealMailProvider() || isMockMailboxAllowed(origin);
 }
 
+// ส่งอีเมลยืนยันการสมัครผ่าน transport ที่ระบบกำหนด
 export async function sendRegistrationVerificationEmail(params: {
   to: string;
   verificationUrl: string;

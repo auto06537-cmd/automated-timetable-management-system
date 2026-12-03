@@ -188,6 +188,7 @@ function ImportPreview() {
   );
 }
 
+// แสดงเครื่องมือดูตัวอย่างหน้าระบบที่เปิดใช้ได้เฉพาะโหมดพัฒนา
 export default function DevelopmentPreview({ onExit }: { onExit: () => void }) {
   const [page, setPage] = useState<PreviewPage>("dashboard");
   const current = navigation.find((item) => item.id === page) ?? navigation[0];

@@ -1,3 +1,4 @@
+// ระบุข้อผิดพลาดเมื่อเนื้อหา JSON ของคำขอไม่ถูกต้องหรือเกินขนาด
 export class RequestBodyError extends Error {
   readonly status: number;
 
@@ -7,6 +8,7 @@ export class RequestBodyError extends Error {
   }
 }
 
+// อ่าน JSON จากคำขอพร้อมตรวจขนาดและรูปแบบก่อนส่งให้ handler
 export async function readJsonBody(request: Request, maxBytes: number): Promise<unknown> {
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     throw new RequestBodyError(415, "รองรับข้อมูลชนิด JSON เท่านั้น");

@@ -8,24 +8,29 @@ export type CalendarPolicy = {
 export const internshipNeedsPolicy = "วิชาฝึกงานต้องกำหนดรูปแบบฝึกงานของกลุ่มก่อนจัดตาราง";
 export const noClassroomDays = "กลุ่มนี้ไม่มีวันเรียนในห้องตามกฎปฏิทิน";
 
+// ตรวจว่านโยบายปฏิทินระบุวันหรือช่วงที่ไม่มีการเรียนหรือไม่
 export function noClassroomTimetable(group: CalendarPolicy) {
   return group.internshipMode === "BLOCK" || group.internshipMode === "EXCLUDE";
 }
 
+// ตรวจว่าวันในสัปดาห์ถูกกำหนดเป็นวันปิดเรียนหรือไม่
 export function isWeeklyClosed(group: CalendarPolicy, weekday: number) {
   return weekday >= 1 && weekday <= 5 && Boolean((group.closedWeekdays ?? 0) & (1 << (weekday - 1)));
 }
 
+// แปลงวันที่เป็นรูปแบบ ISO ที่ใช้เก็บและเปรียบเทียบ
 export function isoCalendarDate(date: unknown): date is string {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number(date.slice(0, 4)) < 1900) return false;
   const timestamp = Date.parse(date + "T00:00:00Z");
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === date;
 }
 
+// ตรวจว่าวันที่ระบุเป็นวันจันทร์หรือไม่
 export function isMonday(date: unknown): date is string {
   return isoCalendarDate(date) && new Date(date + "T00:00:00Z").getUTCDay() === 1;
 }
 
+// สร้างรายการวันที่ปิดเรียนจากนโยบายปฏิทินและช่วงวันที่
 export function datesFromPolicy(group: CalendarPolicy): string[] {
   try {
     const dates: unknown = JSON.parse(group.holidayDates ?? "[]");
@@ -35,6 +40,7 @@ export function datesFromPolicy(group: CalendarPolicy): string[] {
   }
 }
 
+// เลือกหมายเหตุปฏิทินที่ตรงกับวันเรียนที่ระบุ
 export function calendarNote(group: CalendarPolicy, day: number, monday?: string) {
   if (group.internshipMode === "BLOCK") return "ฝึกงานเต็มภาค";
   if (group.internshipMode === "EXCLUDE") return "งดจัดตารางสำหรับกลุ่มฝึกงาน";
@@ -46,6 +52,7 @@ export function calendarNote(group: CalendarPolicy, day: number, monday?: string
   return "";
 }
 
+// ตรวจและจัดรูปแบบข้อมูลปฏิทินที่รับจากคำขอ
 export function calendarInput(value: unknown) {
   if (typeof value !== "object" || value === null || !("closedDays" in value) || !("holidayDates" in value) ||
       !("internshipMode" in value)) return null;

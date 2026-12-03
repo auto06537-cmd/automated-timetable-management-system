@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import { getAuthenticatedSession } from "@/lib/workspace-session";
 import { prisma } from "@/lib/prisma";
 
+// วางโครงหน้าส่วนผู้ดูแลและแสดงแถบนำทางร่วมกัน
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");

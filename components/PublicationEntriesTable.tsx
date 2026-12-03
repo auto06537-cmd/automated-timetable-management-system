@@ -14,6 +14,7 @@ export type PublicationEntry = {
   groups: { groupOrder: number; classGroupId?: number | null; classGroupName: string }[];
 };
 
+// แสดงรายการคาบในรุ่นเผยแพร่ในรูปแบบตาราง
 export default function PublicationEntriesTable({ entries, empty }: { entries: PublicationEntry[]; empty: string }) {
   if (!entries.length) {
     return (

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import PublicationManager from "@/components/PublicationManager";
 import { getAuthenticatedSession } from "@/lib/workspace-session";
 
+// โหลดรายการเผยแพร่และประวัติเวอร์ชันสำหรับผู้ดูแล workspace
 export default async function PublicationsPage() {
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");

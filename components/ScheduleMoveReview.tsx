@@ -55,6 +55,7 @@ function slotLabel(slot: ReplanSlotSnapshot) {
   return slot.dayName + " · คาบ " + slot.periodNo + " · " + slot.startTime + "–" + slot.endTime + " · ห้อง " + slot.roomName;
 }
 
+// แสดงผลกระทบและให้ตรวจทานก่อนยืนยันการย้ายคาบเรียน
 export default function ScheduleMoveReview({
   scheduleId, subject, groups, teacher, from, initialTarget, periods, rooms, onCancel, onSaved, onRefresh, onTargetChange,
 }: Props) {

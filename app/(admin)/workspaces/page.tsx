@@ -36,6 +36,7 @@ type TeacherLinkRow = {
   user: { id: number; email: string; displayName: string | null };
 };
 
+// แสดง workspace ที่ผู้ใช้เข้าถึงได้และการจัดการสมาชิก
 export default function WorkspacesPage() {
   const [data, setData] = useState<WorkspaceList | null>(null);
   const [name, setName] = useState("");

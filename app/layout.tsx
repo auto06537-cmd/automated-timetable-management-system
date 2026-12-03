@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "ระบบจัดตารางเรียนอัตโนมัติสำหรับสถานศึกษา",
 };
 
+// กำหนดโครง HTML และองค์ประกอบร่วมที่ครอบทุกหน้าเว็บ
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th">

@@ -6,6 +6,7 @@ const sessionLifetimeMs = 8 * 60 * 60 * 1000;
 const sessionCookieName = "admin_session";
 const userSessionCookieName = "user_session";
 
+// ตรวจค่า APP_ORIGIN และยอมรับเฉพาะ HTTPS หรือ HTTP บน loopback
 export function getAppOrigin(): URL | null {
   const value = process.env.APP_ORIGIN;
   if (!value) return null;
@@ -31,14 +32,17 @@ function extractTokenHash(req: SessionRequest, cookieName: string) {
   return token && /^[A-Za-z0-9_-]{43}$/.test(token) ? hashToken(token) : null;
 }
 
+// อ่าน token ของ session ผู้ดูแลจากคำขอแล้วคืนค่า hash สำหรับค้นหา
 export function requestTokenHash(req: SessionRequest) {
   return extractTokenHash(req, sessionCookieName);
 }
 
+// อ่าน token ของ session ผู้ใช้จากคำขอแล้วคืนค่า hash สำหรับค้นหา
 export function requestUserTokenHash(req: SessionRequest) {
   return extractTokenHash(req, userSessionCookieName);
 }
 
+// สร้าง session ผู้ดูแลและบันทึกเฉพาะ hash ของ token ลงฐานข้อมูล
 export async function createAdminSession(adminId: number, req: NextRequest) {
   const previousHash = requestTokenHash(req);
   const token = randomBytes(32).toString("base64url");
@@ -53,6 +57,7 @@ export async function createAdminSession(adminId: number, req: NextRequest) {
   return { token, expiresAt };
 }
 
+// ตรวจ cookie ของผู้ดูแลและคืน session ที่ยังใช้งานได้
 export async function readAdminSession(req: SessionRequest) {
   const tokenHash = requestTokenHash(req);
   if (!tokenHash) return null;
@@ -64,11 +69,13 @@ export async function readAdminSession(req: SessionRequest) {
   return session && session.expiresAt.getTime() > Date.now() ? { adminId: session.adminId } : null;
 }
 
+// เพิกถอน session ผู้ดูแลของคำขอปัจจุบัน
 export async function revokeAdminSession(req: NextRequest) {
   const tokenHash = requestTokenHash(req);
   if (tokenHash) await prisma.adminSession.deleteMany({ where: { tokenHash } });
 }
 
+// ตั้ง cookie ของ session ผู้ดูแลพร้อมวันหมดอายุและค่าความปลอดภัย
 export function setAdminSessionCookie(response: NextResponse, origin: URL, value: string, expires: Date) {
   response.cookies.set(sessionCookieName, value, {
     httpOnly: true,
@@ -79,6 +86,7 @@ export function setAdminSessionCookie(response: NextResponse, origin: URL, value
   });
 }
 
+// สร้าง session ผู้ใช้และบันทึก hash ของ token พร้อมข้อมูลอุปกรณ์
 export async function createUserSession(
   userId: number,
   req: SessionRequest,
@@ -118,6 +126,7 @@ export async function createUserSession(
   return { token, expiresAt };
 }
 
+// ตรวจ cookie และโหลด session ผู้ใช้ที่ยังไม่หมดอายุ
 export async function readUserSession(req: SessionRequest) {
   const tokenHash = requestUserTokenHash(req);
   if (!tokenHash) return null;
@@ -131,11 +140,13 @@ export async function readUserSession(req: SessionRequest) {
     : null;
 }
 
+// เพิกถอน session ผู้ใช้ที่ผูกกับคำขอปัจจุบัน
 export async function revokeUserSession(req: SessionRequest) {
   const tokenHash = requestUserTokenHash(req);
   if (tokenHash) await prisma.userSession.deleteMany({ where: { tokenHash } });
 }
 
+// ตั้ง cookie ของ session ผู้ใช้พร้อมคุณสมบัติความปลอดภัย
 export function setUserSessionCookie(response: NextResponse, origin: URL, value: string, expires: Date) {
   response.cookies.set(userSessionCookieName, value, {
     httpOnly: true,
@@ -146,6 +157,7 @@ export function setUserSessionCookie(response: NextResponse, origin: URL, value:
   });
 }
 
+// ปฏิเสธคำขอเมื่อไม่มี session ผู้ดูแลที่ถูกต้อง
 export async function denyUnlessAdmin(req: NextRequest) {
   const headers = { "Cache-Control": "no-store" };
   try {

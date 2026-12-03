@@ -33,6 +33,7 @@ export function isLocalDemoModeEnabled(
   return Boolean(dbUrl && dbUrl.startsWith("file:") && dbUrl === demoDbUrl);
 }
 
+// เตรียม workspace และข้อมูลตัวอย่างสำหรับการใช้งานเดโมในเครื่อง
 export async function ensureLocalDemoWorkspace(prisma: PrismaClient): Promise<{
   userId: number;
   workspaceId: number;

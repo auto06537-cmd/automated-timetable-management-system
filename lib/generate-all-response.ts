@@ -52,6 +52,7 @@ const SAFE_ERROR_MESSAGES = new Set([
 
 const INTERNAL_ERROR_PATTERN = /(?:\bprisma\b|\bsqlite\b|\bsql(?:\s+error)?\b|SQLITE_[A-Z0-9_]*|\bP\d{4}\b|\b(?:TypeError|ReferenceError|SyntaxError|RangeError|Error):|\bstack\s+trace\b|\bnode_modules\b|\bnode:internal\b|\binternal\/|(?:^|\s)at\s+[\w.$<>]+\s*\(|[A-Za-z]:[\\/]|(?:^|[\s(])\/(?:[^\s)]+\/)+)/i;
 
+// เลือกข้อความตอบกลับที่ปลอดภัยสำหรับแสดงต่อผู้ใช้
 export function safeMessage(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const message = value.trim();
@@ -69,6 +70,7 @@ export function safeMessage(value: unknown): string | undefined {
   return undefined;
 }
 
+// ทำความสะอาดชื่อวิชาจากผลการสร้างตารางก่อนนำไปแสดง
 export function sanitizeSubjectName(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const name = value.trim();
@@ -131,6 +133,7 @@ function readCounts(body: Record<string, unknown>, results: GenerateAllGroupResu
   };
 }
 
+// ปรับผลจากตัวสร้างตารางให้อยู่ในรูปแบบมาตรฐานที่หน้าเว็บใช้
 export function normalizeGenerateAllResponse(httpStatus: number, payload: unknown): GenerateAllView {
   if (httpStatus === 500) {
     return {
@@ -194,6 +197,7 @@ export function normalizeGenerateAllResponse(httpStatus: number, payload: unknow
   };
 }
 
+// แปลงข้อผิดพลาดจากการสร้างตารางเป็นข้อมูลแสดงผลที่เข้าใจได้
 export function requestFailureView(): GenerateAllView {
   return {
     kind: "unknown",

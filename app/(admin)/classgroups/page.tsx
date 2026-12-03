@@ -8,6 +8,7 @@ import type { CalendarPolicy } from "@/lib/school-calendar";
 
 interface ClassGroup extends CalendarPolicy { id: number; name: string; year: number; pairKey: string | null; maxEndPeriod: number | null; }
 
+// แสดงรายการกลุ่มเรียนและข้อมูลที่ใช้จัดการกลุ่มใน workspace ปัจจุบัน
 export default function ClassGroupsPage() {
   const [groups, setGroups] = useState<ClassGroup[]>([]);
   const [form, setForm] = useState({ name: "", year: "1", pairKey: "", maxEndPeriod: "" });

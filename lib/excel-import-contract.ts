@@ -24,6 +24,7 @@ export type ImportPreview = {
   token?: string;
 };
 
+// ตรวจว่าค่าที่รับมาเป็นชนิดข้อมูลนำเข้าที่ระบบรองรับ
 export function isImportType(value: unknown): value is ImportType {
   return typeof value === "string" && Object.hasOwn(importColumns, value);
 }
@@ -32,14 +33,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// สร้างคีย์ระบุแถวจากชนิดข้อมูลและข้อมูลนำเข้า
 export function importKey(type: ImportType) {
   return type === "subjects" || type === "teachers" ? "code" : "name";
 }
 
+// แยกรหัสวิชาหลายรายการจากข้อความและตัดช่องว่างส่วนเกิน
 export function splitSubjectCodes(value: string) {
   return [...new Set(value.split(",").map(code => code.trim()).filter(Boolean))].sort();
 }
 
+// ตรวจหัวคอลัมน์และแปลงแถวไฟล์เป็นรายการตามสัญญาการนำเข้า
 export function parseImportRows(type: ImportType, headers: unknown, input: unknown) {
   const columns: readonly string[] = importColumns[type];
   const required = columns.slice(0, (type === "subjects" || type === "requirements") ? 3 : type === "rooms" ? 1 : 2);

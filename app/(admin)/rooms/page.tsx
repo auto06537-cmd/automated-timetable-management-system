@@ -37,6 +37,7 @@ const ROOM_SUBJECT_LOCK_OPTIONS: Array<{ value: RoomSubjectLockMode; title: stri
   },
 ];
 
+// แสดงและจัดการข้อมูลห้องเรียนใน workspace ปัจจุบัน
 export default function RoomsPage() {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);

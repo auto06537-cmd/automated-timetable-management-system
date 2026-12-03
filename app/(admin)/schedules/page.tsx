@@ -34,6 +34,7 @@ const COLORS = [
   "bg-cyan-50 text-cyan-800 border-cyan-100",
 ];
 
+// โหลดตารางเรียนและข้อมูลประกอบสำหรับหน้าจัดการตาราง
 export default function SchedulesPage() {
   const [groups, setGroups] = useState<ClassGroup[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);

@@ -21,6 +21,7 @@ const DEFAULT_MAX_CONCURRENT_BCRYPT = 4;
 
 let activeBcryptJobs = 0;
 
+// ระบุข้อผิดพลาดเมื่อจำนวนงาน bcrypt พร้อมกันถึงขีดจำกัด
 export class BcryptConcurrencyLimitError extends Error {
   constructor() {
     super("Too many concurrent password hashing or verification requests");
@@ -91,12 +92,14 @@ export function getClientRateLimitKey(req: RateLimitRequest): string {
   return forwardedIp ? `proxy:${forwardedIp}` : `direct:${directIp}`;
 }
 
+// อ่านจำนวนงาน bcrypt สูงสุดที่อนุญาตให้ทำพร้อมกัน
 export function getMaxConcurrentBcrypt(): number {
   const parsed = Number(process.env.AUTH_MAX_CONCURRENT_BCRYPT);
   if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 16) return parsed;
   return DEFAULT_MAX_CONCURRENT_BCRYPT;
 }
 
+// รันงาน bcrypt ภายใต้ตัวจำกัดจำนวนงานพร้อมกัน
 export async function withBcryptConcurrencyLimit<T>(
   operation: () => Promise<T>,
   maxConcurrent = getMaxConcurrentBcrypt(),
@@ -112,6 +115,7 @@ export async function withBcryptConcurrencyLimit<T>(
   }
 }
 
+// อ่านจำนวนงาน bcrypt ที่กำลังทำเพื่อใช้ตรวจสถานะ
 export function getActiveBcryptJobsForTest(): number {
   return activeBcryptJobs;
 }
@@ -136,6 +140,7 @@ function pruneBucket(bucket: Map<string, RateLimitEntry>, nowMs: number) {
   }
 }
 
+// ตรวจว่าคำขอจากกุญแจที่ระบุยังอยู่ในโควตาการใช้งานหรือไม่
 export function checkRateLimit(bucketName: string, key: string, config: RateLimitConfig) {
   const nowMs = config.nowMs ?? Date.now();
   const bucket = getBucket(bucketName);
@@ -152,6 +157,7 @@ export function checkRateLimit(bucketName: string, key: string, config: RateLimi
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
+// บันทึกความพยายามใช้งานเพื่อบังคับ rate limit
 export function recordRateLimitAttempt(bucketName: string, key: string, config: RateLimitConfig) {
   const nowMs = config.nowMs ?? Date.now();
   const bucket = getBucket(bucketName);
@@ -172,10 +178,12 @@ export function recordRateLimitAttempt(bucketName: string, key: string, config: 
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
+// ล้างตัวนับ rate limit ของกุญแจที่ระบุ
 export function resetRateLimit(bucketName: string, key: string) {
   buckets.get(bucketName)?.delete(key);
 }
 
+// ล้างตัวนับ rate limit ทั้งหมดในหน่วยความจำ
 export function clearAllRateLimits() {
   buckets.clear();
 }

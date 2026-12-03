@@ -1,3 +1,4 @@
+// เรียก API ภายในพร้อมแนบข้อมูล session และบริบท workspace
 export async function workspaceFetch(url: string, init?: RequestInit) {
   const workspace = document.querySelector<HTMLElement>("[data-timetable-workspace]")?.dataset;
   const headers = new Headers(init?.headers);

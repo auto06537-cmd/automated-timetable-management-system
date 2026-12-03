@@ -13,6 +13,7 @@ interface Period {
 }
 type PeriodForm = { periodNo: number; startTime: string; endTime: string; isLunch: boolean };
 
+// แสดงและจัดการช่วงเวลาเรียนของ workspace
 export default function PeriodsPage() {
   const [periods, setPeriods] = useState<Period[]>([]);
   const [editId, setEditId] = useState<number | null>(null);

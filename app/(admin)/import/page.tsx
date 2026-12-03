@@ -97,6 +97,7 @@ function parseDefaultYears(raw?: string): number[] {
   return parsed.length > 0 ? parsed : [1, 2, 3];
 }
 
+// แสดงหน้าเตรียมนำเข้าข้อมูลจากไฟล์และผลตรวจสอบรายการ
 export default function ImportPage() {
   const [type, setType] = useState<ImportType>("subjects");
   const [ready, setReady] = useState<{ book: Workbook; preview: ImportPreview } | null>(null);

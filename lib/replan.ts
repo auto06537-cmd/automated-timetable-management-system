@@ -15,6 +15,7 @@ type TxClient = Prisma.TransactionClient;
 const DAY_NAMES = ["", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์"];
 const DAYS = [1, 2, 3, 4, 5];
 
+// ระบุข้อผิดพลาดเฉพาะเมื่อการจัดตารางใหม่ทำไม่ได้หรือข้อมูลไม่ผ่านเงื่อนไข
 export class ReplanError extends Error {
   readonly status: number;
   readonly code: string;

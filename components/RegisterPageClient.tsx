@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
+// จัดการแบบฟอร์มสมัครบัญชีและแสดงผลการส่งข้อมูล
 export default function RegisterPageClient({
   googleEnabled = false,
   emailEnabled = false,

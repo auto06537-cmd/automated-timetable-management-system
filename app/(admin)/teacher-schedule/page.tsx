@@ -26,6 +26,7 @@ const COLORS = [
   "bg-cyan-50 text-cyan-800 border-cyan-100",
 ];
 
+// โหลดตารางสอนตามครูเพื่อแสดงมุมมองรายบุคคล
 export default function TeacherSchedulePage() {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);

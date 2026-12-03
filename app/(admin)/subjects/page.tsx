@@ -41,6 +41,7 @@ const ROOM_LOCK_OPTIONS: Array<{ value: SubjectRoomLockMode; title: string; desc
   },
 ];
 
+// แสดงและจัดการรายวิชาและข้อกำหนดของวิชา
 export default function SubjectsPage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [rooms, setRooms] = useState<RoomOption[]>([]);

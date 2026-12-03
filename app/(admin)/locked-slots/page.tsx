@@ -11,6 +11,7 @@ interface LockedSlot { id: number; dayOfWeek: number; label: string; period: Per
 
 const DAY_NAMES = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
 
+// โหลดข้อมูลคาบที่ล็อกไว้เพื่อแสดงและจัดการข้อจำกัดตารางเรียน
 export default function LockedSlotsPage() {
   const [groups, setGroups] = useState<ClassGroup[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);

@@ -1,5 +1,6 @@
 import { isObject, positiveInt } from "../schedules/data";
 
+// ตรวจและจัดรูปแบบข้อมูลวิชาที่รับจากคำขอ API
 export function subjectInput(body: unknown, current?: { isCommon: boolean; pairedMode: string | null; subjectType?: string }) {
   if (!isObject(body)) return;
   const { code, name, pairedMode } = body;
@@ -17,6 +18,7 @@ export function subjectInput(body: unknown, current?: { isCommon: boolean; paire
   };
 }
 
+// ตรวจรายการชั้นปีที่ผูกกับวิชาและคืนรูปแบบข้อมูลมาตรฐาน
 export function subjectYearsInput(body: unknown): number[] | undefined | null {
   if (!isObject(body) || body.eligibleYears === undefined) return undefined;
   const years = body.eligibleYears;

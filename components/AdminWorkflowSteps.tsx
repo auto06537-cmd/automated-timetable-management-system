@@ -12,6 +12,7 @@ const WORKFLOW_STEPS = [
 
 export type WorkflowStepKey = (typeof WORKFLOW_STEPS)[number]["key"];
 
+// แสดงลำดับขั้นตอนการตั้งค่าระบบสำหรับผู้ดูแล
 export default function AdminWorkflowSteps({ current }: { current: WorkflowStepKey }) {
   const currentIndex = WORKFLOW_STEPS.findIndex(item => item.key === current);
 

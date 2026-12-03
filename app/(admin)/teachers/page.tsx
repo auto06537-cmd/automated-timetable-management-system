@@ -13,6 +13,7 @@ interface Teacher {
 
 const DAY_NAMES = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
 
+// แสดงและจัดการข้อมูลครูใน workspace ปัจจุบัน
 export default function TeachersPage() {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);

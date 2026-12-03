@@ -1,6 +1,7 @@
 import * as XLSX from "xlsx";
 import { maxImportBytes, maxImportRows, type ImportRow } from "./excel-import-contract";
 
+// อ่านไฟล์ Excel ที่อัปโหลดและดึงชีตกับแถวข้อมูลนำเข้า
 export async function readImportWorkbook(file: File) {
   if (!/\.(xlsx|xls|csv)$/i.test(file.name)) throw new Error("รองรับเฉพาะ .xlsx, .xls และ .csv");
   if (file.size > maxImportBytes) throw new Error("ไฟล์ต้องไม่เกิน 5 MiB");

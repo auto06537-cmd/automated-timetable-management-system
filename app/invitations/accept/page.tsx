@@ -5,6 +5,7 @@ import { getAuthenticatedSession } from "@/lib/workspace-session";
 
 export const dynamic = "force-dynamic";
 
+// โหลดข้อมูลคำเชิญเพื่อให้ผู้ใช้ตรวจสอบและตอบรับเข้าร่วม workspace
 export default async function AcceptInvitationPage({
   searchParams,
 }: {

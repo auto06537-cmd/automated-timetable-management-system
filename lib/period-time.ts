@@ -8,6 +8,7 @@ export type PeriodWindow = {
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
+// แปลงเวลา HH:mm เป็นจำนวนนาทีหลังเที่ยงคืน
 export function parseTimeMinutes(value: string): number | null {
   if (typeof value !== "string") return null;
   const match = TIME_RE.exec(value.trim());
@@ -15,6 +16,7 @@ export function parseTimeMinutes(value: string): number | null {
   return Number(match[1]) * 60 + Number(match[2]);
 }
 
+// แปลงจำนวนนาทีหลังเที่ยงคืนกลับเป็นข้อความ HH:mm
 export function formatMinutesToTime(totalMinutes: number): string {
   const clamped = Math.max(0, Math.min(23 * 60 + 59, totalMinutes));
   const h = Math.floor(clamped / 60);
@@ -22,6 +24,7 @@ export function formatMinutesToTime(totalMinutes: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
+// ตรวจว่าช่วงเวลาเรียนเริ่มและสิ้นสุดถูกต้องและไม่ซ้อนทับหรือไม่
 export function validatePeriodWindow(
   input: { periodNo: unknown; startTime: unknown; endTime: unknown },
   existing: PeriodWindow[],
@@ -61,6 +64,7 @@ export function validatePeriodWindow(
   return { ok: true, periodNo, startTime, endTime };
 }
 
+// เสนอเวลาเริ่มคาบถัดไปจากเวลาสิ้นสุดและช่วงพักที่กำหนด
 export function suggestNextPeriod(existing: PeriodWindow[]): {
   periodNo: number;
   startTime: string;

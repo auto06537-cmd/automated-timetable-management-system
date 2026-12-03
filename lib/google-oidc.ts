@@ -50,6 +50,7 @@ export type GoogleJwk = {
   e?: string;
 };
 
+// อ่านและตรวจการตั้งค่า Google OIDC ที่จำเป็นต่อการเข้าสู่ระบบ
 export function getGoogleOidcConfig(): GoogleOidcConfig | null {
   const origin = getAppOrigin();
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
@@ -63,6 +64,7 @@ export function getGoogleOidcConfig(): GoogleOidcConfig | null {
   };
 }
 
+// จำกัดปลายทาง redirect ให้เป็นเส้นทางภายในระบบที่ปลอดภัย
 export function sanitizeInternalRedirect(next: string | null | undefined, origin: URL, fallback = "/workspaces"): string | null {
   if (next === null || next === undefined || next === "") return fallback;
   if (typeof next !== "string") return null;
@@ -77,6 +79,7 @@ export function sanitizeInternalRedirect(next: string | null | undefined, origin
   }
 }
 
+// สร้าง state, nonce และ PKCE verifier สำหรับป้องกันการปลอมคำขอ OIDC
 export function createOidcFlowState(
   redirectTo: string,
   nowMs = Date.now(),
@@ -98,10 +101,12 @@ export function createOidcFlowState(
   return { flow, codeChallenge };
 }
 
+// เข้ารหัสข้อมูลชั่วคราวของ OIDC flow เพื่อเก็บใน cookie
 export function encodeOidcFlowCookie(flow: GoogleOidcFlowState): string {
   return Buffer.from(JSON.stringify(flow), "utf8").toString("base64url");
 }
 
+// ถอดรหัสและตรวจรูปแบบข้อมูล OIDC flow จาก cookie
 export function decodeOidcFlowCookie(raw: string | undefined, nowMs = Date.now()): GoogleOidcFlowState | null {
   if (!raw || raw.length > 2048) return null;
   try {
@@ -131,6 +136,7 @@ export function decodeOidcFlowCookie(raw: string | undefined, nowMs = Date.now()
   }
 }
 
+// เปรียบเทียบ secret โดยลดการรั่วของเวลาจากความต่างของข้อมูล
 export function constantTimeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
@@ -138,6 +144,7 @@ export function constantTimeEqual(a: string, b: string): boolean {
   return timingSafeEqual(bufA, bufB);
 }
 
+// ประกอบ URL สำหรับเริ่มขั้นตอน Google Sign-In ด้วยค่าที่ตรวจแล้ว
 export function buildGoogleAuthUrl(params: {
   clientId: string;
   redirectUri: string;
@@ -160,6 +167,7 @@ export function buildGoogleAuthUrl(params: {
 
 let cachedJwks: { keys: GoogleJwk[]; expiresAt: number } | null = null;
 
+// ดึงชุด public keys ของ Google สำหรับตรวจลายเซ็น ID token
 export async function fetchGoogleJwks(
   fetchFn: typeof fetch = fetch,
   forceRefresh = false,
@@ -181,6 +189,7 @@ export async function fetchGoogleJwks(
   return keys;
 }
 
+// ตรวจลายเซ็นและ claims ของ ID token แล้วคืนข้อมูลบัญชีที่เชื่อถือได้
 export function verifyGoogleIdToken(
   idToken: string,
   params: {
@@ -260,6 +269,7 @@ export function verifyGoogleIdToken(
   return { sub: payload.sub, email, displayName };
 }
 
+// แลก authorization code กับ Google เพื่อรับ token ของ OIDC flow
 export async function exchangeGoogleAuthorizationCode(params: {
   code: string;
   clientId: string;
@@ -293,6 +303,7 @@ export async function exchangeGoogleAuthorizationCode(params: {
   return { idToken: data.id_token };
 }
 
+// แทนข้อผิดพลาดเมื่ออีเมล Google ขัดแย้งกับบัญชีที่มีอยู่
 export class GoogleAccountEmailConflictError extends Error {
   constructor() {
     super("Google email conflicts with an existing password-based account");

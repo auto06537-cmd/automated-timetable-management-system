@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
+// จัดการการตอบรับคำเชิญจากฝั่งเบราว์เซอร์และแสดงผลสถานะ
 export default function AcceptInvitationClient({
   token,
   isGoogleSignedIn,

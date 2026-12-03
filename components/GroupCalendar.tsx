@@ -5,6 +5,7 @@ import { datesFromPolicy, isWeeklyClosed, type CalendarPolicy, type InternshipMo
 
 const days = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์"];
 
+// แสดงปฏิทินและหมายเหตุของกลุ่มเรียนตามข้อมูลที่ได้รับ
 export default function GroupCalendar({ group, onSaved }: {
   group: CalendarPolicy & { id: number; name: string };
   onSaved: (policy: CalendarPolicy) => void;

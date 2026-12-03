@@ -23,6 +23,7 @@ interface Issue {
   missingPeriods?: number;
 }
 
+// ตรวจตารางเรียนกับข้อกำหนดและสรุปข้อผิดพลาดหรือการชนกัน
 export async function validateTimetable(prisma: ValidationQueries, classGroupId?: number, termId?: number | null) {
   const issues: Issue[] = [];
   const termWhere = termId === undefined ? {} : { termId };

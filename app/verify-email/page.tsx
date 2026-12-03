@@ -2,6 +2,7 @@ import VerifyEmailClient from "@/components/VerifyEmailClient";
 
 export const dynamic = "force-dynamic";
 
+// แสดงหน้าตรวจสอบและยืนยันอีเมลของบัญชี
 export default function VerifyEmailPage({
   searchParams,
 }: {

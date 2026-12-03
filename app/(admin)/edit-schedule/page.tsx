@@ -34,6 +34,7 @@ const COLORS = [
   "bg-cyan-50 text-cyan-800 border-cyan-100",
 ];
 
+// โหลดข้อมูลตั้งต้นสำหรับหน้าแก้ไขตารางเรียนและตรวจสิทธิ์ของผู้ใช้
 export default function EditSchedulePage() {
   const [groups, setGroups] = useState<ClassGroup[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);

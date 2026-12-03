@@ -29,10 +29,12 @@ export type PrintVersionCheckResult =
 
 const DAY_NAMES = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"];
 
+// แปลงวันที่เป็นชื่อวันภาษาไทยสำหรับเอกสารพิมพ์
 export function thaiWeekday(dayOfWeek: number): string {
   return DAY_NAMES[dayOfWeek] ? `วัน${DAY_NAMES[dayOfWeek]}` : `วันที่ ${dayOfWeek}`;
 }
 
+// รวบรวมกลุ่มเรียนที่มีอยู่ใน snapshot ฉบับเผยแพร่
 export function extractSnapshotGroups(entries: PrintablePublishedEntry[]): SnapshotGroupOption[] {
   const seen = new Map<string, SnapshotGroupOption>();
   for (const entry of entries) {
@@ -50,6 +52,7 @@ export function extractSnapshotGroups(entries: PrintablePublishedEntry[]): Snaps
   return Array.from(seen.values()).sort((a, b) => a.name.localeCompare(b.name, "th"));
 }
 
+// กรองรายการ snapshot ตามกลุ่ม วิชา ครู หรือห้องที่เลือก
 export function filterSnapshotEntries(
   entries: PrintablePublishedEntry[],
   selectedGroupKey: string,
@@ -63,6 +66,7 @@ export function filterSnapshotEntries(
   );
 }
 
+// ตรวจสถานะเวอร์ชันก่อนอนุญาตให้พิมพ์ตาราง
 export function evaluatePrintVersionStatus(
   loadedVersionNo: number,
   latest: { published: boolean; version: { versionNo: number } | null },
@@ -89,6 +93,7 @@ export function evaluatePrintVersionStatus(
   };
 }
 
+// จัดรูปแบบชื่อกลุ่มเรียนของรายการเพื่อแสดงในเอกสารพิมพ์
 export function formatEntryGroupsLabel(entry: PrintablePublishedEntry): string {
   const names = entry.groups.map(g => g.classGroupName).filter(Boolean);
   if (names.length === 0) return entry.primaryClassGroupName || "—";

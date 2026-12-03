@@ -95,6 +95,7 @@ export function backupSqliteDatabase(sourcePath: string, backupPath: string): Ba
   return { sourcePath: src, backupPath: dst, sizeBytes, backupMs };
 }
 
+// ตรวจไฟล์สำรอง SQLite ว่าเปิดได้และมีโครงสร้างฐานข้อมูลที่ใช้ได้
 export function verifySqliteDatabase(dbPath: string): SqliteIntegritySummary {
   const target = resolve(dbPath);
   if (!existsSync(target)) {

@@ -10,6 +10,7 @@ interface Stats {
   periods: number;
 }
 
+// โหลดข้อมูลสรุปเพื่อแสดงหน้าแดชบอร์ดของระบบ
 export default function DashboardPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState("");

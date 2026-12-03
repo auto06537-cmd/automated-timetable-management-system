@@ -7,6 +7,7 @@ import { isSubjectEligible } from "@/lib/group-subject-requirements";
 type Subject = { id: number; name: string; code: string; periodsPerWeek: number; eligibleYears: { year: number }[] };
 type Requirement = { subjectId: number; periodsPerWeek: number };
 
+// แสดงและแก้จำนวนคาบที่แต่ละวิชาต้องเรียนในกลุ่ม
 export default function GroupSubjectRequirements({ groupId, groupName }: { groupId: number; groupName: string }) {
   const [subjects, setSubjects] = useState<Subject[] | null>(null);
   const [year, setYear] = useState<number>();

@@ -1,10 +1,12 @@
 export const MAX_GENERATION_SEED = 2147483647;
 
+// แปลง seed ที่รับมาเป็นค่าที่ใช้สร้างตารางแบบทำซ้ำผลเดิมได้
 export function parseGenerationSeed(value: unknown): number | undefined {
   return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= MAX_GENERATION_SEED
     ? value : undefined;
 }
 
+// สร้าง seed ใหม่สำหรับสุ่มผลการจัดตาราง
 export function newGenerationSeed() {
   return Math.floor(Math.random() * MAX_GENERATION_SEED) + 1;
 }

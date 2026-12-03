@@ -9,6 +9,7 @@ interface Summary { roomId: number; roomName: string; used: number; total: numbe
 
 const DAY_NAMES = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
 
+// รวบรวมข้อมูลการใช้ห้องเรียนเพื่อแสดงรายงานตามช่วงเวลา
 export default function RoomUsagePage() {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);

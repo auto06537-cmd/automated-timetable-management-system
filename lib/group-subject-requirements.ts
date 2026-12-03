@@ -1,12 +1,14 @@
 type Subject = { id: number; periodsPerWeek: number; subjectType?: string; eligibleYears?: { year: number }[] };
 type Group = { id: number; year?: number; subjectRequirements?: { subjectId: number; periodsPerWeek: number }[] };
 
+// ตรวจว่าวิชาอยู่ในรายการที่กลุ่มเรียนสามารถเลือกได้หรือไม่
 export function isSubjectEligible(subject: { eligibleYears?: { year: number }[] }, year?: number) {
   return !subject.eligibleYears?.length || subject.eligibleYears.some(rule => rule.year === year);
 }
 
 export const subjectYearMismatch = "รายวิชานี้ไม่เปิดให้ชั้นปีของกลุ่มเรียน";
 
+// รวมจำนวนคาบที่ต้องจัดให้แต่ละกลุ่มจากข้อกำหนดรายวิชา
 export function requiredPeriodsByGroup(groups: Group[], subjects: Subject[]) {
   return new Map(groups.map(group => {
     const configured = group.subjectRequirements ?? [];
@@ -17,6 +19,7 @@ export function requiredPeriodsByGroup(groups: Group[], subjects: Subject[]) {
   }));
 }
 
+// สร้างลายเซ็นข้อมูลข้อกำหนดเพื่อเปรียบเทียบการเปลี่ยนแปลง
 export function requirementSignature(requirements: Map<number, Map<number, number>>) {
   const byId = <T>(a: [number, T], b: [number, T]) => a[0] - b[0];
   return JSON.stringify([...requirements.entries()].sort(byId)

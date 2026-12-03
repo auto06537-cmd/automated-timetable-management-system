@@ -18,6 +18,7 @@ interface LockedSlot { dayOfWeek: number; classGroupId: number; label: string; p
 const DAYS = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
 const COLORS = ["bg-indigo-50 text-indigo-800", "bg-emerald-50 text-emerald-800", "bg-amber-50 text-amber-800", "bg-rose-50 text-rose-800", "bg-purple-50 text-purple-800", "bg-cyan-50 text-cyan-800"];
 
+// รวบรวมข้อมูลภาพรวมรายปีการศึกษาและภาคเรียน
 export default function YearOverviewPage() {
   const [year, setYear] = useState(1);
   const [classGroups, setClassGroups] = useState<ClassGroup[]>([]);

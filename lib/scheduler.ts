@@ -445,6 +445,7 @@ export async function generateSchedulePaired(pairs: number[][], db: Db = prisma,
   return generate(groupIds, pairs, db, seed, termId);
 }
 
+// บันทึกผลตารางเรียนที่ผ่านการสร้างลงฐานข้อมูลของ workspace
 export async function saveSchedule(classGroupId: number, assignments: PendingPlan<Assignment[]>, db = prisma, termId?: number | null) {
   await saveAllSchedules(Object.assign(new Map([[classGroupId, assignments]]), {
     unplaced: assignments.unplaced,

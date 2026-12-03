@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import PublishedTimetableClient from "@/components/PublishedTimetableClient";
 import { getAuthenticatedSession } from "@/lib/workspace-session";
 
+// โหลดตารางเรียนฉบับเผยแพร่เพื่อแสดงแก่ผู้ใช้
 export default async function PublishedTimetablePage() {
   const session = await getAuthenticatedSession({ cookies: cookies() });
   if (!session) redirect("/login");

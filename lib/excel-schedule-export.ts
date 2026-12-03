@@ -45,6 +45,7 @@ function enforceTextCells(sheet: XLSX.WorkSheet) {
   }
 }
 
+// สร้างสมุดงาน Excel จาก snapshot ตารางเรียนฉบับเผยแพร่
 export function publishedScheduleWorkbook(entries: PublishedSnapshotEntry[], meta: PublishedExportMeta) {
   const rows = [...entries]
     .sort((a, b) => a.dayOfWeek - b.dayOfWeek || a.periodNo - b.periodNo || a.subjectCode.localeCompare(b.subjectCode))
@@ -94,10 +95,12 @@ export function publishedScheduleWorkbook(entries: PublishedSnapshotEntry[], met
   return workbook;
 }
 
+// แปลงสมุดงาน Excel เป็นไบต์ XLSX สำหรับส่งกลับจาก API
 export function workbookToXlsxBuffer(workbook: XLSX.WorkBook): Buffer {
   return XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) as Buffer;
 }
 
+// สร้างสมุดงาน Excel สำหรับตารางเรียนของกลุ่มที่ระบุ
 export function scheduleWorkbook(group: string, schedules: ScheduleRow[], periods: TimeSlot[], calendarNotes: Record<number, string> = {}, week = "") {
   const timeById = new Map(periods.map(period => [period.id, period]));
   const rows = [...schedules].sort((a, b) => a.dayOfWeek - b.dayOfWeek || a.period.periodNo - b.period.periodNo)

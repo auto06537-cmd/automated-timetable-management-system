@@ -10,6 +10,7 @@ export type PublicationActor = {
 
 export type VersionStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
+// ระบุข้อผิดพลาดเฉพาะของขั้นตอนฉบับร่างและการเผยแพร่ตาราง
 export class PublicationError extends Error {
   readonly status: number;
   readonly code: string;
@@ -605,6 +606,7 @@ async function insertVersionEntriesInTx(
   }
 }
 
+// ค้นหาฉบับเผยแพร่ปัจจุบันของภาคเรียนใน workspace
 export async function findTermPublication(tx: TxClient, workspaceId: number, termId: number | null) {
   if (termId !== null) {
     return tx.termPublication.findUnique({
@@ -729,6 +731,7 @@ export async function createDraftVersionInTx(
   };
 }
 
+// สร้าง snapshot ฉบับร่างสำหรับเตรียมเผยแพร่หรือทบทวนตาราง
 export async function createDraftVersion(
   root: PrismaClient,
   workspaceId: number,

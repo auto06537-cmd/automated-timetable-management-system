@@ -21,6 +21,7 @@ interface ClassGroup { id: number; name: string; year: number; }
 
 const DAYS = ["", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์"];
 
+// เตรียมข้อมูลตารางเรียนและรุ่นเผยแพร่สำหรับหน้าพิมพ์
 export default function PrintPage() {
   const params = useSearchParams();
   const classGroupId = params.get("classGroupId");

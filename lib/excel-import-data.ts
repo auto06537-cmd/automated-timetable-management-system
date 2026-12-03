@@ -5,6 +5,7 @@ import { isSubjectEligible } from "./group-subject-requirements";
 
 type Fields = Record<string, string>;
 
+// ตรวจข้อมูลนำเข้าเทียบกับข้อมูลใน workspace และรายงานรายการผิดพลาด
 export async function inspectImport(tx: WorkspaceQueries, type: ImportType, rows: ImportRow[]) {
   const keyColumn = importKey(type);
   const keys = rows.map(({ values }) => values[keyColumn]);
@@ -119,6 +120,7 @@ export async function inspectImport(tx: WorkspaceQueries, type: ImportType, rows
   return { changes, issues, subjectIds };
 }
 
+// บันทึกรายการนำเข้าที่ผ่านการตรวจลงฐานข้อมูลของ workspace
 export async function applyImport(
   tx: WorkspaceQueries, type: ImportType, changes: ImportChange[], subjectIds: Map<string, number>, workspaceId: number,
 ) {

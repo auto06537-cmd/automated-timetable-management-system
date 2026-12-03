@@ -52,6 +52,7 @@ export interface RoomCheckResult {
 export const SUBJECT_ROOM_LOCK_MODES = ["NONE", "ANY_OF", "ALL_OF"] as const;
 export const ROOM_SUBJECT_LOCK_MODES = ["NONE", "ALLOW_ANY", "REQUIRE_ALL"] as const;
 
+// สร้างลายเซ็นกฎล็อกห้องเพื่อใช้ตรวจว่ากฎเปลี่ยนหรือไม่
 export function roomRuleSignature(rules: readonly RoomRuleRow[]): string {
   return JSON.stringify(
     [...rules]
@@ -65,6 +66,7 @@ export function roomRuleSignature(rules: readonly RoomRuleRow[]): string {
   );
 }
 
+// สรุปกฎห้องที่กำหนดจากรายวิชาไปยังห้อง
 export function summarizeSubjectRoomRule(
   subjectId: number,
   rules: readonly RoomRuleRow[],
@@ -76,6 +78,7 @@ export function summarizeSubjectRoomRule(
   return { mode, roomIds };
 }
 
+// สรุปกฎห้องที่อนุญาตหรือห้ามรายวิชาใช้
 export function summarizeRoomSubjectRule(
   roomId: number,
   rules: readonly RoomRuleRow[],
@@ -87,6 +90,7 @@ export function summarizeRoomSubjectRule(
   return { mode, subjectIds };
 }
 
+// ประเมินว่าห้องที่เลือกผ่านนโยบายล็อกของวิชาหรือไม่
 export function evaluateSubjectRoomPolicy(
   subject: RoomRuleSubjectInfo,
   rooms: readonly RoomRuleRoomInfo[],
@@ -193,6 +197,7 @@ export function evaluateSubjectRoomPolicy(
   };
 }
 
+// ตรวจว่ารายวิชาสามารถใช้ห้องที่ระบุได้หรือไม่
 export function checkRoomAllowedForSubject(
   subject: RoomRuleSubjectInfo,
   room: RoomRuleRoomInfo,
@@ -232,6 +237,7 @@ export function checkRoomAllowedForSubject(
   return { allowed: true };
 }
 
+// หารายการห้องบังคับที่ยังไม่ได้ถูกใช้ในตาราง
 export function missingRequiredRooms(
   policy: SubjectRoomPolicy,
   usedRoomIds: ReadonlySet<number>,
@@ -257,6 +263,7 @@ export type ParsedSubjectRoomLock =
   | { provided: true; ok: true; mode: SubjectRoomLockMode; roomIds: number[] }
   | { provided: true; ok: false; error: string };
 
+// ตรวจและแปลงข้อมูลคำขอล็อกห้องจากรายวิชา
 export function parseSubjectRoomLockInput(body: unknown): ParsedSubjectRoomLock {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { provided: false };
   const record = body as Record<string, unknown>;
@@ -300,6 +307,7 @@ export type ParsedRoomSubjectLock =
   | { provided: true; ok: true; mode: RoomSubjectLockMode; subjectIds: number[] }
   | { provided: true; ok: false; error: string };
 
+// ตรวจและแปลงข้อมูลคำขอล็อกความสัมพันธ์ระหว่างห้องกับวิชา
 export function parseRoomSubjectLockInput(body: unknown): ParsedRoomSubjectLock {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { provided: false };
   const record = body as Record<string, unknown>;

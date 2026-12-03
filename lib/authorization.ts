@@ -24,6 +24,7 @@ const ROLE_PERMISSIONS: Record<WorkspaceRole, ReadonlySet<WorkspacePermission>> 
   TEACHER: new Set(["teacher:read_own"]),
 };
 
+// ตรวจว่าบทบาทใน workspace ได้รับอนุญาตให้ทำ permission ที่ระบุหรือไม่
 export function hasWorkspacePermission(role: WorkspaceRole, permission: WorkspacePermission): boolean {
   return ROLE_PERMISSIONS[role].has(permission);
 }

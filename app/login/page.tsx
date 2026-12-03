@@ -4,6 +4,7 @@ import { isLocalDemoModeEnabled } from "@/lib/local-demo";
 
 export const dynamic = "force-dynamic";
 
+// เตรียมสถานะการเข้าสู่ระบบและแสดงหน้าล็อกอิน
 export default function LoginPage({
   searchParams,
 }: {

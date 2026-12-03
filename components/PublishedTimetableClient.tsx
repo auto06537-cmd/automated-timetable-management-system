@@ -30,6 +30,7 @@ type TermOption = {
   isActive: boolean;
 };
 
+// แสดงตารางเรียนฉบับเผยแพร่และจัดการตัวกรองบนหน้าเว็บ
 export default function PublishedTimetableClient({
   teacherOnly,
   workspaceName = "",

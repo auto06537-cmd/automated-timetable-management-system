@@ -12,6 +12,7 @@ export type TermScopeClient = {
   };
 };
 
+// ตรวจ termId ที่อาจไม่มีค่าและแปลงเป็นเลขจำนวนเต็มที่ใช้ได้
 export function parseOptionalTermId(raw: unknown): number | null | undefined | "INVALID" {
   if (raw === undefined || raw === null || raw === "") return undefined;
   if (raw === "legacy" || raw === "null") return null;
@@ -20,6 +21,7 @@ export function parseOptionalTermId(raw: unknown): number | null | undefined | "
   return n;
 }
 
+// เลือกภาคเรียนที่ใช้ดำเนินการภายใน workspace ตามค่าคำขอ
 export async function resolveWorkspaceTermId(
   db: TermScopeClient,
   workspaceId: number,

@@ -1,3 +1,4 @@
+// ตัดสินใจเปิด preview เฉพาะเมื่ออยู่ในโหมดพัฒนาและตั้งค่าอนุญาต
 export function isDevelopmentPreviewEnabled(
   nodeEnv: string | undefined,
   enabledFlag: string | undefined,
