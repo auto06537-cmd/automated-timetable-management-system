@@ -28,10 +28,12 @@ const migrations = [
   "20261204_subject_room_rules",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -45,6 +47,7 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง mock NextResponse ที่เก็บ status, headers และ JSON body.
 function makeNextResponse() {
   return {
     json: (body, init = {}) => ({
@@ -55,6 +58,7 @@ function makeNextResponse() {
   };
 }
 
+// ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
 function makeReq({ method = "GET", body, userToken, adminToken, workspaceHeader, origin = "https://timetable.example" } = {}) {
   const cookiesMap = new Map();
   if (userToken) cookiesMap.set("user_session", { value: userToken });
@@ -70,6 +74,7 @@ function makeReq({ method = "GET", body, userToken, adminToken, workspaceHeader,
   const stream = body === undefined
     ? null
     : new ReadableStream({
+        // เริ่ม transaction จำลองเพื่อให้ route ทำงานกับฐานข้อมูลทดสอบ.
         start(controller) {
           controller.enqueue(encoded);
           controller.close();
@@ -85,6 +90,7 @@ function makeReq({ method = "GET", body, userToken, adminToken, workspaceHeader,
   };
 }
 
+// เตรียมฐานข้อมูลชั่วคราว session และ dependency mock.
 async function setupHarness(t) {
   const folder = mkdtempSync(join(tmpdir(), "ws-members-test-"));
   const dbPath = join(folder, "fixture.db");
@@ -176,6 +182,7 @@ async function setupHarness(t) {
     "@/app/api/schedules/data": schedData,
   });
 
+  // สร้าง session token ของผู้ใช้ทดสอบ.
   async function issueUserToken(userId, activeWorkspaceId = null) {
     const token = createHash("sha256").update(`u-${userId}-${Math.random()}`).digest("base64url");
     await root.userSession.create({

@@ -6,6 +6,7 @@ const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
+// โหลด source module หรือข้อมูลตั้งต้นที่ test ต้องใช้.
 function load(file, bindings, result) {
   const code = readFileSync(join(__dirname, file), "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "");
   return runInNewContext(stripTypeScriptTypes(code) + "\n" + result, bindings);

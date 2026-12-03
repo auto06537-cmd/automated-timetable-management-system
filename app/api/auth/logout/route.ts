@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAppOrigin, revokeAdminSession, revokeUserSession, setAdminSessionCookie, setUserSessionCookie } from "@/lib/auth";
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: { ok: true } | { error: string }, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }

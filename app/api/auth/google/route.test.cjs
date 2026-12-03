@@ -25,10 +25,12 @@ const migrations = [
   "20261201_phase6_publication",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -42,7 +44,9 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง mock NextResponse ที่เก็บ status, headers และ JSON body.
 function makeNextResponse() {
+  // ผูก mock module เข้ากับ exports ของ route ที่ transpile แล้ว.
   function wrap(body, status, headers, location) {
     const cookieValues = new Map();
     return {
@@ -62,6 +66,7 @@ function makeNextResponse() {
   };
 }
 
+// ลงลายเซ็น JWT สำหรับจำลองผู้ใช้หรือผู้ดูแล.
 function signTestJwt(privateKey, header, payload) {
   const rawHeader = Buffer.from(JSON.stringify(header), "utf8").toString("base64url");
   const rawPayload = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
@@ -69,6 +74,7 @@ function signTestJwt(privateKey, header, payload) {
   return `${rawHeader}.${rawPayload}.${signature}`;
 }
 
+// เตรียมฐานข้อมูลและ mock Google OIDC สำหรับทดสอบ callback.
 async function setupGoogleHarness(t) {
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
   const publicJwk = { ...publicKey.export({ format: "jwk" }), kid: "test-key-1", alg: "RS256", use: "sig" };
@@ -172,6 +178,7 @@ async function setupGoogleHarness(t) {
     "@/lib/auth": auth,
   });
 
+  // ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
   function makeReq(urlString, { cookies = {}, headers = {}, method = "GET" } = {}) {
     const parsed = new URL(urlString, "https://timetable.example");
     return {
@@ -182,6 +189,7 @@ async function setupGoogleHarness(t) {
     };
   }
 
+  // สร้าง Google ID token ทดสอบพร้อม claims และลายเซ็น.
   function makeIdToken(overrides = {}, signingKey = privateKey) {
     const nowSec = Math.floor(Date.now() / 1000);
     return signTestJwt(
@@ -322,6 +330,7 @@ test("Google OIDC callback verifies token, keeps same account on email change, r
 test("Google OIDC callback rejects bad state, bad nonce, expired token, wrong aud/iss, bad signature, and unverified email", async t => {
   const h = await setupGoogleHarness(t);
 
+  // เริ่ม OIDC flow ด้วย request จำลองและเก็บ state/cookie.
   async function startFlow() {
     const res = await h.startRoute.GET(h.makeReq("/api/auth/google/start"));
     const raw = res.cookieValues.get("google_oidc_flow").value;

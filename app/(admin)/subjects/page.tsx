@@ -56,6 +56,7 @@ export default function SubjectsPage() {
   const [deleteError, setDeleteError] = useState("");
   const [loadError, setLoadError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async () => {
     setLoadError("");
     try {
@@ -79,6 +80,7 @@ export default function SubjectsPage() {
   };
   useEffect(() => { void load(); }, []);
 
+  // จัดการ resetForm ของหน้าผู้ดูแลและอัปเดต state ที่เกี่ยวข้อง.
   const resetForm = () => {
     setForm({ code: "", name: "", periodsPerWeek: "", isCommon: false, subjectType: "REGULAR" });
     setEligibleYears([]);
@@ -88,10 +90,12 @@ export default function SubjectsPage() {
     setSaveError("");
   };
 
+  // จัดการ toggleRoom ของหน้าผู้ดูแลและอัปเดต state ที่เกี่ยวข้อง.
   const toggleRoom = (roomId: number, checked: boolean) => {
     setLockedRoomIds(prev => (checked ? [...new Set([...prev, roomId])] : prev.filter(id => id !== roomId)));
   };
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   const save = async () => {
     setLoading(true);
     setSaveError("");
@@ -124,6 +128,7 @@ export default function SubjectsPage() {
     }
   };
 
+  // ลบรายการที่เลือกผ่าน API และโหลดรายการใหม่หลังทำสำเร็จ.
   const del = async (id: number) => {
     if (!confirm("ลบรายวิชานี้?")) return;
     setDeleteError("");
@@ -139,6 +144,7 @@ export default function SubjectsPage() {
     }
   };
 
+  // จัดการ edit ของหน้าผู้ดูแลและอัปเดต state ที่เกี่ยวข้อง.
   const edit = (s: Subject) => {
     setEditId(s.id);
     setEligibleYears(s.eligibleYears?.map(rule => rule.year) ?? []);

@@ -116,6 +116,7 @@ export default function PublishedTimetableClient({
     ? (teacherLabel ? `เฉพาะตารางสอนของ ${teacherLabel}` : "เฉพาะตารางสอนของฉัน")
     : (selectedGroup ? `กลุ่มเรียน ${selectedGroup.name}` : "ทุกกลุ่มเรียนในชุดงาน");
 
+  // จัดการ reloadTimetable ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function reloadTimetable() {
     setState(null);
     setError("");
@@ -126,6 +127,7 @@ export default function PublishedTimetableClient({
     setAttempt(value => value + 1);
   }
 
+  // จัดการ downloadExcel ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function downloadExcel() {
     if (!state?.version || downloadRequest.current) return;
     const basePath = teacherOnly ? "/api/teacher/published-schedule/export" : "/api/published-timetable/export";
@@ -171,6 +173,7 @@ export default function PublishedTimetableClient({
     }
   }
 
+  // จัดการ handlePrintClick ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function handlePrintClick() {
     if (!state?.version || checkingPrint) return;
     const path = teacherOnly ? "/api/teacher/published-schedule" : "/api/published-timetable";
@@ -205,6 +208,7 @@ export default function PublishedTimetableClient({
     }
   }
 
+  // จัดการ printLoadedVersionAnyway ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function printLoadedVersionAnyway() {
     if (!state?.version) return;
     window.print();

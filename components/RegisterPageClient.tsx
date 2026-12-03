@@ -17,6 +17,7 @@ export default function RegisterPageClient({
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<{ message: string; ok: boolean; verificationUrl?: string } | null>(null);
 
+  // ตรวจและส่งแบบฟอร์มไปยัง API แล้วแสดงผลการบันทึก.
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;

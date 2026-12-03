@@ -24,12 +24,14 @@ let activeBcryptJobs = 0;
 
 // ระบุข้อผิดพลาดเมื่อจำนวนงาน bcrypt พร้อมกันถึงขีดจำกัด
 export class BcryptConcurrencyLimitError extends Error {
+  // ใช้แจ้งว่าเกินจำนวนงาน bcrypt ที่อนุญาตให้ทำพร้อมกัน.
   constructor() {
     super("Too many concurrent password hashing or verification requests");
     this.name = "BcryptConcurrencyLimitError";
   }
 }
 
+// ปรับรูปแบบ IP address ก่อนใช้เป็น key สำหรับจำกัดคำขอ.
 function normalizeIp(raw: string | null | undefined): string | null {
   if (!raw) return null;
   let value = raw.trim().toLowerCase();
@@ -41,6 +43,7 @@ function normalizeIp(raw: string | null | undefined): string | null {
   return value;
 }
 
+// อ่านรายการ proxy ที่ระบบเชื่อถือจากการตั้งค่า.
 function getTrustedProxySet(): Set<string> {
   const raw = process.env.TRUSTED_PROXY_IPS ?? "";
   const set = new Set<string>();
@@ -51,6 +54,7 @@ function getTrustedProxySet(): Set<string> {
   return set;
 }
 
+// เลือก header ของ proxy ที่อนุญาตให้ใช้หา IP ต้นทาง.
 function getTrustedProxyHeader(): string {
   const configured = (process.env.TRUSTED_PROXY_HEADER ?? "x-forwarded-for").trim().toLowerCase();
   return ALLOWED_PROXY_HEADERS.has(configured) ? configured : "x-forwarded-for";
@@ -121,6 +125,7 @@ export function getActiveBcryptJobsForTest(): number {
   return activeBcryptJobs;
 }
 
+// ดึงหรือสร้าง bucket ตัวนับสำหรับ rate limit key นั้น.
 function getBucket(name: string) {
   let bucket = buckets.get(name);
   if (!bucket) {
@@ -130,6 +135,7 @@ function getBucket(name: string) {
   return bucket;
 }
 
+// ลบ timestamp ที่พ้นหน้าต่างเวลาของ rate limit.
 function pruneBucket(bucket: Map<string, RateLimitEntry>, nowMs: number) {
   if (bucket.size < MAX_KEYS_PER_BUCKET) return;
   for (const [key, entry] of bucket.entries()) {

@@ -18,6 +18,7 @@ export default function AcceptInvitationClient({
   const [error, setError] = useState("");
   const [accepted, setAccepted] = useState<{ workspaceName: string; role: string } | null>(null);
 
+  // จัดการ accept ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function accept() {
     if (busy || !token) return;
     setBusy(true);

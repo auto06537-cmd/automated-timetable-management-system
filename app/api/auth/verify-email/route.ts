@@ -26,14 +26,17 @@ const VERIFY_MAX_PER_IP = 15;
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_BYTES = 72;
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status: number, extraHeaders?: Record<string, string>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 }
 
+// คำนวณ SHA-256 ของ token เพื่อค้นหา session โดยไม่เก็บ token ดิบ.
 function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
+// ตรวจว่า Prisma แจ้งอีเมลซ้ำจากข้อจำกัด unique หรือไม่.
 function isUniqueEmailError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   if ("code" in error && error.code === "P2002") return true;

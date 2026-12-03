@@ -15,6 +15,7 @@ interface TeacherSchedule {
 }
 
 const DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
+// สร้างชื่อกลุ่มเรียนที่อ่านง่ายจากข้อมูลชั้นปีและห้อง.
 function groupLabel(schedule: TeacherSchedule) {
   return [...new Set([schedule.classGroup.name, ...(schedule.groups ?? []).map(group => group.classGroup.name)])].join(", ");
 }
@@ -38,6 +39,7 @@ export default function TeacherSchedulePage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
+  // โหลดข้อมูลตั้งต้นที่จำเป็นก่อนแสดงตารางครู.
   const loadInitial = async () => {
     setLoading(true);
     setError("");
@@ -75,6 +77,7 @@ export default function TeacherSchedulePage() {
 
   useEffect(() => { void loadInitial(); }, []);
 
+  // โหลดตารางสอนของครูที่เลือกและปรับ state ของหน้า.
   const loadSchedule = async (teacher: Teacher) => {
     setSelectedTeacher(teacher);
     setError("");
@@ -95,6 +98,7 @@ export default function TeacherSchedulePage() {
     }
   };
 
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (day: number, periodId: number) =>
     schedules.find((s) => s.dayOfWeek === day && s.period.id === periodId);
 

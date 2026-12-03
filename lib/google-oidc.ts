@@ -306,6 +306,7 @@ export async function exchangeGoogleAuthorizationCode(params: {
 
 // แทนข้อผิดพลาดเมื่ออีเมล Google ขัดแย้งกับบัญชีที่มีอยู่
 export class GoogleAccountEmailConflictError extends Error {
+  // สร้างข้อผิดพลาดเฉพาะเมื่ออีเมล Google ชนกับบัญชีที่สมัครด้วยรหัสผ่าน.
   constructor() {
     super("Google email conflicts with an existing password-based account");
     this.name = "GoogleAccountEmailConflictError";

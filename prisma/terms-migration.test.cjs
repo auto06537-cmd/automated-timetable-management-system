@@ -10,6 +10,7 @@ const { test } = require("node:test");
 const projectRoot = join(__dirname, "..");
 const migrationSqlPath = join(__dirname, "migrations", "20261202_academic_terms_and_offerings", "migration.sql");
 
+// ใช้ migration ที่จำเป็นเพื่อเตรียมฐานข้อมูลทดสอบ.
 function runMigrate(dbPath) {
   const dbUrl = "file:" + dbPath.replaceAll("\\", "/");
   const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";

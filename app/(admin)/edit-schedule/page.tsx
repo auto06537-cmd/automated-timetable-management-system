@@ -98,6 +98,7 @@ export default function EditSchedulePage() {
     return () => controller.abort();
   }, [selectedGroup, scheduleRefresh]);
 
+  // ล้างผลตรวจตารางเดิมก่อนเริ่มตรวจรอบใหม่.
   const clearValidation = () => {
     validationRun.current++;
     setIssues([]);
@@ -107,6 +108,7 @@ export default function EditSchedulePage() {
     setValidating(false);
   };
 
+  // ส่งตารางไปตรวจข้อกำหนดและเก็บผลที่จะแสดงให้ผู้ใช้.
   const validate = async (wholeWorkspace: boolean) => {
     clearValidation();
     const run = validationRun.current;
@@ -134,16 +136,19 @@ export default function EditSchedulePage() {
     }
   };
 
+  // ค้นหาคาบที่ตรงกับกลุ่ม วัน และช่วงเวลาที่ระบุ.
   const lessonSlot = (lesson: Schedule): MoveSlot => ({
     dayOfWeek: lesson.dayOfWeek, periodId: lesson.period.id, roomId: lesson.room.id,
   });
 
+  // เตรียมข้อมูลการย้ายคาบและเปิดหน้าตรวจทานก่อนยืนยัน.
   function openReview(lesson: Schedule, target = lessonSlot(lesson)) {
     if (lesson.isLocked) return;
     setMsg("");
     setReview({ lesson, target });
   }
 
+  // แปลงตำแหน่งลากวางเป็นคำขอย้ายคาบและขอ preview ผลกระทบ.
   function handleDrop(dayOfWeek: number, periodId: number) {
     const lesson = dragging.current;
     dragging.current = null;
@@ -152,18 +157,21 @@ export default function EditSchedulePage() {
     openReview(lesson, { dayOfWeek, periodId, roomId: lesson.room.id });
   }
 
+  // โหลดตารางล่าสุดหลังแก้ไข ย้าย หรือลบคาบ.
   function refreshSchedules() {
     setLoadedGroup(null);
     setScheduleRefresh(value => value + 1);
     clearValidation();
   }
 
+  // ยืนยันว่าการย้ายคาบบันทึกแล้วและปรับข้อมูลตารางบนหน้า.
   function moveSaved(draftNumber?: number) {
     setReview(null);
     refreshSchedules();
     setMsg(draftNumber === undefined ? "✅ บันทึกการย้ายคาบแล้ว" : "✅ บันทึกการย้ายคาบเป็นฉบับร่างที่ " + draftNumber);
   }
 
+  // ส่งคำขอลบคาบที่เลือกแล้วปรับตารางเมื่อสำเร็จ.
   async function deleteSlot(id: number) {
     if (!window.confirm("ลบคาบนี้?")) return;
     setMsg("");
@@ -189,6 +197,7 @@ export default function EditSchedulePage() {
   let ci = 0;
   schedules.forEach(s => { if (!subjectColorMap[s.subject.name]) subjectColorMap[s.subject.name] = COLORS[ci++ % COLORS.length]; });
 
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (day: number, periodId: number) =>
     loadedGroup === selectedGroup ? schedules.find(s => s.dayOfWeek === day && s.period.id === periodId) : undefined;
 

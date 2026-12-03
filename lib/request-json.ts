@@ -3,6 +3,7 @@
 export class RequestBodyError extends Error {
   readonly status: number;
 
+  // เก็บ HTTP status ที่ route ใช้ตอบเมื่อ body ผิดรูปแบบหรือเกินขนาด.
   constructor(status: number, message: string) {
     super(message);
     this.status = status;

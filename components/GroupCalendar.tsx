@@ -18,6 +18,7 @@ export default function GroupCalendar({ group, onSaved }: {
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   async function save() {
     setBusy(true);
     setError(false);

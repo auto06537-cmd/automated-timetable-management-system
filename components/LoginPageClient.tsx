@@ -22,6 +22,7 @@ export default function LoginPageClient({
   const [status, setStatus] = useState<{ message: string; ok: boolean } | null>(null);
   const [showPreview, setShowPreview] = useState(false);
 
+  // จัดการ enterLocalDemo ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function enterLocalDemo() {
     if (pending || demoPending) return;
     setDemoPending(true);
@@ -44,6 +45,7 @@ export default function LoginPageClient({
     }
   }
 
+  // จัดการ submitEmailLogin ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function submitEmailLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending || demoPending) return;

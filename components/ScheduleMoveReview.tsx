@@ -33,9 +33,11 @@ type Props = {
 };
 
 class ReplanRequestError extends Error {
+  // เก็บ HTTP status และ conflict ที่ API ส่งกลับเพื่อให้หน้าตรวจแผนแสดงสาเหตุได้.
   constructor(message: string, readonly status: number, readonly conflicts: ReplanConflict[] = []) { super(message); }
 }
 
+// จัดการ post ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
 async function post<T>(action: "preview" | "confirm", payload: object, signal?: AbortSignal): Promise<T> {
   const response = await workspaceFetch("/api/schedules/replan/" + action, {
     method: "POST",
@@ -52,6 +54,7 @@ async function post<T>(action: "preview" | "confirm", payload: object, signal?: 
   return data as T;
 }
 
+// จัดการ slotLabel ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
 function slotLabel(slot: ReplanSlotSnapshot) {
   return slot.dayName + " · คาบ " + slot.periodNo + " · " + slot.startTime + "–" + slot.endTime + " · ห้อง " + slot.roomName;
 }
@@ -114,6 +117,7 @@ export default function ScheduleMoveReview({
     onTargetChange?.(target);
   }, [target, onTargetChange]);
 
+  // จัดการ changeTarget ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function changeTarget(next: MoveSlot) {
     setError("");
     setConflicts([]);
@@ -124,6 +128,7 @@ export default function ScheduleMoveReview({
     setTarget(next);
   }
 
+  // จัดการ reloadPreview ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function reloadPreview() {
     setError("");
     setConflicts([]);
@@ -133,6 +138,7 @@ export default function ScheduleMoveReview({
     setRevision(value => value + 1);
   }
 
+  // ส่งการยืนยันรายการที่ตรวจทานแล้วไปยัง API.
   async function confirm() {
     if (!preview || !plan || checking || needsPreview || pending.current) return;
     pending.current = true;
@@ -163,6 +169,7 @@ export default function ScheduleMoveReview({
     }
   }
 
+  // จัดการ describe ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function describe(slot: MoveSlot) {
     const period = periods.find(item => item.id === slot.periodId);
     const room = rooms.find(item => item.id === slot.roomId);

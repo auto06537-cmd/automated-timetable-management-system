@@ -7,10 +7,12 @@ import { cloneWorkspaceData } from "@/lib/workspace-clone";
 import { readJsonBody, RequestBodyError } from "@/lib/request-json";
 import { isObject, positiveInt } from "../schedules/data";
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// ตรวจ origin และค่าป้องกัน CSRF ก่อนยอมรับคำขอที่เปลี่ยนข้อมูล.
 function checkCsrf(req: NextRequest) {
   const origin = getAppOrigin();
   if (!origin) return reply({ error: "ระบบยังตั้งค่าไม่พร้อม" }, 503);

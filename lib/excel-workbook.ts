@@ -16,6 +16,7 @@ export async function readImportWorkbook(file: File) {
   if (range.s.r !== 0 || range.e.c >= 20 || range.e.r > maxImportRows || data["!fullref"] && XLSX.utils.decode_range(data["!fullref"]).e.r > maxImportRows) {
     throw new Error(`หัวตารางต้องอยู่แถวแรกและมีข้อมูลไม่เกิน ${maxImportRows} แถว`);
   }
+  // ดึงค่าข้อความจากเซลล์ workbook และจัดการกรณีเซลล์ว่าง.
   function text(row: number, col: number) {
     const address = XLSX.utils.encode_cell({ r: row, c: col });
     const cell = data[address] as XLSX.CellObject | undefined;

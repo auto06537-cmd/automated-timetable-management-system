@@ -22,12 +22,14 @@ export function getAppOrigin(): URL | null {
   }
 }
 
+// คำนวณ SHA-256 ของ token เพื่อค้นหา session โดยไม่เก็บ token ดิบ.
 function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
 type SessionRequest = { cookies: { get(name: string): { value: string } | undefined } };
 
+// ดึง token hash จาก cookie หรือ header ของคำขอ.
 function extractTokenHash(req: SessionRequest, cookieName: string) {
   const token = req.cookies.get(cookieName)?.value;
   return token && /^[A-Za-z0-9_-]{43}$/.test(token) ? hashToken(token) : null;

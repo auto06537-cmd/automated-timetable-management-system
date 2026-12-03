@@ -26,6 +26,7 @@ export default function TeachersPage() {
   const [busyForm, setBusyForm] = useState({ dayOfWeek: "1", periodId: "", reason: "" });
   const [loadError, setLoadError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async () => {
     setLoadError("");
     try {
@@ -52,6 +53,7 @@ export default function TeachersPage() {
 
   useEffect(() => { void load(); }, []);
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   const save = async () => {
     const method = editId ? "PUT" : "POST";
     const url = editId ? `/api/teachers/${editId}` : "/api/teachers";
@@ -73,16 +75,19 @@ export default function TeachersPage() {
     setSelectedSubjects([]); setEditId(null); load();
   };
 
+  // ลบรายการที่เลือกผ่าน API และโหลดรายการใหม่หลังทำสำเร็จ.
   const del = async (id: number) => {
     if (!confirm("ลบครูคนนี้?")) return;
     await workspaceFetch(`/api/teachers/${id}`, { method: "DELETE" }); load();
   };
 
+  // เปิดรายละเอียดของครูหรือรายการที่ผู้ใช้เลือก.
   const openDetail = (t: Teacher) => {
     setSelectedTeacher(t);
     setSelectedSubjects(t.teacherSubjects.map((ts) => ts.subject.id));
   };
 
+  // บันทึกรายวิชาที่ผูกกับครูและโหลดข้อมูลล่าสุด.
   const saveSubjects = async () => {
     if (!selectedTeacher) return;
     await workspaceFetch(`/api/teachers/${selectedTeacher.id}`, {
@@ -98,6 +103,7 @@ export default function TeachersPage() {
     alert("บันทึกวิชาแล้ว!");
   };
 
+  // บันทึกช่วงเวลาที่ครูไม่สะดวกสอน.
   const addBusy = async () => {
     if (!selectedTeacher || !busyForm.periodId) return;
     await workspaceFetch(`/api/teachers/${selectedTeacher.id}/busy`, {
@@ -108,12 +114,14 @@ export default function TeachersPage() {
     load();
   };
 
+  // ลบช่วงเวลาที่กำหนดว่าครูไม่สะดวกสอน.
   const removeBusy = async (busyId: number) => {
     if (!selectedTeacher) return;
     await workspaceFetch(`/api/teachers/${selectedTeacher.id}/busy?busyId=${busyId}`, { method: "DELETE" });
     load();
   };
 
+  // สลับสถานะการเลือกรายวิชาหรือห้องในฟอร์ม.
   const toggleSubject = (id: number) => {
     setSelectedSubjects((prev) =>
       prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]

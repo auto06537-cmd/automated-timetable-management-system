@@ -27,6 +27,7 @@ const migrations = [
   "20261201_phase6_publication",
 ];
 
+// ดำเนินขั้นตอน transpile ของสคริปต์ตรวจระบบหรือ benchmark.
 function transpile(relPath, modules = {}) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {

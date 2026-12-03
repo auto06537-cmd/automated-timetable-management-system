@@ -21,6 +21,7 @@ type DatabaseSyncConstructor = new (
 ) => SqliteDatabaseLike;
 
 const nodeRequire = createRequire(resolve("package.json"));
+// เปิดฐานข้อมูล SQLite ด้วยโหมดที่ฟังก์ชันสำรองต้องใช้.
 function openSqlite(location: string, options?: { open?: boolean; readOnly?: boolean }): SqliteDatabaseLike {
   const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: DatabaseSyncConstructor };
   return new DatabaseSync(location, options);
@@ -65,6 +66,7 @@ export type RestoreResult = {
   verification: SqliteIntegritySummary;
 };
 
+// escape string ก่อนประกอบ SQL literal สำหรับ SQLite.
 function escapeSqlLiteral(value: string): string {
   return value.replaceAll("'", "''");
 }
@@ -109,6 +111,7 @@ export function verifySqliteDatabase(dbPath: string): SqliteIntegritySummary {
     const integrityRow = db.prepare("PRAGMA integrity_check").get() as { integrity_check: string } | undefined;
     const fkRows = db.prepare("PRAGMA foreign_key_check").all();
 
+    // นับจำนวนแถวของตารางในฐานข้อมูลที่เปิดไว้.
     const countOf = (table: string) =>
       Number((db.prepare(`SELECT COUNT(*) AS c FROM "${table}"`).get() as { c: number }).c);
 

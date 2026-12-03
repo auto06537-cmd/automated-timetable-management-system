@@ -27,10 +27,12 @@ const migrations = [
   "20261201_phase6_publication",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -48,7 +50,9 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง mock NextResponse ที่เก็บ status, headers และ JSON body.
 function makeNextResponse() {
+  // ผูก mock module เข้ากับ exports ของ route ที่ transpile แล้ว.
   function wrap(body, status, headers, location) {
     const cookieValues = new Map();
     return {
@@ -68,6 +72,7 @@ function makeNextResponse() {
   };
 }
 
+// ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
 function makeReq({
   method = "POST",
   body,
@@ -99,6 +104,7 @@ function makeReq({
   const stream = body === undefined
     ? null
     : new ReadableStream({
+        // เริ่ม transaction จำลองเพื่อให้ route ทำงานกับฐานข้อมูลทดสอบ.
         start(controller) {
           controller.enqueue(encoded);
           controller.close();
@@ -118,6 +124,7 @@ function makeReq({
   };
 }
 
+// ลงลายเซ็น JWT สำหรับจำลองผู้ใช้หรือผู้ดูแล.
 function signTestJwt(privateKey, header, payload) {
   const rawHeader = Buffer.from(JSON.stringify(header), "utf8").toString("base64url");
   const rawPayload = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
@@ -125,6 +132,7 @@ function signTestJwt(privateKey, header, payload) {
   return `${rawHeader}.${rawPayload}.${signature}`;
 }
 
+// เตรียมฐานข้อมูลชั่วคราว session และ dependency mock.
 async function setupHarness(t, opts = {}) {
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
   const publicJwk = { ...publicKey.export({ format: "jwk" }), kid: "reg-test-key", alg: "RS256", use: "sig" };
@@ -302,6 +310,7 @@ async function setupHarness(t, opts = {}) {
     "@/lib/prisma": { prisma: root },
   });
 
+  // กำหนด ID token จำลองให้คำขอ Google Sign-In.
   function setGoogleIdToken(overrides) {
     const nowSec = Math.floor(Date.now() / 1000);
     nextIdToken = signTestJwt(

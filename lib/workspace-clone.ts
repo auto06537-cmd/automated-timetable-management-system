@@ -3,12 +3,14 @@ import type { Prisma } from "@prisma/client";
 
 type Db = Prisma.TransactionClient;
 
+// ค้นหารายการต้นทางจาก ID ขณะคัดลอก workspace.
 function lookup(map: Map<number, number>, id: number) {
   const result = map.get(id);
   if (result === undefined) throw new Error("Missing workspace clone reference");
   return result;
 }
 
+// แทน ID เดิมด้วย ID ใหม่ในข้อมูลที่คัดลอก.
 function remap<K>(
   rows: { id: number }[], copies: { id: number }[],
   sourceKey: (index: number) => K, targetKey: (index: number) => K,
@@ -76,6 +78,7 @@ export async function cloneWorkspaceData(tx: Db, sourceId: number, workspaceId: 
   }));
   await tx.schedule.createMany({ data: inserted });
   const copied = await tx.schedule.findMany(dest);
+  // ช่วยประมวลผล key เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
   const key = (row: { classGroupId: number; dayOfWeek: number; periodId: number }) =>
     `${row.classGroupId}:${row.dayOfWeek}:${row.periodId}`;
   const scheduleId = remap(schedules, copied, i => key(inserted[i]), i => key(copied[i]));

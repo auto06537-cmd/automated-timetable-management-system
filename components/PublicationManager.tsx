@@ -51,11 +51,13 @@ const button = "rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm fon
 const primary = "rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50";
 
 class PublicationRequestError extends Error {
+  // เก็บรายการ validation issue และ HTTP status ที่หน้าจัดการฉบับเผยแพร่ต้องใช้.
   constructor(message: string, readonly issues: Issue[] = [], readonly status = 0) {
     super(message);
   }
 }
 
+// จัดการ request ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await workspaceFetch(path, options);
   const data = await response.json();
@@ -63,7 +65,9 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return data;
 }
 
+// จัดการ countDifferences ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
 function countDifferences(from: PublicationEntry[], to: PublicationEntry[]) {
+  // จัดการ identity ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   const identity = (entry: PublicationEntry) => JSON.stringify([
     entry.dayOfWeek, entry.periodNo, entry.startTime, entry.endTime,
     entry.subjectCode, entry.subjectName, entry.roomName, entry.teacherName,
@@ -133,6 +137,7 @@ export default function PublicationManager({ canPublish }: { canPublish: boolean
     return () => controller.abort();
   }, [selectedId, activeId, attempt]);
 
+  // จัดการ refresh ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   function refresh() {
     setList(null);
     setDetail(null);
@@ -141,6 +146,7 @@ export default function PublicationManager({ canPublish }: { canPublish: boolean
     setAttempt(value => value + 1);
   }
 
+  // จัดการ mutate ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function mutate(action: "drafts" | "publish" | "rollback", data: object, message: string) {
     if (pending || !list) return;
     setPending(true);
@@ -168,7 +174,9 @@ export default function PublicationManager({ canPublish }: { canPublish: boolean
   const version = detail?.version.id === selectedId ? detail.version : null;
   const comparison = version && detail && (!activeId || active?.version.id === activeId)
     ? countDifferences(active?.entries ?? [], detail.entries) : null;
+  // จัดการ format ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   const format = (date: string) => new Date(date).toLocaleString("th-TH");
+  // จัดการ versionName ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   const versionName = (id: number) => list?.versions.find(item => item.id === id)?.versionNo ?? id;
 
   const statusBadge: Record<Version["status"], string> = {
@@ -180,6 +188,7 @@ export default function PublicationManager({ canPublish }: { canPublish: boolean
   const draftVersionItems = list?.versions.filter(item => item.status === "DRAFT") ?? [];
   const archivedVersionItems = list?.versions.filter(item => item.status === "ARCHIVED") ?? [];
 
+  // จัดการ renderVersionRow ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   const renderVersionRow = (item: PublicationList["versions"][number]) => (
     <li
       key={item.id}
@@ -431,6 +440,7 @@ export default function PublicationManager({ canPublish }: { canPublish: boolean
   );
 }
 
+// แสดงรายการ conflict และ warning ที่พบจากการตรวจตาราง.
 function IssueList({ issues }: { issues: Issue[] }) {
   return (
     <ul className="mt-2 list-disc space-y-1 pl-5">

@@ -26,10 +26,12 @@ const migrations = [
   "20261202_academic_terms_and_offerings",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -40,6 +42,7 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง mock NextResponse ที่เก็บ status, headers และ JSON body.
 function makeNextResponse() {
   return {
     json: (body, init = {}) => ({
@@ -50,6 +53,7 @@ function makeNextResponse() {
   };
 }
 
+// ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
 function makeReq({
   method = "POST",
   body,
@@ -73,6 +77,7 @@ function makeReq({
   const stream = body === undefined
     ? null
     : new ReadableStream({
+        // เริ่ม transaction จำลองเพื่อให้ route ทำงานกับฐานข้อมูลทดสอบ.
         start(controller) {
           controller.enqueue(encoded);
           controller.close();
@@ -90,10 +95,12 @@ function makeReq({
   };
 }
 
+// สร้าง SHA-256 digest สำหรับ fixture token.
 function sha256(val) {
   return createHash("sha256").update(val).digest("hex");
 }
 
+// เตรียมฐานข้อมูลชั่วคราว session และ dependency mock.
 async function setupHarness(t) {
   const folder = mkdtempSync(join(tmpdir(), "import-gen-authz-"));
   const dbPath = join(folder, "fixture.db");
@@ -213,6 +220,7 @@ async function setupHarness(t) {
     periods: transpile("app/api/periods/route.ts", deps),
   };
 
+  // สร้าง token สำหรับ session หรือ invitation ใน test.
   const genToken = () => randomBytes(32).toString("base64url");
   const tokens = {
     admin: genToken(),
@@ -234,6 +242,7 @@ async function setupHarness(t) {
 test("Owner and Legacy Admin can import Excel and generate timetables in their own workspace, while Viewer, Teacher, and Outsider are denied 403", async t => {
   const { root, routes, tokens } = await setupHarness(t);
 
+  // เรียก endpoint นำเข้าด้วยแถวทดสอบและตรวจผล.
   async function runImport(authOpts, workspaceId, type, headers, rowsValues) {
     const rows = rowsValues.map((values, idx) => ({ row: idx + 2, values }));
     const prev = await routes.importRoute.POST(makeReq({

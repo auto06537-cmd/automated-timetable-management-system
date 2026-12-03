@@ -28,10 +28,12 @@ const LOGIN_MAX_PER_IP = 20;
 const LOGIN_MAX_PER_ACCOUNT = 10;
 const MAX_PASSWORD_BYTES = 72;
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status: number, extraHeaders?: Record<string, string>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 }
 
+// ตัดช่องว่างและแปลงอีเมลเป็นตัวพิมพ์เล็กก่อนค้นหาหรือบันทึก.
 function normalizeEmail(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const email = raw.trim().toLowerCase();

@@ -22,6 +22,7 @@ export function requiredPeriodsByGroup(groups: Group[], subjects: Subject[]) {
 
 // สร้างลายเซ็นข้อมูลข้อกำหนดเพื่อเปรียบเทียบการเปลี่ยนแปลง
 export function requirementSignature(requirements: Map<number, Map<number, number>>) {
+  // ช่วยประมวลผล byId เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
   const byId = <T>(a: [number, T], b: [number, T]) => a[0] - b[0];
   return JSON.stringify([...requirements.entries()].sort(byId)
     .map(([group, subjects]) => [group, [...subjects.entries()].sort(byId)]));

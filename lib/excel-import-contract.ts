@@ -30,6 +30,7 @@ export function isImportType(value: unknown): value is ImportType {
   return typeof value === "string" && Object.hasOwn(importColumns, value);
 }
 
+// ตรวจว่าค่าที่รับมาเป็น object ที่ใช้ตรวจ property ต่อได้.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -70,6 +71,7 @@ export function parseImportRows(type: ImportType, headers: unknown, input: unkno
     const row = entry.row;
     previousRow = row;
     const values: Record<string, string> = {};
+    // ช่วยประมวลผล bad เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
     const bad = (column: string, message: string) => issues.push({ row, column, message });
     for (const column of columns) {
       const cell = entry.values[column];

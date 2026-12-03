@@ -30,6 +30,7 @@ export default function YearOverviewPage() {
   const [error, setError] = useState("");
   const [filterDay, setFilterDay] = useState(0); // 0 = ทุกวัน
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async (y: number) => {
     setLoading(true);
     setError("");
@@ -60,6 +61,7 @@ export default function YearOverviewPage() {
   const lunchPeriod = periods.find(p => p.isLunch);
   const days = filterDay === 0 ? [1, 2, 3, 4, 5] : [filterDay];
 
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (groupId: number, day: number, periodId: number) =>
     schedules.find(
       s =>
@@ -67,6 +69,7 @@ export default function YearOverviewPage() {
         s.period.id === periodId &&
         (s.classGroupId === groupId || (s.groups ?? []).some(g => g.classGroupId === groupId)),
     );
+  // ตรวจว่าช่องตารางตรงกับคาบที่ถูกล็อกไว้หรือไม่.
   const getLocked = (groupId: number, day: number, periodId: number) =>
     lockedSlots.find(l => l.classGroupId === groupId && l.dayOfWeek === day && l.period.id === periodId);
 

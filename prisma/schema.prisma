@@ -8,6 +8,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+/// รายวิชาในชุดงาน รวมรหัส ชื่อ จำนวนคาบ และความสัมพันธ์กับครู กลุ่ม และภาคเรียน.
 model Subject {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -31,6 +32,7 @@ model Subject {
   @@unique([workspaceId, code])
 }
 
+/// ห้องเรียนที่ใช้จัดตาราง พร้อมความจุและกฎการใช้ห้องตามวิชา.
 model Room {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -45,6 +47,7 @@ model Room {
   @@unique([workspaceId, name])
 }
 
+/// กลุ่มผู้เรียนและข้อจำกัดปฏิทินที่อัลกอริทึมใช้จัดตาราง.
 model ClassGroup {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -66,6 +69,7 @@ model ClassGroup {
   @@unique([workspaceId, name])
 }
 
+/// ช่วงเวลาเรียนในแต่ละวัน รวมถึงการระบุคาบพักกลางวัน.
 model Period {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -83,6 +87,7 @@ model Period {
 }
 
 // ========== ครู ==========
+/// ข้อมูลครู เพดานคาบสอนต่อวัน และความสัมพันธ์กับวิชาที่สอน.
 model Teacher {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -101,6 +106,7 @@ model Teacher {
 }
 
 // ครูสอนวิชาไหนได้บ้าง (many-to-many)
+/// ตารางเชื่อมความสัมพันธ์หลายต่อหลายระหว่างครูกับวิชาที่สอนได้.
 model TeacherSubject {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -116,6 +122,7 @@ model TeacherSubject {
 }
 
 // คาบที่ครูไม่ว่าง
+/// คาบที่ครูไม่พร้อมสอน ซึ่งตัวจัดตารางต้องหลีกเลี่ยง.
 model TeacherBusy {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -132,6 +139,7 @@ model TeacherBusy {
   @@index([workspaceId])
 }
 
+/// รายการสอนหนึ่งรายการที่ผูกวัน เวลา วิชา ห้อง ครู กลุ่ม และภาคเรียน.
 model Schedule {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -162,6 +170,7 @@ model Schedule {
   @@index([workspaceId, termId])
 }
 
+/// เชื่อมรายการสอนหนึ่งคาบกับทุกกลุ่มที่เรียนร่วมกัน.
 model ScheduleGroup {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -181,6 +190,7 @@ model ScheduleGroup {
   @@index([workspaceId, termId])
 }
 
+/// คาบที่กันไว้ให้กลุ่มเรียน โดยเลือกได้ว่าจะผูกกับวิชาใดวิชาหนึ่ง.
 model LockedSlot {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -202,6 +212,7 @@ model LockedSlot {
   @@index([workspaceId, termId])
 }
 
+/// บัญชีผู้ดูแลระบบเดิมที่ยังรองรับควบคู่กับบัญชีผู้ใช้แบบ workspace.
 model Admin {
   id        Int      @id @default(autoincrement())
   username  String   @unique
@@ -214,6 +225,7 @@ model Admin {
   auditEvents       AuditEvent[]      @relation("AuditActorAdmin")
 }
 
+/// เซสชันของผู้ดูแลระบบ เก็บ token hash วันหมดอายุ และ workspace ที่เลือก.
 model AdminSession {
   tokenHash String   @id
   adminId   Int
@@ -227,6 +239,7 @@ model AdminSession {
   @@index([expiresAt])
 }
 
+/// บัญชีผู้ใช้ที่เข้าสู่ระบบด้วย Google หรืออีเมลและรหัสผ่าน.
 model UserAccount {
   id                  Int                   @id @default(autoincrement())
   googleSubject       String?               @unique
@@ -246,6 +259,7 @@ model UserAccount {
   auditEvents         AuditEvent[]      @relation("AuditActorUser")
 }
 
+/// ชุดงานแยกข้อมูลและสมาชิกของโรงเรียนหรือองค์กรหนึ่งออกจากชุดอื่น.
 model Workspace {
   id          Int                   @id @default(autoincrement())
   name        String
@@ -284,6 +298,7 @@ model Workspace {
   auditEvents AuditEvent[]
 }
 
+/// การเป็นสมาชิกและบทบาทของผู้ใช้ภายในชุดงาน.
 model WorkspaceMember {
   workspaceId Int
   userId      Int
@@ -296,6 +311,7 @@ model WorkspaceMember {
   @@index([userId, workspaceId])
 }
 
+/// คำเชิญเข้าชุดงานพร้อมบทบาท สถานะ ผู้ส่ง ผู้รับ และวันหมดอายุ.
 model WorkspaceInvitation {
   id               Int          @id @default(autoincrement())
   workspaceId      Int
@@ -316,6 +332,7 @@ model WorkspaceInvitation {
   @@index([email, status])
 }
 
+/// จำนวนคาบต่อสัปดาห์ที่กำหนดให้วิชาในแต่ละกลุ่มเรียนโดยไม่แยกภาคเรียน.
 model ClassGroupSubject {
   workspaceId Int @default(1)
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
@@ -330,6 +347,7 @@ model ClassGroupSubject {
 
   @@index([workspaceId])
 }
+/// ระบุชั้นปีที่มีสิทธิ์เรียนวิชานั้นภายในชุดงาน.
 model SubjectYear {
   workspaceId Int @default(1)
   subjectId   Int
@@ -342,6 +360,7 @@ model SubjectYear {
 }
 
 // เซสชันของบัญชี Google เก็บเฉพาะ SHA-256 ของ token
+/// เซสชันของบัญชีผู้ใช้ โดยเก็บ hash ของ token และ workspace ที่ใช้งาน.
 model UserSession {
   tokenHash         String      @id
   userId            Int
@@ -356,6 +375,7 @@ model UserSession {
 }
 
 // บัญชีครูผูกครูได้เฉพาะในชุดงานเดียวกัน (FK ประกอบ workspaceId + teacherId)
+/// จับคู่บัญชีผู้ใช้กับครูใน workspace เพื่อจำกัดข้อมูลตารางที่มองเห็น.
 model TeacherAccount {
   workspaceId Int
   teacherId   Int
@@ -371,6 +391,7 @@ model TeacherAccount {
 }
 
 // คำขอสมัครด้วยอีเมลที่รอการยืนยันด้วยลิงก์ใช้ครั้งเดียว (ไม่เก็บรหัสผ่านและไม่จองอีเมลใน UserAccount จนกว่าเจ้าของอีเมลจะยืนยันและตั้งรหัสผ่านเอง)
+/// รายการสมัครที่รอการยืนยันอีเมลก่อนสร้างบัญชีผู้ใช้.
 model PendingRegistration {
   id         Int       @id @default(autoincrement())
   email      String
@@ -384,6 +405,7 @@ model PendingRegistration {
 }
 
 // ฉบับตารางเรียน (อนุมานสถานะ: publishedAt ว่าง = DRAFT, WorkspacePublication ชี้ถึง = PUBLISHED, เคยเผยแพร่แต่ไม่ชี้ถึง = ARCHIVED)
+/// ข้อมูลวงจรชีวิตของฉบับตาราง เช่น ผู้สร้าง สถานะเผยแพร่ และต้นทางการย้อนกลับ.
 model ScheduleVersion {
   id                    Int       @id @default(autoincrement())
   workspaceId           Int
@@ -423,6 +445,7 @@ model ScheduleVersion {
 }
 
 // คาบเรียนตามฉบับ เก็บ snapshot ชื่อครู วิชา ห้อง กลุ่ม และเวลาคาบ ณ ตอนบันทึกฉบับ
+/// Snapshot ของคาบในฉบับตาราง เก็บชื่อและเวลาไว้แม้ข้อมูลหลักภายหลังเปลี่ยน.
 model ScheduleVersionEntry {
   id                    Int     @id @default(autoincrement())
   workspaceId           Int
@@ -454,6 +477,7 @@ model ScheduleVersionEntry {
 }
 
 // กลุ่มเรียนทั้งหมดที่เข้าร่วมในคาบของฉบับ (คาบเรียนร่วมเก็บคาบเดียวและอ้างถึงทุกกลุ่ม)
+/// Snapshot ของกลุ่มผู้เรียนที่เข้าร่วมในคาบของฉบับตาราง.
 model ScheduleVersionEntryGroup {
   workspaceId    Int
   entryId        Int
@@ -471,6 +495,7 @@ model ScheduleVersionEntryGroup {
 }
 
 // ตัวชี้ฉบับเผยแพร่ปัจจุบันของแต่ละชุดงาน (ไม่เกิน 1 ฉบับต่อชุดงาน และบังคับอยู่ในชุดเดียวกัน)
+/// ตัวชี้ฉบับตารางที่เผยแพร่ปัจจุบันในระดับ workspace.
 model WorkspacePublication {
   workspaceId Int      @id
   versionId   Int      @unique
@@ -483,6 +508,7 @@ model WorkspacePublication {
 }
 
 // ประวัติการสร้างร่าง เผยแพร่ และย้อนกลับ
+/// ประวัติการกระทำเกี่ยวกับฉบับตารางและการเผยแพร่ใน workspace.
 model AuditEvent {
   id              Int      @id @default(autoincrement())
   workspaceId     Int
@@ -504,6 +530,7 @@ model AuditEvent {
 }
 
 // ภาคเรียนภายใต้ชุดงานเดียวกัน (1 ชุดงานมีหลายภาคเรียน เช่น 1/2569, 2/2569)
+/// ภาคเรียนและปีการศึกษาของ workspace ใช้แยกตารางตามช่วงการศึกษา.
 model AcademicTerm {
   id           Int      @id @default(autoincrement())
   workspaceId  Int
@@ -527,6 +554,7 @@ model AcademicTerm {
 }
 
 // การเปิดสอนรายวิชาตามชั้นปีและภาคเรียน (ใช้ Subject กลางร่วมกันทั้งชุดงาน)
+/// การเปิดสอนวิชาตามภาคเรียนและชั้นปี พร้อมค่าจำนวนคาบที่ปรับเฉพาะเทอมได้.
 model SubjectOffering {
   id             Int     @id @default(autoincrement())
   workspaceId    Int
@@ -545,6 +573,7 @@ model SubjectOffering {
 }
 
 // ฉบับเผยแพร่ปัจจุบันของแต่ละภาคเรียนในชุดงาน (แยกเทอม 1 กับเทอม 2 ออกจากกัน)
+/// ตัวชี้ฉบับตารางที่เผยแพร่ปัจจุบันแยกตามภาคเรียน.
 model TermPublication {
   workspaceId Int
   termId      Int
@@ -561,6 +590,7 @@ model TermPublication {
 
 // กฎล็อกห้องตามรายวิชา/ห้องเรียน (ผูกกับชุดงาน ใช้ได้ทุกภาคเรียนในชุดงานเดียวกัน)
 // ownerType: "SUBJECT" (mode: "ANY_OF" | "ALL_OF") หรือ "ROOM" (mode: "ALLOW_ANY" | "REQUIRE_ALL")
+/// กฎกำหนดหรือจำกัดห้องที่ใช้ได้กับวิชาและห้องภายใน workspace.
 model SubjectRoomRule {
   id          Int      @id @default(autoincrement())
   workspaceId Int      @default(1)

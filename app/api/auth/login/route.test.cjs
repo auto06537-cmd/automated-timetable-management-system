@@ -12,9 +12,11 @@ const root = resolve(__dirname, "../../../..");
 const origin = "https://timetable.example";
 const password = crypto.randomBytes(20).toString("hex");
 const storedHash = "mock-stored-password-hash";
+// สร้าง SHA-256 digest สำหรับ fixture token.
 const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const cookieName = "admin_session";
 
+// โหลด source module หรือข้อมูลตั้งต้นที่ test ต้องใช้.
 function load(file, bindings) {
   const code = readFileSync(join(root, file), "utf8").replace(/^import .*$/gm, "");
   const names = [...code.matchAll(/^export (?:async )?function (\w+)/gm)].map((item) => item[1]);
@@ -22,9 +24,11 @@ function load(file, bindings) {
     `\n;({${names.join(",")}})`, bindings);
 }
 
+// สร้างข้อมูลตั้งต้นสำหรับ test case.
 function fixture(t, options = {}) {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
+  // รัน migration ก่อนสร้างข้อมูล fixture.
   function migrate(name) {
     db.exec(readFileSync(join(root, "prisma/migrations", name, "migration.sql"), "utf8"));
   }
@@ -35,6 +39,7 @@ function fixture(t, options = {}) {
   migrate("0002_admin_session");
 
   const comparisons = [];
+  // คืนแถวจำลองจาก transaction ของ test.
   const rows = () => db.prepare("SELECT * FROM AdminSession").all();
   const prisma = {
     admin: {
@@ -57,6 +62,7 @@ function fixture(t, options = {}) {
         return row ? { ...row, expiresAt: new Date(row.expiresAt) } : null;
       },
     },
+    // รัน callback ด้วย transaction client จำลองของ test.
     async $transaction(callback) {
       db.exec("BEGIN");
       try {
@@ -72,7 +78,7 @@ function fixture(t, options = {}) {
   const bindings = {
     URL, Buffer, prisma, Date, process: { env: { APP_ORIGIN: options.configuredOrigin ?? origin } },
     createHash: crypto.createHash, randomBytes: crypto.randomBytes,
-    NextResponse: { json(body, init) {
+    NextResponse: { /* คืน body ของ response จำลองเป็น JSON */ json(body, init) {
       const cookies = new Map();
       return {
         body: JSON.parse(JSON.stringify(body)), ...init, cookieValues: cookies,
@@ -88,10 +94,11 @@ function fixture(t, options = {}) {
   const retiredFingerprint = readFileSync(join(root, "app/api/auth/login/route.ts"), "utf8")
     .match(/const retiredPassword = "([a-f0-9]+)"/)[1];
   const loginBindings = options.retired ? {
-    ...bindings, createHash: () => ({ update() { return this; }, digest: () => retiredFingerprint }),
+    ...bindings, createHash: () => ({ /* รับค่าที่นำมา hash และคืน mock object สำหรับเรียก digest ต่อ */ update() { return this; }, digest: () => retiredFingerprint }),
   } : bindings;
   const login = load("app/api/auth/login/route.ts", { ...loginBindings, ...auth }).POST;
   const logout = load("app/api/auth/logout/route.ts", { ...bindings, ...auth }).POST;
+  // สร้าง request test ที่แนบ method, body และข้อมูล session.
   const req = (body, options = {}) => ({
     method: options.method ?? "POST",
     json: async () => {
@@ -105,7 +112,9 @@ function fixture(t, options = {}) {
 }
 
 const credentials = { username: "admin", password };
+// จำลอง cookie store ที่ route ใช้อ่านหรือเขียน.
 const cookie = (response) => response.cookieValues.get(cookieName);
+// จำลองผลการ sign-in ของผู้ใช้ทดสอบ.
 const signIn = (f, options) => f.login(f.req(credentials, options));
 
 test("migration preserves existing Admin, creates indexed sessions and enforces the Admin foreign key", (t) => {
@@ -296,6 +305,7 @@ test("every business handler enforces session checks before accessing its data",
       },
     });
     for (const [method, handler] of Object.entries(api)) {
+      // เรียก handler ด้วย request จำลองและคืน response สำหรับ assertion.
       const call = (sentToken, sentOrigin) => handler(f.req(null, { token: sentToken, origin: sentOrigin, method }), { params: { id: "1" } });
       handlers.push(call);
       for (const invalid of [undefined, forged, expired]) {

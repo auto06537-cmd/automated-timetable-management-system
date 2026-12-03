@@ -15,6 +15,7 @@ const whereOperations = new Set([
 const createOperations = new Set(["create", "createMany"]);
 type Fields = Record<string, unknown>;
 
+// บังคับ workspaceId และเงื่อนไขการเขียนให้ query อยู่ในขอบเขต workspace.
 function scopedWrite(data: Fields, workspaceId: number): Fields {
   if (Object.values(data).some(value => value !== null && typeof value === "object" && !(value instanceof Date))) {
     throw new Error("Nested workspace writes require an explicit scoped operation");
@@ -27,6 +28,7 @@ export function workspacePrisma(workspaceId: number) {
   if (!Number.isSafeInteger(workspaceId) || workspaceId < 1) throw new Error("Invalid workspace");
   return rootPrisma.$extends({
     query: {
+      // ช่วยประมวลผล $allOperations เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
       $allOperations({ model, operation, args, query }) {
         if (!model || !scopedModels.has(model)) throw new Error("Outside workspace data scope");
         const scoped = { ...args } as typeof args & { where?: Fields; data?: Fields | Fields[]; create?: Fields; update?: Fields };

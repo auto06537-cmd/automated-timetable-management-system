@@ -6,6 +6,7 @@ import { isImportType, maxImportBytes, parseImportRows, type ImportChange } from
 import { applyImport, inspectImport } from "@/lib/excel-import-data";
 import { readJsonBody, RequestBodyError } from "@/lib/request-json";
 
+// แปลงข้อมูลตอบกลับเป็น JSON response ที่ route ส่งให้ผู้เรียก.
 function json(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
       ? req.cookies.get("admin_session")?.value
       : req.cookies.get("user_session")?.value;
     if (!session) return json({ error: "กรุณาเข้าสู่ระบบอีกครั้ง" }, 401);
+    // ตรวจหรือแปลงข้อมูลในขั้นตอน tokenFor ก่อนส่งต่อให้ handler หรือฐานข้อมูล.
     const tokenFor = (changes: ImportChange[], subjectIds: Map<string, number>) => {
       const referenced = [...new Set(changes.flatMap(change => (change.after.subjectCodes ?? "").split(",").filter(Boolean)))].sort();
       return createHmac("sha256", session).update(JSON.stringify({

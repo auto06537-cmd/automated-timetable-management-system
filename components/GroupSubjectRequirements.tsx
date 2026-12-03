@@ -37,6 +37,7 @@ export default function GroupSubjectRequirements({ groupId, groupName }: { group
     return () => controller.abort();
   }, [endpoint]);
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   async function save() {
     setError("");
     setMessage("");

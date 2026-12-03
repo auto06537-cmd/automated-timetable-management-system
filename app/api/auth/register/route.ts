@@ -21,10 +21,12 @@ const REGISTER_MAX_PER_IP = 10;
 const REGISTER_MAX_PER_EMAIL = 5;
 const VERIFICATION_TTL_MS = 30 * 60 * 1000;
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status: number, extraHeaders?: Record<string, string>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 }
 
+// ตัดช่องว่างและแปลงอีเมลเป็นตัวพิมพ์เล็กก่อนค้นหาหรือบันทึก.
 function normalizeEmail(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const email = raw.trim().toLowerCase();
@@ -32,6 +34,7 @@ function normalizeEmail(raw: unknown): string | null {
   return email;
 }
 
+// คำนวณ SHA-256 ของ token เพื่อค้นหา session โดยไม่เก็บ token ดิบ.
 function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }

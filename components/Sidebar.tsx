@@ -43,6 +43,7 @@ export default function Sidebar({ workspaceName, role, activeTermId }: { workspa
     return () => { active = false; };
   }, [isManager, pathname]);
 
+  // จัดการ switchActiveTerm ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function switchActiveTerm(termId: number | null) {
     if (switchingTerm) return;
     setSwitchingTerm(true);
@@ -106,6 +107,7 @@ export default function Sidebar({ workspaceName, role, activeTermId }: { workspa
 
   const roleMeta = role ? ROLE_META[role] : null;
 
+  // จัดการ logout ของคอมโพเนนต์และอัปเดตการแสดงผลตาม state.
   async function logout() {
     setLoggingOut(true);
     setLogoutError(false);

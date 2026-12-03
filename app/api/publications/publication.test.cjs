@@ -26,10 +26,12 @@ const migrations = [
   "20261202_academic_terms_and_offerings",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -43,6 +45,7 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง mock NextResponse ที่เก็บ status, headers และ JSON body.
 function makeNextResponse() {
   return {
     json: (body, init = {}) => ({
@@ -53,6 +56,7 @@ function makeNextResponse() {
   };
 }
 
+// ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
 function makeReq({
   method = "GET",
   body,
@@ -76,6 +80,7 @@ function makeReq({
   const stream = body === undefined
     ? null
     : new ReadableStream({
+        // เริ่ม transaction จำลองเพื่อให้ route ทำงานกับฐานข้อมูลทดสอบ.
         start(controller) {
           controller.enqueue(encoded);
           controller.close();
@@ -92,10 +97,12 @@ function makeReq({
   };
 }
 
+// สร้าง SHA-256 digest สำหรับ fixture token.
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+// เตรียมฐานข้อมูลชั่วคราว session และ dependency mock.
 async function setupHarness(t) {
   const folder = mkdtempSync(join(tmpdir(), "phase6-pub-test-"));
   const dbPath = join(folder, "fixture.db");
@@ -250,6 +257,7 @@ async function setupHarness(t) {
   };
 
   const expiresAt = new Date(Date.now() + 3_600_000);
+  // สร้าง token สำหรับ session หรือ invitation ใน test.
   const genToken = () => randomBytes(32).toString("base64url");
   const tokens = {
     admin: genToken(),

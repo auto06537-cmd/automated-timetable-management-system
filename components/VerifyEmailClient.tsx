@@ -9,6 +9,7 @@ export default function VerifyEmailClient({ token }: { token: string }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
 
+  // ตรวจและส่งแบบฟอร์มไปยัง API แล้วแสดงผลการบันทึก.
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !token) return;

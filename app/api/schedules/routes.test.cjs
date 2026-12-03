@@ -6,8 +6,10 @@ const { dirname, join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
+// โหลด API handler ที่ transpile แล้วเข้าสู่ test harness.
 function loader(prisma, scheduler = {}) {
   const cache = new Map();
+  // โหลด source module หรือข้อมูลตั้งต้นที่ test ต้องใช้.
   function load(file) {
     if (cache.has(file)) return cache.get(file);
     const exports = {};
@@ -16,6 +18,7 @@ function loader(prisma, scheduler = {}) {
       .replace(/export (async function|function|const) (\w+)/g, (_, type, name) => {
         return type === "const" ? `const ${name} = exports.${name}` : `exports.${name} = ${type} ${name}`;
       });
+    // ติดตั้งหรือเรียก middleware ของ Prisma mock.
     const use = (name) => {
       if (name === "next/server") return { NextResponse: { json: (body, init) => ({ body, status: init?.status ?? 200 }) } };
       if (name === "@/lib/auth") return { denyUnlessAdmin: async () => null };
@@ -35,7 +38,9 @@ function loader(prisma, scheduler = {}) {
   return (path) => load(join(__dirname, "..", path, "route.ts"));
 }
 
+// สร้าง request test ที่แนบ method, body และข้อมูล session.
 const req = (body) => ({ json: async () => body, text: async () => JSON.stringify(body) ?? "" });
+// จำลอง query และเก็บเงื่อนไขที่ route ส่งมา.
 const query = (group) => ({ nextUrl: new URL(`https://test.invalid/?classGroupId=${group}`) });
 const params = { params: { id: "7" } };
 
@@ -208,6 +213,7 @@ test("resource PUT handlers rethrow errors other than Prisma P2025", async () =>
 });
 
 test("class group DELETE rejects shared memberships and rolls back failed deletes", async () => {
+  // เรียก endpoint ลบด้วยข้อมูลทดสอบและตรวจ response.
   async function runDelete({ shared = false, failAtGroupDelete = false } = {}) {
     const state = {
       groups: [{ id: 7 }],

@@ -5,10 +5,12 @@ const { join } = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
 const test = require("node:test");
 
+// เตรียม helper apply เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
 function apply(db, name) {
   db.exec(readFileSync(join(__dirname, "migrations", name, "migration.sql"), "utf8"));
 }
 
+// สร้างข้อมูลเดิมก่อน migration เพื่อยืนยันว่าข้อมูลยังคงอยู่.
 function preexistingData(db) {
   for (const migration of ["0000_baseline", "0001_paired_schedule_groups", "0002_admin_session"]) apply(db, migration);
   db.exec(`

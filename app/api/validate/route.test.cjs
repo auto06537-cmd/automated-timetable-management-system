@@ -7,6 +7,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const requirements = require("../../../lib/group-subject-requirements.ts");
 
+// โหลด source module หรือข้อมูลตั้งต้นที่ test ต้องใช้.
 function load(file, bindings, exported) {
   const source = readFileSync(join(__dirname, file), "utf8")
     .replace(/^import .*$/gm, "").replace(/^export /gm, "");
@@ -22,6 +23,7 @@ const groups = [
 ];
 const subject = { id: 1, name: "Common", isCommon: true, periodsPerWeek: 2 };
 
+// เตรียม helper lesson เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
 function lesson(group, periodId, linked = [], teacherId = 1) {
   return {
     classGroupId: group.id, classGroup: group, subjectId: subject.id,
@@ -32,6 +34,7 @@ function lesson(group, periodId, linked = [], teacherId = 1) {
   };
 }
 
+// สร้างข้อมูลตั้งต้นสำหรับ test case.
 function fixture(schedules, classGroups = groups, subjects = [subject]) {
   let scheduleReads = 0;
   const bindings = {

@@ -3,6 +3,7 @@ const TIMEOUT_MS = 5_000;
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const redirects = new Set([301, 302, 303, 307, 308]);
 
+// ตรวจ APP_ORIGIN ให้เป็น URL ที่ผ่านเงื่อนไขระบบ.
 function parseOrigin(value, allowLocal) {
   try {
     const url = new URL(value);
@@ -15,6 +16,7 @@ function parseOrigin(value, allowLocal) {
   }
 }
 
+// ตรวจค่าตั้งค่า Staging ที่จำเป็นและรวบรวมปัญหาที่พบ.
 async function inspect(origin, path, read) {
   const response = await fetch(new URL(path, origin), {
     redirect: "manual",
@@ -28,6 +30,7 @@ async function inspect(origin, path, read) {
   }
 }
 
+// ตรวจเงื่อนไขหนึ่งข้อของ preflight แล้วบันทึกผลผ่านหรือไม่ผ่าน.
 async function check(label, task) {
   try {
     const { ok, detail } = await task();
@@ -39,6 +42,7 @@ async function check(label, task) {
   }
 }
 
+// เริ่มขั้นตอนนำเข้าหรือประมวลผลข้อมูลตามตัวเลือกที่กำหนด.
 async function run(origin) {
   const results = await Promise.all([
     check("หน้าเข้าสู่ระบบ", () => inspect(origin, "/login", async response => {
@@ -80,6 +84,7 @@ async function run(origin) {
   return results.every(Boolean) ? 0 : 1;
 }
 
+// ดำเนินขั้นตอน main ของสคริปต์ตรวจระบบหรือ benchmark.
 async function main() {
   const [value, ...options] = process.argv.slice(2);
   const allowLocal = options.length === 1 && options[0] === "--allow-local";

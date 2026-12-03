@@ -29,6 +29,7 @@ const migrations = [
   "20261201_phase6_publication",
 ];
 
+// ดำเนินขั้นตอน transpile ของสคริปต์ตรวจระบบหรือ benchmark.
 function transpile(relPath, modules = {}) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -45,6 +46,7 @@ const SCALES = [
   { name: "Large", groups: 24, teachers: 48, rooms: 32, commonSubjects: 2, regularSubjects: 8, periodsPerSubject: 2 },
 ];
 
+// รัน benchmark หลายขนาดข้อมูลและสรุปเวลาอัลกอริทึมจัดตาราง.
 async function runScale(cfg) {
   const folder = mkdtempSync(join(tmpdir(), `p8-bench-${cfg.name.toLowerCase()}-`));
   const dbPath = join(folder, "bench.db");

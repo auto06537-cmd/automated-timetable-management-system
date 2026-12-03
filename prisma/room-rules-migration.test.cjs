@@ -10,6 +10,7 @@ const { test } = require("node:test");
 const projectRoot = join(__dirname, "..");
 const migrationDir = join(__dirname, "migrations", "20261204_subject_room_rules");
 
+// เรียก migrate deploy เพื่อเตรียมฐานข้อมูลใน test.
 function runMigrateDeploy(dbPath) {
   const dbUrl = "file:" + dbPath.replaceAll("\\", "/");
   const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";

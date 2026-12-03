@@ -11,6 +11,7 @@ export type MailTransport = (message: VerificationEmailMessage) => Promise<void>
 
 // ระบุข้อผิดพลาดเมื่อยังไม่ได้ตั้งค่าผู้ให้บริการส่งอีเมล
 export class MailProviderNotConfiguredError extends Error {
+  // ใช้ระบุว่ายังไม่ได้กำหนดผู้ให้บริการส่งอีเมลใน environment นี้.
   constructor() {
     super("Email delivery provider is not configured for this environment");
     this.name = "MailProviderNotConfiguredError";
@@ -19,6 +20,7 @@ export class MailProviderNotConfiguredError extends Error {
 
 // ระบุข้อผิดพลาดที่เกิดระหว่างส่งอีเมล
 export class MailDeliveryError extends Error {
+  // ส่งต่อสาเหตุที่ผู้ให้บริการปฏิเสธหรือส่งอีเมลไม่สำเร็จ.
   constructor(message = "Email provider rejected the delivery request") {
     super(message);
     this.name = "MailDeliveryError";
@@ -32,6 +34,7 @@ const MAX_WEBHOOK_TIMEOUT_MS = 30_000;
 const mockMailbox: VerificationEmailMessage[] = [];
 let customTransport: MailTransport | null = null;
 
+// อ่านและตรวจ timeout สำหรับการเรียก webhook.
 function getWebhookTimeoutMs(): number {
   const parsed = Number(process.env.MAIL_WEBHOOK_TIMEOUT_MS);
   if (Number.isInteger(parsed) && parsed >= MIN_WEBHOOK_TIMEOUT_MS && parsed <= MAX_WEBHOOK_TIMEOUT_MS) {
@@ -68,6 +71,7 @@ export function isMockMailboxAllowed(origin: URL | null): boolean {
   return process.env.NODE_ENV !== "production" || process.env.AUTH_LOCAL_VERIFY_PREVIEW === "true";
 }
 
+// สร้างตัวส่งอีเมล webhook เมื่อมีการตั้งค่า provider ครบ.
 function getConfiguredWebhookProvider(): { url: URL; from: string; apiKey: string | null } | null {
   const rawUrl = process.env.MAIL_WEBHOOK_URL?.trim();
   const from = process.env.MAIL_FROM?.trim();

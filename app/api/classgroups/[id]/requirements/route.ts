@@ -7,6 +7,7 @@ import { isObject, positiveInt } from "@/app/api/schedules/data";
 
 type Context = { params: { id: string } };
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }

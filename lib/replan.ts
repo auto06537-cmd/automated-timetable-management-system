@@ -22,6 +22,7 @@ export class ReplanError extends Error {
   readonly code: string;
   readonly details?: Record<string, unknown>;
 
+  // ผูก HTTP status, error code และข้อมูล conflict เข้ากับข้อผิดพลาดของ replan.
   constructor(status: number, code: string, message: string, details?: Record<string, unknown>) {
     super(message);
     this.name = "ReplanError";
@@ -290,6 +291,7 @@ async function loadWorkspaceState(tx: TxClient, workspaceId: number, termId: num
   };
 }
 
+// สร้าง snapshot คาบก่อนนำไปประเมินแผนการย้าย.
 function makeSlotSnapshot(
   state: LoadedWorkspaceState,
   dayOfWeek: number,
@@ -310,6 +312,7 @@ function makeSlotSnapshot(
   };
 }
 
+// รวบรวมตารางที่ได้รับผลจากรายการย้ายเพื่อแสดง preview.
 function describeAffectedSchedules(
   state: LoadedWorkspaceState,
   moves: ReplanMoveInput[],
@@ -339,6 +342,7 @@ function describeAffectedSchedules(
   });
 }
 
+// ตรวจว่าคาบสองช่วงอยู่ติดกันตามลำดับเวลาเรียนหรือไม่.
 function areAdjacentPeriods(
   p1: { periodNo: number; startTime: string; endTime: string },
   p2: { periodNo: number; startTime: string; endTime: string },
@@ -484,6 +488,7 @@ function evaluateMoveBatch(
 
   // Check room, group, teacher conflicts and teacher daily load in the resulting timetable
   const reportedPairs = new Set<string>();
+  // เพิ่ม conflict เพียงครั้งเดียวโดยไม่สร้างรายการซ้ำ.
   const addConflictOnce = (key: string, conflict: ReplanConflict) => {
     if (reportedPairs.has(key)) return;
     reportedPairs.add(key);
@@ -578,6 +583,7 @@ function evaluateMoveBatch(
   // Compute soft warnings (consecutive gaps > 2, non-paired subject > 2/day, split consecutive block, paired separate desync)
   const warnings: ReplanWarning[] = [];
   const warningKeys = new Set<string>();
+  // เพิ่มคำเตือนในผล preview โดยหลีกเลี่ยงข้อความซ้ำ.
   const addWarning = (key: string, warning: ReplanWarning) => {
     if (warningKeys.has(key)) return;
     warningKeys.add(key);
@@ -647,6 +653,7 @@ function evaluateMoveBatch(
             g => g.id !== group.id && g.year === group.year && g.pairKey === group.pairKey,
           );
           if (mate) {
+            // เลือกคาบที่ตรงกับช่วงหรือเงื่อนไขของแผนจัดตารางใหม่.
             const slotsFor = (gid: number) =>
               resulting
                 .filter(s => s.subjectId === subject.id && s.groupIds.includes(gid))
@@ -727,12 +734,14 @@ function generateAlternatives(
 
   const plans: Array<ReplanPlan & { priority: number; warningCount: number }> = [];
   const seenKeys = new Set<string>();
+  // สร้าง key มาตรฐานของแผนเพื่อเปรียบเทียบหรือขจัดแผนซ้ำ.
   const planKey = (moves: ReplanMoveInput[]) =>
     moves
       .map(m => `${m.scheduleId}:${m.dayOfWeek}:${m.periodId}:${m.roomId}`)
       .sort()
       .join("|");
 
+  // เพิ่มแผนย้ายที่ผ่านเงื่อนไขเข้า candidate set.
   const addCandidate = (
     strategy: ReplanPlanStrategy,
     priority: number,
@@ -1040,6 +1049,7 @@ export async function previewScheduleMove(
   });
 }
 
+// เรียงและ normalize รายการย้ายเพื่อให้ชุดการย้ายเทียบกันได้.
 function canonicalMovesKey(moves: ReplanMoveInput[]): string {
   return JSON.stringify(
     [...moves]
@@ -1048,6 +1058,7 @@ function canonicalMovesKey(moves: ReplanMoveInput[]): string {
   );
 }
 
+// ตรวจว่า error เป็นการชน lock ชั่วคราวที่ลองใหม่ได้หรือไม่.
 function isTransientLockError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   if ("code" in error && (error.code === "P2034" || error.code === "P2028")) return true;

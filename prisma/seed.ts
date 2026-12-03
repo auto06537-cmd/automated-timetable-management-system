@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+// เตรียมข้อมูลหรือขั้นตอน main สำหรับ schema, seed หรือ migration test.
 async function main() {
   // Create a new admin only when an operator supplies a password.
   const adminPassword = process.env.SEED_ADMIN_PASSWORD;

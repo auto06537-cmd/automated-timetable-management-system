@@ -6,6 +6,7 @@ const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
+// transpile และโหลด TypeScript ก่อนเรียก route handler.
 function loadTs(relPath, bindings, expr) {
   const code = readFileSync(join(__dirname, relPath), "utf8")
     .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?/gm, "")

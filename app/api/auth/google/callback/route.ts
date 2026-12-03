@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
+// ลบ cookie ชั่วคราวของ Google OIDC flow หลังจบขั้นตอน.
 function clearFlowCookie(response: NextResponse, origin: URL) {
   response.cookies.set(GOOGLE_OIDC_COOKIE_NAME, "", {
     httpOnly: true,
@@ -33,6 +34,7 @@ function clearFlowCookie(response: NextResponse, origin: URL) {
   });
 }
 
+// สร้างผลลัพธ์การเข้าสู่ระบบที่ล้มเหลวและล้างข้อมูล OIDC ชั่วคราว.
 function fail(origin: URL, message: string, status: number) {
   const response = NextResponse.json({ error: message }, { status, headers: NO_STORE_HEADERS });
   clearFlowCookie(response, origin);

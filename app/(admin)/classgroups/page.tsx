@@ -19,6 +19,7 @@ export default function ClassGroupsPage() {
   const [requirementsGroup, setRequirementsGroup] = useState<ClassGroup | null>(null);
   const [loadError, setLoadError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async () => {
     setLoadError("");
     try {
@@ -35,6 +36,7 @@ export default function ClassGroupsPage() {
   };
   useEffect(() => { void load(); }, []);
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   const save = async () => {
     const method = editId ? "PUT" : "POST";
     const url = editId ? `/api/classgroups/${editId}` : "/api/classgroups";
@@ -42,6 +44,7 @@ export default function ClassGroupsPage() {
     setForm({ name: "", year: "1", pairKey: "", maxEndPeriod: "" }); setEditId(null); load();
   };
 
+  // ลบรายการที่เลือกผ่าน API และโหลดรายการใหม่หลังทำสำเร็จ.
   const del = async (id: number) => {
     if (!confirm("ลบห้องนักเรียนนี้?")) return;
     const response = await workspaceFetch(`/api/classgroups/${id}`, { method: "DELETE" });

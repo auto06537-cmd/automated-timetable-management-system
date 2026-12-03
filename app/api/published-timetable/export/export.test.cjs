@@ -27,10 +27,12 @@ const migrations = [
   "20261202_academic_terms_and_offerings",
 ];
 
+// อ่านและรัน SQL migration เพื่อเตรียม schema ของ test.
 function applyMigration(db, name) {
   db.exec(readFileSync(join(projectRoot, "prisma/migrations", name, "migration.sql"), "utf8"));
 }
 
+// แปลง TypeScript module เป็น CommonJS สำหรับโหลดใน test.
 function transpile(relPath, modules) {
   const source = readFileSync(join(projectRoot, relPath), "utf8");
   const output = ts.transpileModule(source, {
@@ -44,13 +46,16 @@ function transpile(relPath, modules) {
   return exported;
 }
 
+// สร้าง class จำลอง NextResponse สำหรับ route test.
 function makeNextResponseClass() {
   class MockNextResponse {
+    // กำหนด status และ body ของ response จำลองที่ใช้แทน NextResponse.
     constructor(body, init = {}) {
       this.body = body;
       this.status = init.status ?? 200;
       this.headers = new Headers(init.headers ?? {});
     }
+    // คืน body ของ response จำลองเป็น JSON.
     static json(body, init = {}) {
       return new MockNextResponse(body, init);
     }
@@ -58,6 +63,7 @@ function makeNextResponseClass() {
   return MockNextResponse;
 }
 
+// ประกอบ request จำลองพร้อม cookies ที่ route ตรวจ.
 function makeReq({
   method = "GET",
   body,
@@ -81,6 +87,7 @@ function makeReq({
   const stream = body === undefined
     ? null
     : new ReadableStream({
+        // เริ่ม transaction จำลองเพื่อให้ route ทำงานกับฐานข้อมูลทดสอบ.
         start(controller) {
           controller.enqueue(encoded);
           controller.close();
@@ -97,10 +104,12 @@ function makeReq({
   };
 }
 
+// สร้าง SHA-256 digest สำหรับ fixture token.
 function sha256(val) {
   return createHash("sha256").update(val).digest("hex");
 }
 
+// เตรียมฐานข้อมูลชั่วคราว session และ dependency mock.
 async function setupHarness(t) {
   const folder = mkdtempSync(join(tmpdir(), "phase8-export-test-"));
   const dbPath = join(folder, "fixture.db");
@@ -227,6 +236,7 @@ async function setupHarness(t) {
     exportTeacher: transpile("app/api/teacher/published-schedule/export/route.ts", deps),
   };
 
+  // สร้าง token สำหรับ session หรือ invitation ใน test.
   const genToken = () => randomBytes(32).toString("base64url");
   const tokens = {
     admin: genToken(),

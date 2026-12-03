@@ -21,10 +21,12 @@ export interface GenerateAllView {
   shouldReload: boolean;
 }
 
+// ตรวจว่าค่าที่รับมาเป็น object ที่ใช้ตรวจ property ต่อได้.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// ช่วยประมวลผล nonNegativeInt เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function nonNegativeInt(value: unknown): number | undefined {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 }
@@ -79,6 +81,7 @@ export function sanitizeSubjectName(value: unknown): string | undefined {
   return name;
 }
 
+// ช่วยประมวลผล sanitizeClassGroupName เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function sanitizeClassGroupName(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const name = value.trim();
@@ -86,6 +89,7 @@ function sanitizeClassGroupName(value: unknown): string | undefined {
   return name;
 }
 
+// ช่วยประมวลผล readGroupResult เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function readGroupResult(value: unknown): GenerateAllGroupResult | null {
   if (!isRecord(value) || typeof value.success !== "boolean") return null;
   const classGroup = sanitizeClassGroupName(value.classGroup);
@@ -118,12 +122,14 @@ function readGroupResult(value: unknown): GenerateAllGroupResult | null {
   return result;
 }
 
+// ช่วยประมวลผล readResults เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function readResults(body: Record<string, unknown>): GenerateAllGroupResult[] {
   return Array.isArray(body.results)
     ? body.results.map(readGroupResult).filter((result): result is GenerateAllGroupResult => result !== null)
     : [];
 }
 
+// ช่วยประมวลผล readCounts เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function readCounts(body: Record<string, unknown>, results: GenerateAllGroupResult[]) {
   const reportedSuccess = nonNegativeInt(body.successCount);
   const reportedFailure = nonNegativeInt(body.failureCount);

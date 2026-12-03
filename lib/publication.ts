@@ -17,6 +17,7 @@ export class PublicationError extends Error {
   readonly code: string;
   readonly details?: Record<string, unknown>;
 
+  // ผูก HTTP status, error code และรายละเอียดเข้ากับข้อผิดพลาดของ publication.
   constructor(status: number, code: string, message: string, details?: Record<string, unknown>) {
     super(message);
     this.name = "PublicationError";
@@ -198,6 +199,7 @@ type ValidatableVersionEntry = {
   }>;
 };
 
+// จัดรูปแบบวัน เวลา และชื่อกลุ่มเพื่อแสดงรายละเอียดคาบ.
 function formatSlotDetail(slots: Set<string>): string {
   return Array.from(slots).join(", ");
 }
@@ -270,6 +272,7 @@ export async function validateVersionEntriesAgainstCurrentRules(
     }
   >();
 
+  // เพิ่มข้อสังเกตเมื่อ snapshot อ้างถึงข้อมูลที่ไม่มีอยู่แล้ว.
   const recordRefIssue = (
     key: string,
     referenceType: MissingReferenceType,
@@ -505,6 +508,7 @@ export async function validateVersionEntriesAgainstCurrentRules(
   };
 }
 
+// สร้างข้อมูลผู้กระทำที่แนบกับประวัติ publication หรือ audit event.
 function actorFields(actor: PublicationActor, prefix: "createdBy" | "publishedBy" | "actor") {
   if (actor.kind === "user") {
     return { [`${prefix}UserId`]: actor.id, [`${prefix}AdminId`]: null };
@@ -512,6 +516,7 @@ function actorFields(actor: PublicationActor, prefix: "createdBy" | "publishedBy
   return { [`${prefix}UserId`]: null, [`${prefix}AdminId`]: actor.id };
 }
 
+// ตรวจว่า error มาจากข้อจำกัด unique ของฐานข้อมูลหรือไม่.
 function isUniqueConstraintError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   if ("code" in error && error.code === "P2002") return true;
@@ -521,6 +526,7 @@ function isUniqueConstraintError(error: unknown): boolean {
   return false;
 }
 
+// เลือกเลขเวอร์ชันถัดไปจากเวอร์ชันเดิมในภาคเรียน.
 async function nextVersionNo(tx: TxClient, workspaceId: number): Promise<number> {
   const agg = await tx.scheduleVersion.aggregate({
     where: { workspaceId },
@@ -529,6 +535,7 @@ async function nextVersionNo(tx: TxClient, workspaceId: number): Promise<number>
   return (agg._max.versionNo ?? 0) + 1;
 }
 
+// บันทึกรายการ snapshot ของเวอร์ชันภายใน transaction เดียวกัน.
 async function insertVersionEntriesInTx(
   tx: TxClient,
   workspaceId: number,

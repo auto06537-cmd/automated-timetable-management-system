@@ -6,6 +6,7 @@ const { join } = require("node:path");
 const { backup, DatabaseSync } = require("node:sqlite");
 const { test } = require("node:test");
 
+// รัน migration ที่ test ต้องใช้กับฐานข้อมูลจำลอง.
 function migration(name) {
   return readFileSync(join(__dirname, "migrations", name, "migration.sql"), "utf8");
 }

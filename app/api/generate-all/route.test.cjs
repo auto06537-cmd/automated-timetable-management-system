@@ -11,6 +11,7 @@ const source = readFileSync(__filename.replace(/\.test\.cjs$/, ".ts"), "utf8")
   .replace(/import \{([^}]+)\} from "([^"]+)";/g, (_, bindings, name) => `const {${bindings}} = use("${name}");`)
   .replace("export async function POST", "exports.POST = async function POST");
 
+// สร้างข้อมูลตั้งต้นสำหรับ test case.
 function fixture(groupSpecs, options = {}) {
   const db = new DatabaseSync(":memory:");
   db.exec(`
@@ -21,8 +22,11 @@ function fixture(groupSpecs, options = {}) {
   const insertGroup = db.prepare("INSERT INTO ClassGroup VALUES (?, ?, ?, ?, ?)");
   groupSpecs.forEach((group, index) => insertGroup.run(index + 1, group.name, group.year ?? 1, group.pairKey ?? null, group.internshipMode ?? null));
 
+  // คืนรายการทั้งหมดจากฐานข้อมูลจำลอง.
   const all = (sql) => db.prepare(sql).all();
+  // คืนกลุ่มเรียนจำลองที่ test กำหนดไว้.
   const groups = () => db.prepare("SELECT id, name, year, pairKey, internshipMode FROM ClassGroup ORDER BY year, name, id").all();
+  // เติมผลจัดตารางในฐานข้อมูลจำลองตาม plan.
   const insertPlan = (plan) => {
     const saved = new Set();
     for (const [groupId, rows] of plan) {
@@ -41,6 +45,7 @@ function fixture(groupSpecs, options = {}) {
   const prisma = { classGroup: { findMany: async () => groups() } };
   const seenSeeds = [];
   const scheduler = {
+    // เตรียม helper generateSchedulePaired เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
     async generateSchedulePaired(pairs, db, seed) {
       seenSeeds.push(seed);
       const plan = new Map();
@@ -54,10 +59,12 @@ function fixture(groupSpecs, options = {}) {
       plan.unplaced = unplaced;
       return plan;
     },
+    // เตรียม helper saveAllSchedules เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
     async saveAllSchedules(plan) {
       if (options.throwSavePaired) throw new Error("injected save failure");
       insertPlan(plan);
     },
+    // เตรียม helper generateSchedule เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
     async generateSchedule(groupId, db, seed) {
       seenSeeds.push(seed);
       const plan = options.failedIds?.has(groupId) ? [] : [{ token: `solo-${groupId}`, groupIds: [groupId] }];
@@ -66,10 +73,12 @@ function fixture(groupSpecs, options = {}) {
         : [];
       return plan;
     },
+    // เตรียม helper saveSchedule เพื่อสร้างข้อมูลจำลองหรือเรียก module ภายใต้ test.
     async saveSchedule(groupId, plan) { insertPlan(new Map([[groupId, plan]])); },
   };
 
   const exports = {};
+  // ติดตั้งหรือเรียก middleware ของ Prisma mock.
   const use = (name) => {
     if (name === "next/server") return { NextResponse: { json: (body, init) => ({ body, status: init?.status ?? 200 }) } };
     if (name === "@/lib/authorization") return { authorizeWorkspaceAccess: async () => ({ ok: true, prisma, workspaceId: 1 }) };
@@ -87,7 +96,9 @@ function fixture(groupSpecs, options = {}) {
   return { POST: exports.POST, all, db, seenSeeds };
 }
 
+// สร้าง request test ที่แนบ method, body และข้อมูล session.
 const req = (body = {}) => ({ text: async () => JSON.stringify(body) });
+// กำหนดข้อกำหนดตารางที่ใช้เป็น input ของ test.
 const specs = (count, pairKey = "A") => Array.from({ length: count }, (_, index) => ({ name: `G${index + 1}`, pairKey }));
 
 test("two groups with one pairKey form one complete pair", async (t) => {

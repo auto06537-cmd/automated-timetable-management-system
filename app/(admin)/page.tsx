@@ -20,6 +20,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const controller = new AbortController();
     setError("");
+    // อ่าน response และคืนเฉพาะค่าเมื่อข้อมูลเป็น array ตามที่หน้าจอคาดไว้.
     const readArray = async (path: string) => {
       const response = await workspaceFetch(path, { signal: controller.signal });
       const data = await response.json().catch(() => null);

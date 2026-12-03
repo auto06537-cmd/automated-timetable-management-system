@@ -34,6 +34,7 @@ export type PublishedExportMeta = {
   changeSummary?: string | null;
 };
 
+// ป้องกันข้อความในเซลล์ Excel ถูกตีความเป็นสูตรเมื่อเปิดไฟล์.
 function enforceTextCells(sheet: XLSX.WorkSheet) {
   for (const [address, raw] of Object.entries(sheet)) {
     if (address.startsWith("!")) continue;

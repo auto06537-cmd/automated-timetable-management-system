@@ -58,12 +58,14 @@ export default function WorkspacesPage() {
   const [teacherEmail, setTeacherEmail] = useState("");
   const [teacherMsg, setTeacherMsg] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   async function load(signal?: AbortSignal) {
     const response = await fetch("/api/workspaces", { cache: "no-store", signal });
     if (!response.ok) throw new Error("อ่านชุดงานไม่ได้");
     setData(await response.json());
   }
 
+  // โหลดสมาชิก คำเชิญ และบัญชีครูที่ผูกกับ workspace.
   async function loadMembers(workspaceId: number) {
     setMemberMsg("");
     setTeacherMsg("");
@@ -87,6 +89,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // ผูกบัญชีผู้ใช้เข้ากับข้อมูลครูใน workspace.
   async function linkTeacherAccount(workspaceId: number) {
     if (busy || !selectedTeacherId || !teacherEmail.trim()) return;
     setBusy(true);
@@ -109,6 +112,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // ยกเลิกการผูกบัญชีผู้ใช้ออกจากข้อมูลครู.
   async function unlinkTeacherAccount(workspaceId: number, teacherId: number, teacherName: string) {
     if (busy || !window.confirm(`ยกเลิกการผูกบัญชี Google ของ ${teacherName} หรือไม่?`)) return;
     setBusy(true);
@@ -137,6 +141,7 @@ export default function WorkspacesPage() {
     return () => controller.abort();
   }, []);
 
+  // ตรวจและส่งแบบฟอร์มไปยัง API แล้วแสดงผลการบันทึก.
   async function submit(action: string, id?: number, title?: string) {
     if (busy) return;
     setBusy(true);
@@ -164,6 +169,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // สร้างและส่งคำเชิญเข้าร่วม workspace.
   async function sendInvite(workspaceId: number) {
     if (busy || !inviteEmail.trim()) return;
     setBusy(true);
@@ -188,6 +194,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // เพิกถอนคำเชิญที่ยังรอการตอบรับ.
   async function revokeInvite(workspaceId: number, invitationId: number) {
     if (busy) return;
     setBusy(true);
@@ -208,6 +215,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // เปลี่ยนบทบาทของสมาชิกใน workspace ผ่าน API.
   async function updateMemberRole(workspaceId: number, userId: number, role: "OWNER" | "EDITOR" | "VIEWER") {
     if (busy) return;
     setBusy(true);
@@ -228,6 +236,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // นำสมาชิกออกจาก workspace ที่กำลังจัดการ.
   async function removeMember(workspaceId: number, userId: number, email: string) {
     if (busy || !window.confirm(`ถอนสมาชิก ${email} ออกจากชุดงานนี้หรือไม่?`)) return;
     setBusy(true);
@@ -248,6 +257,7 @@ export default function WorkspacesPage() {
     }
   }
 
+  // เลือกและเรียกการกระทำที่ผู้ดูแลเลือกกับรายการนี้.
   const nameAction = (action: "clone" | "rename" | "deleteEmpty", workspace: Workspace) => {
     const label = action === "clone" ? "ชื่อชุดงานใหม่"
       : action === "rename" ? "เปลี่ยนชื่อชุดงาน" : "พิมพ์ชื่อชุดงานว่างที่เก็บเข้าคลังเพื่อยืนยันการลบ";

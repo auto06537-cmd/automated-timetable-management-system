@@ -247,6 +247,7 @@ export function missingRequiredRooms(
   return policy.requiredRooms.filter(room => !usedRoomIds.has(room.id));
 }
 
+// ตรวจรายการ ID ให้เป็นจำนวนเต็มบวกและตัดค่าซ้ำหรือค่าผิดรูปแบบ.
 function parsePositiveIntIds(value: unknown): number[] | null {
   if (!Array.isArray(value) || value.length > 100) return null;
   const parsed: number[] = [];

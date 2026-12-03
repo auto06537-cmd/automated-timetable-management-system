@@ -34,10 +34,13 @@ export async function validateTimetable(prisma: ValidationQueries, classGroupId?
     include: { ...scheduleInclude, teacher: true },
   });
   type Schedule = typeof schedules[number];
+  // ตรวจหรือแปลงข้อมูลในขั้นตอน belongsTo ก่อนส่งต่อให้ handler หรือฐานข้อมูล.
   const belongsTo = (schedule: Schedule, id: number) =>
     schedule.classGroupId === id || schedule.groups.some(group => group.classGroupId === id);
+  // ตรวจหรือแปลงข้อมูลในขั้นตอน hasSelectedGroup ก่อนส่งต่อให้ handler หรือฐานข้อมูล.
   const hasSelectedGroup = (entries: Schedule[]) =>
     classGroupId === undefined || entries.some(entry => belongsTo(entry, classGroupId));
+  // ตรวจหรือแปลงข้อมูลในขั้นตอน groupNames ก่อนส่งต่อให้ handler หรือฐานข้อมูล.
   const groupNames = (schedule: Schedule) =>
     [...new Set([schedule.classGroup.name, ...schedule.groups.map(group => group.classGroup.name)])].join(", ");
 
@@ -332,6 +335,7 @@ export async function validateTimetable(prisma: ValidationQueries, classGroupId?
       if (noClassroomTimetable(first) || noClassroomTimetable(second)) continue;
       if (classGroupId !== undefined && first.id !== classGroupId && second.id !== classGroupId) continue;
       for (const subject of commonSubjects) {
+        // ตรวจหรือแปลงข้อมูลในขั้นตอน requiredFor ก่อนส่งต่อให้ handler หรือฐานข้อมูล.
         const requiredFor = (id: number) => requirements.get(id)?.get(subject.id) ?? 0;
         if (requiredFor(first.id) !== requiredFor(second.id)) {
           issues.push({
@@ -344,6 +348,7 @@ export async function validateTimetable(prisma: ValidationQueries, classGroupId?
           continue;
         }
         if (requiredFor(first.id) === 0) continue;
+        // เลือกคาบที่ตรงกับช่วงหรือเงื่อนไขของแผนจัดตารางใหม่.
         const slotsFor = (id: number) => schedules.filter(s => belongsTo(s, id) && s.subjectId === subject.id)
           .map(s => `${s.dayOfWeek}-${s.periodId}`).sort().join(",");
         if (slotsFor(first.id) === slotsFor(second.id)) continue;

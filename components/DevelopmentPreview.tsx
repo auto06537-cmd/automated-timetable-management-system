@@ -70,30 +70,37 @@ const scheduleRows = [
   ["ศุกร์", "2", "พื้นฐานเทคโนโลยีสารสนเทศ", "ห้องปฏิบัติการ 201", "ครูตัวอย่าง 01"],
 ];
 
+// แสดงหัวข้อและคำอธิบายของส่วน preview.
 function PageHeading({ title, description }: { title: string; description: string }) {
   return <div className="mb-6"><h1 className="text-2xl font-semibold text-gray-800">{title}</h1><p className="mt-1 text-sm text-gray-500">{description}</p></div>;
 }
 
+// จัดเนื้อหาในกรอบ panel ที่ใช้ซ้ำได้.
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return <section className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"><h2 className="mb-4 font-medium text-gray-800">{title}</h2>{children}</section>;
 }
 
+// แสดงข้อความแจ้งเตือนหรือสถานะให้ผู้ใช้.
 function Notice({ children }: { children: React.ReactNode }) {
   return <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{children}</p>;
 }
 
+// แสดง action ที่ปิดใช้งานพร้อมเหตุผล.
 function DisabledAction({ label, explanation }: { label: string; explanation: string }) {
   return <div className="inline-flex flex-col items-start gap-1"><button type="button" disabled title={explanation} className="rounded-lg bg-gray-100 px-3 py-2 text-sm font-medium text-gray-400">{label}</button><span className="text-xs text-gray-500">{explanation}</span></div>;
 }
 
+// จัดข้อมูลเป็นตารางพร้อมหัวคอลัมน์.
 function Table({ headers, rows }: { headers: string[]; rows: (string | number)[][] }) {
   return <div className="overflow-x-auto"><table className="min-w-full text-left text-sm"><thead><tr className="border-b border-gray-100 text-xs text-gray-500">{headers.map((header) => <th key={header} className="px-3 py-3 font-medium">{header}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={`${String(row[0])}-${index}`} className="border-b border-gray-50 last:border-0">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-3 text-gray-700">{cell}</td>)}</tr>)}</tbody></table></div>;
 }
 
+// แสดงคาบเรียนตามวันและช่วงเวลา.
 function ScheduleTable() {
   return <Table headers={["วัน", "คาบ", "รายวิชา", "ห้อง", "ครูผู้สอน"]} rows={scheduleRows} />;
 }
 
+// แสดงตัวเลือกกลุ่มเรียนและแจ้งค่าที่เลือก.
 function SelectGroup() {
   return <label className="mb-4 flex flex-wrap items-center gap-2 text-sm text-gray-600">กลุ่มเรียน
     <select aria-label="กลุ่มเรียนตัวอย่าง" className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-800" defaultValue={groups[0].name}>
@@ -116,12 +123,14 @@ const importChanges: ImportChange[] = [
   { row: 3, code: "ทส.2002", action: "แก้ไข", before: "4 คาบ/สัปดาห์", after: "5 คาบ/สัปดาห์" },
 ];
 
+// แสดงตัวอย่างและผลตรวจข้อมูลก่อนนำเข้าจริง.
 function ImportPreview() {
   const [example, setExample] = useState<ImportExample | null>(null);
   const [status, setStatus] = useState("");
   const hasError = example === "invalid";
   const buttonStyle = "rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700";
 
+  // เปลี่ยนข้อมูลตัวอย่างที่แสดงใน development preview.
   function selectExample(value: ImportExample) {
     setExample(value);
     setStatus("");
@@ -194,6 +203,7 @@ export default function DevelopmentPreview({ onExit }: { onExit: () => void }) {
   const [page, setPage] = useState<PreviewPage>("dashboard");
   const current = navigation.find((item) => item.id === page) ?? navigation[0];
 
+  // เลือกและวาดเนื้อหา preview ตามหน้าที่เลือก.
   function renderPage() {
     switch (page) {
       case "dashboard":

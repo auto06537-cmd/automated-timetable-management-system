@@ -53,6 +53,7 @@ export type DeniedWorkspaceContext = {
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
+// ช่วยประมวลผล deny เพื่อให้โมดูลตรวจหรือบันทึกข้อมูลได้.
 function deny(message: string, status: number, extraHeaders?: Record<string, string>): DeniedWorkspaceContext {
   return {
     ok: false,

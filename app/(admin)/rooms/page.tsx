@@ -51,6 +51,7 @@ export default function RoomsPage() {
   const [deleteError, setDeleteError] = useState("");
   const [loadError, setLoadError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async () => {
     setLoadError("");
     try {
@@ -74,6 +75,7 @@ export default function RoomsPage() {
   };
   useEffect(() => { void load(); }, []);
 
+  // จัดการ resetForm ของหน้าผู้ดูแลและอัปเดต state ที่เกี่ยวข้อง.
   const resetForm = () => {
     setForm({ name: "", capacity: "40" });
     setSubjectLockMode("NONE");
@@ -82,10 +84,12 @@ export default function RoomsPage() {
     setSaveError("");
   };
 
+  // สลับสถานะการเลือกรายวิชาหรือห้องในฟอร์ม.
   const toggleSubject = (subjectId: number, checked: boolean) => {
     setAllowedSubjectIds(prev => (checked ? [...new Set([...prev, subjectId])] : prev.filter(id => id !== subjectId)));
   };
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   const save = async () => {
     setLoading(true);
     setSaveError("");
@@ -118,6 +122,7 @@ export default function RoomsPage() {
     }
   };
 
+  // ลบรายการที่เลือกผ่าน API และโหลดรายการใหม่หลังทำสำเร็จ.
   const del = async (id: number) => {
     if (!confirm("ลบห้องเรียนนี้?")) return;
     setDeleteError("");
@@ -133,6 +138,7 @@ export default function RoomsPage() {
     }
   };
 
+  // จัดการ edit ของหน้าผู้ดูแลและอัปเดต state ที่เกี่ยวข้อง.
   const edit = (r: Room) => {
     setEditId(r.id);
     setForm({ name: r.name, capacity: String(r.capacity) });

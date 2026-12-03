@@ -92,6 +92,7 @@ type SubjectTermConfig = {
   subjectType: "REGULAR" | "INTERNSHIP";
 };
 
+// แปลงชั้นปีตั้งต้นจากข้อมูลนำเข้าเป็นรายการที่ระบบใช้ได้.
 function parseDefaultYears(raw?: string): number[] {
   if (!raw || !raw.trim()) return [1, 2, 3];
   const parsed = [...new Set(raw.split(/[^0-9]+/).map(Number).filter(n => n === 1 || n === 2 || n === 3))];
@@ -116,6 +117,7 @@ export default function ImportPage() {
   const locked = useRef(false);
   const template = TEMPLATES.find(item => item.type === type)!;
 
+  // ดาวน์โหลดแม่แบบ Excel ที่ตรงกับชนิดข้อมูลนำเข้าที่เลือก.
   function downloadTemplate() {
     const workbook = XLSX.utils.book_new();
     const sheet = XLSX.utils.aoa_to_sheet([template.columns, ...template.example.map(row => template.columns.map(column => row[column] ?? ""))]);
@@ -124,6 +126,7 @@ export default function ImportPage() {
     XLSX.writeFile(workbook, `template_${type}.xlsx`);
   }
 
+  // ส่งไฟล์และตัวเลือกนำเข้าไปให้ API ตรวจสอบ.
   async function send(mode: "preview" | "confirm", book: Workbook, token?: string) {
     const response = await workspaceFetch("/api/import", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -134,6 +137,7 @@ export default function ImportPage() {
     return result;
   }
 
+  // เริ่มขั้นตอนนำเข้าหรือประมวลผลข้อมูลตามตัวเลือกที่กำหนด.
   async function run(action: () => Promise<void>) {
     if (locked.current) return;
     locked.current = true;
@@ -151,6 +155,7 @@ export default function ImportPage() {
     }
   }
 
+  // ล้างไฟล์หรือค่าที่เลือกเพื่อเริ่มรายการใหม่.
   function clear() {
     setReady(null);
     setFileName("");
@@ -159,6 +164,7 @@ export default function ImportPage() {
     if (input.current) input.current.value = "";
   }
 
+  // อ่านไฟล์ที่ผู้ใช้เลือกและเตรียมข้อมูลก่อนอัปโหลด.
   function pick(file: File) {
     void run(async () => {
       setReady(null);
@@ -190,6 +196,7 @@ export default function ImportPage() {
     });
   }
 
+  // นำค่าภาคเรียนที่เลือกไปกำหนดให้หลายแถวพร้อมกัน.
   function applyBulkTermConfig() {
     if (selectedCodes.length === 0) return;
     setTermConfigs(prev => {
@@ -209,6 +216,7 @@ export default function ImportPage() {
     });
   }
 
+  // เพิ่มหรือลบชั้นปีที่เลือกให้กับแถวข้อมูลนำเข้าปัจจุบัน.
   function toggleRowYear(code: string, y: number) {
     setTermConfigs(prev => {
       const cur = prev[code];
@@ -219,6 +227,7 @@ export default function ImportPage() {
     });
   }
 
+  // ส่งการยืนยันรายการที่ตรวจทานแล้วไปยัง API.
   function confirm() {
     if (!ready?.preview.token || ready.preview.issues.length) return;
     const { book, preview } = ready;

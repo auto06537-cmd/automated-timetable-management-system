@@ -33,10 +33,12 @@ type AssignmentMap = Map<number, Assignment[]>;
 type PendingPlan<T> = T & { unplaced?: Unplaced[]; requirements?: string; termId?: number | null };
 type Db = WorkspaceQueries;
 
+// สร้างข้อมูล slot ภายในจากคาบและช่วงเวลาที่ใช้อัลกอริทึม.
 function slot(day: number, period: number, resource: number) {
   return `${day}-${period}-${resource}`;
 }
 
+// รวบรวม ID ของทุกกลุ่มที่ใช้คาบเดียวกัน.
 function groupIdsFor(row: Assignment) {
   return row.sharedGroupId === undefined ? [row.classGroupId] : [row.classGroupId, row.sharedGroupId];
 }
@@ -111,6 +113,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
   const teacherSlots = new Set<string>();
   const teacherLoads = new Map<string, number>();
 
+  // จองครู ห้อง และกลุ่มให้คาบเพื่อป้องกันการจัดชนกัน.
   function reserve(groupIds: number[], room: number, day: number, period: number, teacher?: number | null) {
     groupIds.forEach((id) => groupSlots.add(slot(day, period, id)));
     roomSlots.add(slot(day, period, room));
@@ -132,6 +135,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
     }
   }
 
+  // ตรวจว่ากลุ่มเรียนว่างในวันและคาบนี้หรือไม่.
   function groupFree(id: number, day: number, periodId: number) {
     const group = groupById.get(id);
     const period = periodById.get(periodId);
@@ -140,6 +144,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
       !groupSlots.has(slot(day, periodId, id));
   }
 
+  // ตรวจว่าครูว่างในวันและคาบนี้หรือไม่.
   function teacherFree(id: number, day: number, periodIds: number[]) {
     const teacher = teacherById.get(id);
     return teacher &&
@@ -148,6 +153,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
         !teacher.teacherBusy.some((busy) => busy.dayOfWeek === day && busy.periodId === periodId));
   }
 
+  // ตรวจว่าห้องว่างในวันและคาบนี้หรือไม่.
   function roomFree(id: number, day: number, periodId: number) {
     return roomIds.has(id) && !roomSlots.has(slot(day, periodId, id));
   }
@@ -158,6 +164,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
     .map(subject => `${group.id}:${subject.id}`)).sort();
 
   const policyCache = new Map<number, SubjectRoomPolicy>();
+  // ตรวจการล็อกห้องของวิชาก่อนยอมรับการวางคาบ.
   function subjectRoomPolicy(subject: typeof subjects[number]): SubjectRoomPolicy {
     let cached = policyCache.get(subject.id);
     if (!cached) {
@@ -180,6 +187,7 @@ async function loadState(db: Db, targets: number[], requestedTermId?: number | n
   };
 }
 
+// สลับลำดับตัวเลือกด้วย random source ที่ระบบกำหนด.
 function shuffle<T>(items: readonly T[], random: () => number) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -198,12 +206,14 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
   const unplaced: Unplaced[] = [];
   const periods = state.periods.filter((period) => !period.isLunch);
 
+  // เพิ่มคาบเข้าแผนปัจจุบันและอัปเดตตัวนับทรัพยากร.
   function add(row: Assignment) {
     const ids = groupIdsFor(row);
     state.reserve(ids, row.roomId, row.dayOfWeek, row.periodId, row.teacherId);
     for (const id of ids) plan.get(id)!.push(row);
   }
 
+  // ค้นหาเวลาและทรัพยากรที่ผ่านเงื่อนไขเพื่อจัดวิชานี้.
   function scheduleSubject(ids: number[], subject: typeof state.subjects[number]) {
     if (ids.some(id => state.groups.some(group => group.id === id && noClassroomTimetable(group)))) return;
     const targets = ids.map(id => state.requirements.get(id)?.get(subject.id) ?? 0);
@@ -239,6 +249,7 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
       unplaced.push({ groupIds: ids, subjectId: subject.id, subjectName: subject.name, missingPeriods: required, reason: noClassroomDays });
       return;
     }
+    // บันทึกวิชาที่จัดคาบไม่ครบพร้อมจำนวนคาบที่ขาดและเหตุผล.
     const report = (missingPeriods: number, reason: string) => {
       if (missingPeriods > 0) unplaced.push({
         groupIds: ids, subjectId: subject.id, subjectName: subject.name, missingPeriods, reason,
@@ -305,6 +316,7 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
     }
     const blocked = new Set<string>();
 
+    // คำนวณคะแนนช่องว่างระหว่างคาบเพื่อจัดอันดับตาราง.
     function gapPenalty(day: number, periodIds: number[]) {
       const occupied = periods.map(period => periodIds.includes(period.id) || state.groupSlots.has(slot(day, period.id, ids[0])));
       const first = occupied.indexOf(true);
@@ -366,6 +378,7 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
             blocked.add("ครูว่างไม่พอหรือถึงเพดานสอนรายวัน");
             continue;
           }
+          // บันทึก candidate ที่เลือกเป็นผลจัดตารางชุดปัจจุบัน.
           const commit = () => {
             for (const periodId of periodIds) {
               for (let i = 0; i < resourceCount; i++) {
@@ -466,6 +479,7 @@ export async function saveAllSchedules(plan: PendingPlan<AssignmentMap>, db = pr
 
   const targets = [...plan.keys()];
   const assignments: Assignment[] = [];
+  // ตรวจว่า ID เป็นจำนวนเต็มบวกที่ใช้ค้นหารายการได้.
   const validId = (id: number) => Number.isInteger(id) && id > 0 && id <= 2147483647;
   for (const [id, rows] of plan) {
     if (!validId(id) || (!rows.length && plan.requirements === undefined)) throw new Error(`Invalid group or empty schedule: ${id}`);

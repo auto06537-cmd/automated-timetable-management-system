@@ -22,6 +22,7 @@ interface Schedule {
   teacher?: { name: string } | null;
 }
 const DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];
+// ตรวจว่าค่าที่รับมาเป็น object ที่ใช้ตรวจ property ต่อได้.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -55,6 +56,7 @@ export default function SchedulesPage() {
   const scheduleRequestVersion = useRef(0);
   const router = useRouter();
 
+  // เปลี่ยนกลุ่มเรียนที่เลือกและโหลดตารางของกลุ่มนั้น.
   const selectGroup = (groupId: number) => {
     if (selectedGroupRef.current === groupId) return;
     setSchedules([]);
@@ -63,6 +65,7 @@ export default function SchedulesPage() {
     setSelectedGroup(groupId);
   };
 
+  // โหลดตารางล่าสุดของกลุ่มที่กำลังเลือกอยู่.
   const refreshSelectedSchedule = async () => {
     const groupId = selectedGroupRef.current;
     if (groupId === null) return;
@@ -108,6 +111,7 @@ export default function SchedulesPage() {
   }, [selectedGroup]);
 
   // จัดตารางห้องเดียว
+  // ส่งคำขอจัดตารางให้กลุ่มที่เลือกและอัปเดตผลบนหน้าจอ.
   const generate = async () => {
     if (generationLock.current !== null) return;
     if (invalidSeed) return;
@@ -155,6 +159,7 @@ export default function SchedulesPage() {
 
 
   // จัดตารางทั้งชั้นปี (auto จับคู่วิชาสามัญตาม pairKey)
+  // ส่งคำขอจัดตารางหลายกลุ่ม พร้อมรองรับการเลือกชั้นปีและจับคู่วิชาเรียนร่วม.
   const submitGenerateAll = async (body?: { year: number; usePairing: true }) => {
     if (generationLock.current !== null) return;
     if (invalidSeed) return;
@@ -191,12 +196,14 @@ export default function SchedulesPage() {
     }
   };
 
+  // สร้างตารางให้กลุ่มเรียนที่อยู่ในชั้นปีที่ระบุ.
   const generateByYear = async (year: number) => {
     if (!confirm(`จัดตารางปวช.${year} ทั้งหมด?\nระบบจะจับคู่วิชาสามัญอัตโนมัติตาม "รหัสคู่เรียนสามัญ"`)) return;
     await submitGenerateAll({ year, usePairing: true });
   };
 
   // จัดตารางทุกห้องพร้อมกัน
+  // ขอการยืนยันก่อนแทนที่ตารางของทุกกลุ่มด้วยผลจัดตารางชุดใหม่.
   const generateAll = async () => {
     if (!confirm(`จัดตารางทุกห้อง (${groups.length} ห้อง) พร้อมกัน? ตารางเดิมของทุกห้องจะถูกลบ`)) return;
     await submitGenerateAll();
@@ -212,7 +219,9 @@ export default function SchedulesPage() {
   });
 
   const activeGroup = groups.find(group => group.id === selectedGroup);
+  // คืนหมายเหตุปฏิทินที่ตรงกับวันเรียนที่กำลังแสดง.
   const noteForDay = (day: number) => activeGroup ? calendarNote(activeGroup, day, week) : "";
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (day: number, periodId: number) =>
     schedules.find((s) => s.dayOfWeek === day && s.period.id === periodId);
 

@@ -20,6 +20,7 @@ export default function RoomUsagePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async () => {
     setLoading(true);
     setError("");
@@ -43,6 +44,7 @@ export default function RoomUsagePage() {
 
   useEffect(() => { void load(); }, []);
 
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (roomId: number, day: number, periodId: number) =>
     usage[roomId]?.[`${day}-${periodId}`];
 

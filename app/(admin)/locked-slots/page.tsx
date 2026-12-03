@@ -23,6 +23,7 @@ export default function LockedSlotsPage() {
   const [applyAll, setApplyAll] = useState(false);
   const [loadError, setLoadError] = useState("");
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async (groupId: number) => {
     try {
       const res = await workspaceFetch(`/api/locked-slots?classGroupId=${groupId}`);
@@ -64,6 +65,7 @@ export default function LockedSlotsPage() {
       });
   }, []);
 
+  // ตรวจข้อมูลฟอร์มแล้วบันทึกรายการผ่าน API จากนั้นปรับข้อมูลที่แสดง.
   const save = async () => {
     if (!selectedGroup || !form.periodId || !form.label) return;
     const body = { classGroupId: selectedGroup, periodId: Number(form.periodId),
@@ -84,6 +86,7 @@ export default function LockedSlotsPage() {
     load(selectedGroup);
   };
 
+  // ลบรายการที่เลือกผ่าน API และโหลดรายการใหม่หลังทำสำเร็จ.
   const del = async (id: number) => {
     await workspaceFetch(`/api/locked-slots?id=${id}`, { method: "DELETE" });
     if (selectedGroup) load(selectedGroup);

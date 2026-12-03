@@ -5,6 +5,7 @@ export const LOCAL_DEMO_OWNER_EMAIL = "demo-owner@localhost.test";
 export const LOCAL_DEMO_WORKSPACE_NAME = "ชุดงานทดลอง 1/2569 (Demo)";
 const LOCAL_DEMO_SUBJECT = "local-demo-owner-only";
 
+// อนุญาต HTTP origin เฉพาะ localhost หรือ loopback สำหรับเดโม.
 function parseLoopbackHttpOrigin(rawOrigin?: string): URL | null {
   if (!rawOrigin || !rawOrigin.trim()) return null;
   try {

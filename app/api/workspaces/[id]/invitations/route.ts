@@ -12,14 +12,17 @@ export const dynamic = "force-dynamic";
 const DEFAULT_EXPIRY_DAYS = 7;
 const MAX_EXPIRY_DAYS = 30;
 
+// สร้าง JSON response ของ route พร้อม status และ headers ที่กำหนด.
 function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// คำนวณ hash ของ invitation token เพื่อไม่เก็บ token ดิบ.
 function hashInviteToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
+// ตัดช่องว่างและแปลงอีเมลเป็นตัวพิมพ์เล็กก่อนค้นหาหรือบันทึก.
 function normalizeEmail(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const email = raw.trim().toLowerCase();

@@ -56,6 +56,7 @@ export default function PrintPage() {
     return () => controller.abort();
   }, [selectedId, week]);
 
+  // หาคาบของกลุ่ม วัน และเวลาเพื่อแสดงในช่องตาราง.
   const getCell = (day: number, periodId: number) =>
     data?.schedules.find(s => s.dayOfWeek === day && s.period.id === periodId);
 
@@ -63,8 +64,10 @@ export default function PrintPage() {
   const lunchPeriod = data?.periods.find(p => p.isLunch);
 
   const matchesGroup = data?.classGroup && String(data.classGroup.id) === selectedId;
+  // เตรียมหน้าตารางที่เลือกแล้วเปิดคำสั่งพิมพ์ของเบราว์เซอร์.
   const doPrint = () => { if (matchesGroup) window.print(); };
   const [exportError, setExportError] = useState("");
+  // ขอไฟล์ Excel จาก API แล้วเริ่มดาวน์โหลดให้ผู้ใช้.
   async function exportExcel() {
     if (!data || !matchesGroup) return;
     setExportError("");

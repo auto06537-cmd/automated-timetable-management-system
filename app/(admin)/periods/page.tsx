@@ -22,6 +22,7 @@ export default function PeriodsPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
+  // โหลดข้อมูลจาก API แล้วอัปเดต state ของหน้าจอตามผลตอบกลับ.
   const load = async (autoSuggest = false) => {
     try {
       const response = await workspaceFetch("/api/periods");
@@ -44,6 +45,7 @@ export default function PeriodsPage() {
   const editingPeriod = editId !== null ? periods.find(p => p.id === editId) ?? null : null;
   const editingDraftCount = editingPeriod?._count?.schedules ?? 0;
 
+  // ตรวจและส่งค่าฟอร์มไปสร้างหรือแก้ไขข้อมูลผ่าน API.
   const submitForm = async (event: FormEvent) => {
     event.preventDefault();
     if (busy) return;
@@ -90,6 +92,7 @@ export default function PeriodsPage() {
     }
   };
 
+  // นำค่ารายการที่เลือกมาเติมในฟอร์มแก้ไข.
   const startEdit = (period: Period) => {
     setEditId(period.id);
     setForm({
@@ -101,12 +104,14 @@ export default function PeriodsPage() {
     setMessage(null);
   };
 
+  // ยกเลิกโหมดแก้ไขและคืนฟอร์มสู่สถานะเริ่มต้น.
   const cancelEdit = () => {
     setEditId(null);
     setForm(suggestNextPeriod(periods));
     setMessage(null);
   };
 
+  // ลบรายการที่เลือกและปรับรายการบนหน้าจอหลังสำเร็จ.
   const remove = async (period: Period) => {
     if (!window.confirm(`ยืนยันลบคาบที่ ${period.periodNo} หรือไม่?`)) return;
     setMessage(null);
