@@ -1,3 +1,4 @@
+// Layout ของหน้าจัดการ; จัดวางส่วนประกอบร่วมและตรวจสิทธิ์ก่อนแสดงหน้า.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";

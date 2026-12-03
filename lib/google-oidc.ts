@@ -1,3 +1,4 @@
+// โมดูลนี้จัดการ Google Sign-In ผ่าน OIDC.
 import {
   createHash,
   createPublicKey,

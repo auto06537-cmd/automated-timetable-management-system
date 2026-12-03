@@ -1,4 +1,5 @@
 "use client";
+// React component VerifyEmailClient; the component comment describes its UI and user interactions.
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";

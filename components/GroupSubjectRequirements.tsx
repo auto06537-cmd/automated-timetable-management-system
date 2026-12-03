@@ -1,4 +1,5 @@
 "use client";
+// React component GroupSubjectRequirements; the component comment describes its UI and user interactions.
 import { workspaceFetch } from "@/lib/workspace-fetch";
 
 import { useEffect, useState } from "react";

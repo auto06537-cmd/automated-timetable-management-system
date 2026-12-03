@@ -1,3 +1,4 @@
+// โมดูลนี้ตรวจสิทธิ์และขอบเขตข้อมูลของ workspace.
 import { NextResponse, type NextRequest } from "next/server";
 import { getAppOrigin } from "./auth";
 import { prisma as root } from "./prisma";

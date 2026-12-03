@@ -1,3 +1,4 @@
+// โมดูลนี้อ่าน session และ workspace ที่ผู้ใช้กำลังใช้งาน.
 import { requestTokenHash, requestUserTokenHash } from "./auth";
 import { prisma as root } from "./prisma";
 import { LEGACY_WORKSPACE_ID } from "./workspace-prisma";

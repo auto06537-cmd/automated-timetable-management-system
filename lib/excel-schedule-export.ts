@@ -1,3 +1,4 @@
+// โมดูลนี้สร้างไฟล์ Excel จากตารางและ snapshot ที่เผยแพร่.
 import * as XLSX from "xlsx";
 
 type ScheduleRow = {

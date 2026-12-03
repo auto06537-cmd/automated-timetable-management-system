@@ -1,3 +1,4 @@
+-- Migration 20261203_schedule_version_term_fk: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 -- Attach the composite term foreign key to existing versions while retaining all snapshot records.
 PRAGMA foreign_keys=OFF;
 PRAGMA defer_foreign_keys=ON;

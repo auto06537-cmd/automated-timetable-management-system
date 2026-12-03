@@ -1,3 +1,4 @@
+// โมดูลนี้เรียก API พร้อม session และ workspace ปัจจุบัน.
 // เรียก API ภายในพร้อมแนบข้อมูล session และบริบท workspace
 export async function workspaceFetch(url: string, init?: RequestInit) {
   const workspace = document.querySelector<HTMLElement>("[data-timetable-workspace]")?.dataset;

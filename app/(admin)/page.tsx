@@ -1,4 +1,5 @@
 "use client";
+// แดชบอร์ดผู้ดูแลระบบ; page function ด้านล่างอธิบายข้อมูลสรุปที่แสดง.
 import { workspaceFetch } from "@/lib/workspace-fetch";
 import { useEffect, useState } from "react";
 import Link from "next/link";

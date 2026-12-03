@@ -1,3 +1,4 @@
+// API endpoint /subjects; handler comments below explain request checks and responses.
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { parseSubjectRoomLockInput, summarizeSubjectRoomRule } from "@/lib/room-rules";
 import { NextRequest, NextResponse } from "next/server";

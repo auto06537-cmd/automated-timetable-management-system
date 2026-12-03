@@ -1,3 +1,4 @@
+-- Migration 0006_subject_year_eligibility: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 CREATE TABLE "SubjectYear" (
     "workspaceId" INTEGER NOT NULL DEFAULT 1,
     "subjectId" INTEGER NOT NULL,

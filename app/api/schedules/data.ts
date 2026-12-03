@@ -1,3 +1,4 @@
+// ตัวช่วยตรวจและจัดรูปแบบข้อมูลตารางเรียนที่ API ส่งให้หน้าเว็บ.
 // แปลงค่าเป็นจำนวนเต็มบวกหรือคืนค่าไม่สำเร็จเมื่อข้อมูลไม่ถูกต้อง
 export function positiveInt(value: unknown) {
   if (typeof value !== "number" && (typeof value !== "string" || !/^\d+$/.test(value))) return undefined;

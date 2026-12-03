@@ -1,3 +1,4 @@
+// โมดูลนี้จำกัดความถี่คำขอและงานเข้ารหัสรหัสผ่าน.
 type RateLimitEntry = {
   count: number;
   resetAt: number;

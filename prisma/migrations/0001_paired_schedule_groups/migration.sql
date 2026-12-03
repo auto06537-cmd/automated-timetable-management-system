@@ -1,3 +1,4 @@
+-- Migration 0001_paired_schedule_groups: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 BEGIN;
 
 -- Existing subjects remain unconfigured until an administrator selects a mode.

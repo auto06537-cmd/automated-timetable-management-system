@@ -1,3 +1,4 @@
+// โมดูลนี้ตรวจและบันทึกข้อมูลนำเข้าใน workspace.
 import type { WorkspaceQueries } from "./workspace-prisma";
 import { importKey, splitSubjectCodes, type ImportChange, type ImportIssue, type ImportRow, type ImportType } from "./excel-import-contract";
 

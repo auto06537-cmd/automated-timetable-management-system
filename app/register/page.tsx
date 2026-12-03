@@ -1,3 +1,4 @@
+// หน้าบัญชีผู้ใช้สำหรับ register; เตรียมสถานะและแสดงแบบฟอร์มที่เกี่ยวข้อง.
 import RegisterPageClient from "@/components/RegisterPageClient";
 import { getAppOrigin } from "@/lib/auth";
 import { isEmailRegistrationAvailable } from "@/lib/mail";

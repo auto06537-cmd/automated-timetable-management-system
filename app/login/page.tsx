@@ -1,3 +1,4 @@
+// หน้าบัญชีผู้ใช้สำหรับ login; เตรียมสถานะและแสดงแบบฟอร์มที่เกี่ยวข้อง.
 import LoginPageClient from "@/components/LoginPageClient";
 import { isDevelopmentPreviewEnabled } from "@/lib/development-preview-access";
 import { isLocalDemoModeEnabled } from "@/lib/local-demo";

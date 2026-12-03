@@ -1,3 +1,4 @@
+// โมดูลนี้อ่าน JSON พร้อมตรวจขนาดและรูปแบบคำขอ.
 // ระบุข้อผิดพลาดเมื่อเนื้อหา JSON ของคำขอไม่ถูกต้องหรือเกินขนาด
 export class RequestBodyError extends Error {
   readonly status: number;

@@ -1,3 +1,4 @@
+-- Migration 0002_admin_session: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 BEGIN;
 
 CREATE TABLE "AdminSession" (

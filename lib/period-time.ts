@@ -1,3 +1,4 @@
+// โมดูลนี้แปลงและตรวจช่วงเวลาเรียน.
 export type PeriodWindow = {
   id?: number;
   periodNo: number;

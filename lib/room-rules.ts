@@ -1,3 +1,4 @@
+// โมดูลนี้ตรวจนโยบายล็อกห้องและความสัมพันธ์ระหว่างวิชากับห้อง.
 export type RoomRuleOwnerType = "SUBJECT" | "ROOM";
 export type SubjectRoomLockMode = "NONE" | "ANY_OF" | "ALL_OF";
 export type RoomSubjectLockMode = "NONE" | "ALLOW_ANY" | "REQUIRE_ALL";

@@ -1,3 +1,4 @@
+// API endpoint /workspaces; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { getAppOrigin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";

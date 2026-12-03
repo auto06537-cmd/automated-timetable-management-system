@@ -1,4 +1,5 @@
 @echo off
+REM เปิดเว็บจัดตารางสอนในเครื่องและเปิดหน้าเว็บเมื่อเซิร์ฟเวอร์พร้อม.
 setlocal EnableExtensions
 chcp 65001 >nul
 set "APP_DIR=%~dp0"

@@ -1,4 +1,5 @@
 "use client";
+// React component GroupCalendar; the component comment describes its UI and user interactions.
 import { useState } from "react";
 import { workspaceFetch } from "@/lib/workspace-fetch";
 import { datesFromPolicy, isWeeklyClosed, type CalendarPolicy, type InternshipMode } from "@/lib/school-calendar";

@@ -1,3 +1,4 @@
+-- Migration 20261202_academic_terms_and_offerings: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 -- Add multi-term AcademicTerm, SubjectOffering, TermPublication tables
 -- and nullable termId isolation on Schedule, ScheduleGroup, LockedSlot, and ScheduleVersion.
 -- Preserves all existing schedules, locked slots, versions, and publications with termId = NULL

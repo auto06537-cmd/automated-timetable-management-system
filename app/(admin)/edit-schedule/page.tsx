@@ -1,4 +1,5 @@
 "use client";
+// หน้าจัดการ edit-schedule; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import { workspaceFetch } from "@/lib/workspace-fetch";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";

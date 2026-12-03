@@ -1,3 +1,4 @@
+// API endpoint /auth/google/callback; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import {
   createUserSession,

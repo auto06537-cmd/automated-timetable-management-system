@@ -1,4 +1,5 @@
 "use client";
+// React component DevelopmentPreview; the component comment describes its UI and user interactions.
 
 import { useState } from "react";
 

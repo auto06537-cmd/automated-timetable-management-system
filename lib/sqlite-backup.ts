@@ -1,3 +1,4 @@
+// โมดูลนี้สำรองและตรวจฐานข้อมูล SQLite.
 import { constants, copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";

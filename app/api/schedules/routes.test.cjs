@@ -1,3 +1,4 @@
+// ชุดทดสอบนี้ตรวจพฤติกรรม สิทธิ์ และกรณีผิดพลาดของ API /schedules/routes ตาม test ด้านล่าง.
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { stripTypeScriptTypes } = require("node:module");

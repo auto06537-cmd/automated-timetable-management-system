@@ -1,3 +1,4 @@
+// โมดูล tailwind.config.ts; คำอธิบายเหนือฟังก์ชันระบุหน้าที่ของส่วนย่อยในไฟล์นี้.
 import type { Config } from "tailwindcss";
 
 const config: Config = {

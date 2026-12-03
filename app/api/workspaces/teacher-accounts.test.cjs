@@ -1,3 +1,4 @@
+// ชุดทดสอบนี้ตรวจพฤติกรรม สิทธิ์ และกรณีผิดพลาดของ API /workspaces/teacher-accounts ตาม test ด้านล่าง.
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { mkdtempSync, readFileSync, rmdirSync, rmSync } = require("node:fs");

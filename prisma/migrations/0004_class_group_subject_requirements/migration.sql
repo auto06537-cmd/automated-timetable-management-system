@@ -1,3 +1,4 @@
+-- Migration 0004_class_group_subject_requirements: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 CREATE TABLE "ClassGroupSubject" (
     "classGroupId" INTEGER NOT NULL,
     "subjectId" INTEGER NOT NULL,

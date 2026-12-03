@@ -1,3 +1,4 @@
+// หน้าแสดงคำเชิญและจัดการการตอบรับเข้า workspace.
 import { cookies } from "next/headers";
 import AcceptInvitationClient from "@/components/AcceptInvitationClient";
 import { prisma } from "@/lib/prisma";

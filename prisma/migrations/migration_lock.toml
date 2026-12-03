@@ -1,1 +1,2 @@
+# ค่าตั้งค่าที่ Prisma ใช้ระบุ provider และ migration metadata.
 provider = "sqlite"

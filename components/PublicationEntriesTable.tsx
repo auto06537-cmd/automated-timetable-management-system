@@ -1,3 +1,4 @@
+// React component PublicationEntriesTable; the component comment describes its UI and user interactions.
 import { formatEntryGroupsLabel, thaiWeekday } from "@/lib/published-print";
 
 export type PublicationEntry = {

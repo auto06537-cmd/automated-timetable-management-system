@@ -1,3 +1,4 @@
+// Prisma schema ของ SQLite: กำหนด model, enum, key และความสัมพันธ์ของข้อมูล.
 generator client {
   provider = "prisma-client-js"
 }

@@ -1,3 +1,4 @@
+// โมดูลนี้ควบคุมการเปิด preview ในโหมดพัฒนา.
 // ตัดสินใจเปิด preview เฉพาะเมื่ออยู่ในโหมดพัฒนาและตั้งค่าอนุญาต
 export function isDevelopmentPreviewEnabled(
   nodeEnv: string | undefined,

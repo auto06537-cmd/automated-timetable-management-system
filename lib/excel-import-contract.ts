@@ -1,3 +1,4 @@
+// โมดูลนี้กำหนดรูปแบบและตรวจข้อมูลนำเข้าจาก Excel.
 export const importColumns = {
   subjects: ["code", "name", "periodsPerWeek", "isCommon", "eligibleYears"],
   classgroups: ["name", "year", "pairKey", "maxEndPeriod"],

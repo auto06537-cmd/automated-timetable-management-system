@@ -1,3 +1,4 @@
+// ตัวช่วยตรวจและแปลงข้อมูลวิชาก่อนบันทึกผ่าน API.
 import { isObject, positiveInt } from "../schedules/data";
 
 // ตรวจและจัดรูปแบบข้อมูลวิชาที่รับจากคำขอ API

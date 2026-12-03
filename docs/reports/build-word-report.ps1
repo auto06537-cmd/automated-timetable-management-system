@@ -1,3 +1,4 @@
+# สร้างเอกสาร Word สรุปขอบเขตและความก้าวหน้าจากข้อมูลใน repository.
 param(
   [Parameter(Mandatory=$true)][string]$MarkdownPath,
   [Parameter(Mandatory=$true)][string]$OutputPath

@@ -1,3 +1,4 @@
+// API endpoint /auth/demo-login; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import {
   createUserSession,

@@ -1,3 +1,4 @@
+// โมดูลนี้สร้างและบันทึกตารางเรียนตามข้อกำหนด.
 import { internshipNeedsPolicy, isWeeklyClosed, noClassroomDays, noClassroomTimetable } from "./school-calendar";
 import { generationRandom } from "./schedule-seed";
 import { prisma, type WorkspaceQueries } from "./workspace-prisma";

@@ -1,3 +1,4 @@
+// โมดูลนี้จัดการวันปิดเรียนและหมายเหตุปฏิทิน.
 export type InternshipMode = "BLOCK" | "EXCLUDE";
 export type CalendarPolicy = {
   closedWeekdays?: number;

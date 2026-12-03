@@ -1,3 +1,4 @@
+// ชุดทดสอบนี้ตรวจพฤติกรรม สิทธิ์ และกรณีผิดพลาดของ API /auth/google ตาม test ด้านล่าง.
 const assert = require("node:assert/strict");
 const { createHash, generateKeyPairSync, sign } = require("node:crypto");
 const { mkdtempSync, readFileSync, rmdirSync, rmSync } = require("node:fs");

@@ -1,3 +1,4 @@
+// API endpoint /import; handler comments below explain request checks and responses.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";

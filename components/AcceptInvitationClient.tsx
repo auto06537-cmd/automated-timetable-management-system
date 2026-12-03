@@ -1,4 +1,5 @@
 "use client";
+// React component AcceptInvitationClient; the component comment describes its UI and user interactions.
 
 import { useState } from "react";
 import Link from "next/link";

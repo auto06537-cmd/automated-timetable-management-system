@@ -1,3 +1,4 @@
+// โมดูลนี้เตรียม workspace และข้อมูลสำหรับเดโมในเครื่อง.
 import type { PrismaClient } from "@prisma/client";
 
 export const LOCAL_DEMO_OWNER_EMAIL = "demo-owner@localhost.test";

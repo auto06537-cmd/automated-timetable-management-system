@@ -1,3 +1,4 @@
+// โมดูลนี้คำนวณรายวิชาและจำนวนคาบที่แต่ละกลุ่มต้องเรียน.
 type Subject = { id: number; periodsPerWeek: number; subjectType?: string; eligibleYears?: { year: number }[] };
 type Group = { id: number; year?: number; subjectRequirements?: { subjectId: number; periodsPerWeek: number }[] };
 

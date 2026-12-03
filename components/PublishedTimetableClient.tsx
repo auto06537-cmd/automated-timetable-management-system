@@ -1,4 +1,5 @@
 "use client";
+// React component PublishedTimetableClient; the component comment describes its UI and user interactions.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import PublicationEntriesTable, { type PublicationEntry } from "./PublicationEntriesTable";

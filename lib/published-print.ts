@@ -1,3 +1,4 @@
+// โมดูลนี้เตรียมและกรอง snapshot ตารางเรียนสำหรับพิมพ์.
 export type PrintablePublishedEntry = {
   id: number;
   dayOfWeek: number;

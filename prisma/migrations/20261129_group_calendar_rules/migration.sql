@@ -1,3 +1,4 @@
+-- Migration 20261129_group_calendar_rules: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 ALTER TABLE "Subject" ADD COLUMN "subjectType" TEXT NOT NULL DEFAULT 'REGULAR'
   CHECK ("subjectType" IN ('REGULAR', 'INTERNSHIP'));
 ALTER TABLE "ClassGroup" ADD COLUMN "closedWeekdays" INTEGER NOT NULL DEFAULT 0

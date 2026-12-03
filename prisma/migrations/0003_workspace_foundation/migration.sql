@@ -1,3 +1,4 @@
+-- Migration 0003_workspace_foundation: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 CREATE TABLE "UserAccount" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "googleSubject" TEXT NOT NULL,

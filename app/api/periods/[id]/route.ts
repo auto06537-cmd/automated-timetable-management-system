@@ -1,3 +1,4 @@
+// API endpoint /periods/[id]; handler comments below explain request checks and responses.
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { validatePeriodWindow } from "@/lib/period-time";
 import { NextRequest, NextResponse } from "next/server";

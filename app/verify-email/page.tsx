@@ -1,3 +1,4 @@
+// หน้าบัญชีผู้ใช้สำหรับ verify-email; เตรียมสถานะและแสดงแบบฟอร์มที่เกี่ยวข้อง.
 import VerifyEmailClient from "@/components/VerifyEmailClient";
 
 export const dynamic = "force-dynamic";

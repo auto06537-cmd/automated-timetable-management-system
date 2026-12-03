@@ -1,3 +1,4 @@
+// โมดูลนี้ปรับผลสร้างตารางและข้อผิดพลาดให้อยู่ในรูปแบบที่หน้าเว็บใช้.
 export interface GenerateAllGroupResult {
   classGroup: string;
   success: boolean;

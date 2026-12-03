@@ -1,3 +1,4 @@
+// รวมการตรวจตารางเรียนกับข้อกำหนดและจัดรูปแบบรายการปัญหา.
 import { isSubjectEligible, subjectYearMismatch, pairedRequirementMismatch, requiredPeriodsByGroup } from "@/lib/group-subject-requirements";
 import { checkRoomAllowedForSubject, evaluateSubjectRoomPolicy, missingRequiredRooms, type RoomRuleRow } from "@/lib/room-rules";
 import { internshipNeedsPolicy, isWeeklyClosed, noClassroomTimetable } from "@/lib/school-calendar";

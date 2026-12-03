@@ -1,3 +1,4 @@
+// API endpoint /classgroups/[id]/calendar; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { calendarInput } from "@/lib/school-calendar";

@@ -1,3 +1,4 @@
+// โมดูลนี้เลือกภาคเรียนภายใน workspace.
 /**
  * Shared helper for resolving which AcademicTerm scope (or legacy null scope)
  * applies to draft timetables, locked slots, replanning, and publications.

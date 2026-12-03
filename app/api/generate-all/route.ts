@@ -1,3 +1,4 @@
+// API endpoint /generate-all; handler comments below explain request checks and responses.
 import { noClassroomTimetable } from "@/lib/school-calendar";
 import { newGenerationSeed, parseGenerationSeed } from "@/lib/schedule-seed";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";

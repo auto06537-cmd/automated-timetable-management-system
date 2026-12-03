@@ -1,3 +1,4 @@
+// API endpoint /auth/email-login; handler comments below explain request checks and responses.
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import {

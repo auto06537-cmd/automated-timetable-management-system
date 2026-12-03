@@ -1,3 +1,4 @@
+-- Migration 0000_baseline: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 CREATE TABLE "Subject" (
   "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
   "code" TEXT NOT NULL, "name" TEXT NOT NULL, "periodsPerWeek" INTEGER NOT NULL,

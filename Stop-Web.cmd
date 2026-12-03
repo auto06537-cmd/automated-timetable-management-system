@@ -1,4 +1,5 @@
 @echo off
+REM หยุดเฉพาะเซิร์ฟเวอร์ในเครื่องที่เปิดด้วย Open-Web.cmd.
 setlocal EnableExtensions
 chcp 65001 >nul
 set "APP_DIR=%~dp0"

@@ -1,3 +1,4 @@
+// โมดูลนี้สร้าง Prisma client กลางสำหรับฐานข้อมูล.
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };

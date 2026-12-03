@@ -1,3 +1,4 @@
+// API endpoint /classgroups/[id]/requirements; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { isSubjectEligible } from "@/lib/group-subject-requirements";

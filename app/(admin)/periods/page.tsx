@@ -1,4 +1,5 @@
 "use client";
+// หน้าจัดการ periods; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import { suggestNextPeriod, validatePeriodWindow } from "@/lib/period-time";
 import { workspaceFetch } from "@/lib/workspace-fetch";
 import { useEffect, useState, type FormEvent } from "react";

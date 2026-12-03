@@ -1,3 +1,4 @@
+// API endpoint /schedules; handler comments below explain request checks and responses.
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { parseOptionalTermId, resolveWorkspaceTermId } from "@/lib/term-scope";
 import { NextRequest, NextResponse } from "next/server";

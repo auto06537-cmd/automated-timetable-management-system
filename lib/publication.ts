@@ -1,3 +1,4 @@
+// โมดูลนี้จัดการฉบับร่าง การเผยแพร่ และประวัติเวอร์ชัน.
 import { createHash } from "node:crypto";
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { validateTimetable } from "@/app/api/validate/validation";

@@ -1,4 +1,5 @@
 "use client";
+// หน้าจัดการ print; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import Link from "next/link";
 import { isMonday } from "@/lib/school-calendar";
 import { workspaceFetch } from "@/lib/workspace-fetch";

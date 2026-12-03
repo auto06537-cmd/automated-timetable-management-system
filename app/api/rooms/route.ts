@@ -1,3 +1,4 @@
+// API endpoint /rooms; handler comments below explain request checks and responses.
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { parseRoomSubjectLockInput, summarizeRoomSubjectRule } from "@/lib/room-rules";
 import { NextRequest, NextResponse } from "next/server";

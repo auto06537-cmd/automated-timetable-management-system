@@ -1,3 +1,4 @@
+// เตรียมข้อมูลตั้งต้นที่ระบบต้องใช้ในฐานข้อมูลผ่าน Prisma.
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 

@@ -1,3 +1,4 @@
+// โมดูลนี้คัดลอกข้อมูลตั้งต้นระหว่าง workspace.
 import type { Prisma } from "@prisma/client";
 
 type Db = Prisma.TransactionClient;

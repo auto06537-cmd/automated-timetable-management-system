@@ -1,3 +1,4 @@
+// โมดูลนี้อ่าน workbook ที่อัปโหลด.
 import * as XLSX from "xlsx";
 import { maxImportBytes, maxImportRows, type ImportRow } from "./excel-import-contract";
 

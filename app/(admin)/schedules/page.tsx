@@ -1,4 +1,5 @@
 "use client";
+// หน้าจัดการ schedules; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import { MAX_GENERATION_SEED, parseGenerationSeed } from "@/lib/schedule-seed";
 import { calendarNote, isMonday, noClassroomTimetable, type CalendarPolicy } from "@/lib/school-calendar";
 import { workspaceFetch } from "@/lib/workspace-fetch";

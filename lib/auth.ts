@@ -1,3 +1,4 @@
+// โมดูลนี้จัดการ session ของผู้ใช้และผู้ดูแล รวมถึง cookie และ token.
 import { createHash, randomBytes } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { prisma } from "./prisma";

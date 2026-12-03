@@ -1,3 +1,4 @@
+// API endpoint /workspaces/[id]/invitations; handler comments below explain request checks and responses.
 import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getAppOrigin } from "@/lib/auth";

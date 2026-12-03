@@ -1,3 +1,4 @@
+// ตรวจค่าตั้งค่าและบริการที่จำเป็นก่อนนำเว็บขึ้น Staging.
 const TIMEOUT_MS = 5_000;
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const redirects = new Set([301, 302, 303, 307, 308]);

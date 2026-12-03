@@ -1,3 +1,4 @@
+// หน้าจัดการ published-timetable; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import PublishedTimetableClient from "@/components/PublishedTimetableClient";

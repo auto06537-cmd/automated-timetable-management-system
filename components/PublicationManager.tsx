@@ -1,4 +1,5 @@
 "use client";
+// React component PublicationManager; the component comment describes its UI and user interactions.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";

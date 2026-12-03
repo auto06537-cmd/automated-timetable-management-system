@@ -1,4 +1,5 @@
 "use client";
+// React component ScheduleMoveReview; the component comment describes its UI and user interactions.
 
 import { useEffect, useRef, useState } from "react";
 import { workspaceFetch } from "@/lib/workspace-fetch";

@@ -1,3 +1,4 @@
+// API endpoint /terms; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { prisma as rootPrisma } from "@/lib/prisma";

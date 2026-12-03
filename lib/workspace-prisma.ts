@@ -1,3 +1,4 @@
+// โมดูลนี้เตรียม query ที่จำกัดข้อมูลตาม workspace.
 import { prisma as rootPrisma } from "./prisma";
 
 export const LEGACY_WORKSPACE_ID = 1;

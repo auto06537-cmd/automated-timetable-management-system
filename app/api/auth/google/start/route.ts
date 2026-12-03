@@ -1,3 +1,4 @@
+// API endpoint /auth/google/start; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { requestUserTokenHash } from "@/lib/auth";
 import {

@@ -1,3 +1,4 @@
+// API endpoint /schedules/[id]; handler comments below explain request checks and responses.
 import { isWeeklyClosed, noClassroomTimetable } from "@/lib/school-calendar";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { checkRoomAllowedForSubject, evaluateSubjectRoomPolicy } from "@/lib/room-rules";

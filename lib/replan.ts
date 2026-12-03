@@ -1,3 +1,4 @@
+// โมดูลนี้จัดตารางใหม่และตรวจผลกระทบการย้ายคาบ.
 import { createHash } from "node:crypto";
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { isWeeklyClosed, noClassroomTimetable } from "./school-calendar";

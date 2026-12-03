@@ -1,3 +1,4 @@
+// API endpoint /classgroups/[id]; handler comments below explain request checks and responses.
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { NextRequest, NextResponse } from "next/server";
 

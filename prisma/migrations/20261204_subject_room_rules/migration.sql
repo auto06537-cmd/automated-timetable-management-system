@@ -1,3 +1,4 @@
+-- Migration 20261204_subject_room_rules: ปรับ schema SQLite ตามลำดับการเปลี่ยนแปลงของระบบ.
 -- Additive migration: SubjectRoomRule for subject-side and room-side room locking
 -- Safe for existing databases: creates a new table only, does not modify or drop existing data.
 

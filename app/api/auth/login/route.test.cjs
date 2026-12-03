@@ -1,3 +1,4 @@
+// ชุดทดสอบนี้ตรวจพฤติกรรม สิทธิ์ และกรณีผิดพลาดของ API /auth/login ตาม test ด้านล่าง.
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const { readFileSync, readdirSync } = require("node:fs");

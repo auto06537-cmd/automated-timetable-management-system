@@ -6,6 +6,7 @@
   [Parameter(Mandatory = $true)]
   [string]$AppDir
 )
+# เริ่มหรือหยุดเว็บพัฒนาในเครื่องและจัดการ process ที่สคริปต์เปิดไว้.
 
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8

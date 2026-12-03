@@ -1,3 +1,4 @@
+// โมดูลนี้จัดการช่องทางและการส่งอีเมลยืนยันบัญชี.
 export type VerificationEmailMessage = {
   to: string;
   subject: string;

@@ -1,3 +1,4 @@
+// โครงหลักของเว็บ: metadata ฟอนต์ และองค์ประกอบที่ครอบทุก route.
 import type { Metadata } from "next";
 import "./globals.css";
 

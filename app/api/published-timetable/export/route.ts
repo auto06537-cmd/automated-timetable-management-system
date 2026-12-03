@@ -1,3 +1,4 @@
+// API endpoint /published-timetable/export; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";
 import { publishedScheduleWorkbook, workbookToXlsxBuffer } from "@/lib/excel-schedule-export";

@@ -1,3 +1,4 @@
+// API endpoint /auth/verify-email; handler comments below explain request checks and responses.
 import { createHash } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";

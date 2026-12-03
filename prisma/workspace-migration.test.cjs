@@ -1,3 +1,4 @@
+// ชุดทดสอบนี้ตรวจ schema หรือ migration ฐานข้อมูลตามกรณีในแต่ละ test.
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");

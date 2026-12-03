@@ -1,3 +1,4 @@
+// API endpoint /auth/logout; handler comments below explain request checks and responses.
 import { NextRequest, NextResponse } from "next/server";
 import { getAppOrigin, revokeAdminSession, revokeUserSession, setAdminSessionCookie, setUserSessionCookie } from "@/lib/auth";
 

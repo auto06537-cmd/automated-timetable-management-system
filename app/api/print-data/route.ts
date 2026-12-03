@@ -1,3 +1,4 @@
+// API endpoint /print-data; handler comments below explain request checks and responses.
 import { calendarNote, isMonday } from "@/lib/school-calendar";
 import { positiveInt, scheduleForGroup } from "../schedules/data";
 import { authorizeWorkspaceAccess } from "@/lib/authorization";

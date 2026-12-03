@@ -1,4 +1,5 @@
 "use client";
+// หน้าจัดการ subjects; page function ด้านล่างอธิบายข้อมูลที่โหลดและแสดง.
 import { workspaceFetch } from "@/lib/workspace-fetch";
 import { useEffect, useState } from "react";
 
