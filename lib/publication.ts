@@ -24,6 +24,7 @@ export class PublicationError extends Error {
   }
 }
 
+// สถานะคำนวณจากเวลาที่เผยแพร่และรหัสฉบับที่กำลังใช้งาน ไม่ได้เก็บเป็นค่าซ้ำในตาราง
 export function deriveVersionStatus(
   version: { id: number; publishedAt: Date | null },
   activePublishedVersionId: number | null,
@@ -58,6 +59,7 @@ export type SnapshotEntryInput = {
   }>;
 };
 
+// อ่านตารางปัจจุบันแล้วแปลงเป็นรายการ snapshot ที่เก็บชื่อและเวลาไว้ในฉบับเวอร์ชัน
 export async function loadCurrentDraftEntries(
   tx: TxClient,
   workspaceId: number,
@@ -119,6 +121,7 @@ export async function loadCurrentDraftEntries(
   });
 }
 
+// เรียงข้อมูลให้เป็นรูปแบบคงที่ก่อนทำ SHA-256 เพื่อใช้ระบุเนื้อหาของตารางฉบับนี้
 export function computeDraftFingerprint(entries: SnapshotEntryInput[]): string {
   const canonical = entries
     .map(e => ({
@@ -197,6 +200,7 @@ function formatSlotDetail(slots: Set<string>): string {
   return Array.from(slots).join(", ");
 }
 
+// เทียบ snapshot กับข้อมูลและกฎปัจจุบัน เพื่อรายงานความครบถ้วน ข้อผิดพลาด คำเตือน และรายการอ้างอิงที่หายไป
 export async function validateVersionEntriesAgainstCurrentRules(
   tx: TxClient,
   workspaceId: number,
@@ -621,6 +625,7 @@ export async function findTermPublication(tx: TxClient, workspaceId: number, ter
   return legacy ? { versionId: legacy.id } : null;
 }
 
+// สร้าง snapshot ฉบับร่าง สรุปผลตรวจ และ audit event ภายใน transaction เดียวกัน
 export async function createDraftVersionInTx(
   tx: TxClient,
   workspaceId: number,
@@ -736,6 +741,7 @@ export async function createDraftVersion(
   }, { timeout: 30000 });
 }
 
+// ตรวจฉบับร่างและฉบับที่หน้าจอคาดว่าเผยแพร่อยู่ ก่อนสลับตัวชี้ฉบับเผยแพร่และบันทึกประวัติ
 export async function publishDraftVersion(
   root: PrismaClient,
   workspaceId: number,
@@ -872,6 +878,7 @@ export async function publishDraftVersion(
   }
 }
 
+// คัดลอก snapshot จากฉบับที่เคยเผยแพร่เป็นฉบับร่างใหม่ แล้วตรวจความเข้ากันได้กับข้อมูลปัจจุบัน
 export async function rollbackToVersionAsDraft(
   root: PrismaClient,
   workspaceId: number,
@@ -971,6 +978,7 @@ export async function rollbackToVersionAsDraft(
   }, { timeout: 30000 });
 }
 
+// อ่านฉบับที่ตัวชี้ publication ระบุ แล้วกรองรายการตามกลุ่มเรียนหรือครูเมื่อมีการส่งตัวกรอง
 export async function getPublishedTimetable(
   root: PrismaClient,
   workspaceId: number,
@@ -1032,6 +1040,7 @@ export async function getPublishedTimetable(
   };
 }
 
+// อ่าน snapshot ที่เผยแพร่สำหรับครูคนเดียว พร้อมสรุปจำนวนคาบรายวัน
 export async function getTeacherPublishedTimetable(
   root: PrismaClient,
   workspaceId: number,

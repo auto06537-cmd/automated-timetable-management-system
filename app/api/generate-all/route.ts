@@ -15,6 +15,7 @@ type GroupResult = {
   unplaced?: Awaited<ReturnType<typeof generateSchedule>>["unplaced"];
 };
 
+// API สร้างตารางหลายกลุ่ม จัดกลุ่มที่จับคู่ร่วมกันก่อน แล้วสรุปผลแยกตามกลุ่มเรียน
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

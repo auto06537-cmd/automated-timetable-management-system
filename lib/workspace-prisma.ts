@@ -21,6 +21,7 @@ function scopedWrite(data: Fields, workspaceId: number): Fields {
   return { ...data, workspaceId };
 }
 
+// ครอบ Prisma ให้ query ของ model ที่กำหนดถูกกรองหรือเติม workspaceId เพื่อแยกข้อมูลระหว่างชุดงาน
 export function workspacePrisma(workspaceId: number) {
   if (!Number.isSafeInteger(workspaceId) || workspaceId < 1) throw new Error("Invalid workspace");
   return rootPrisma.$extends({

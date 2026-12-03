@@ -4,6 +4,7 @@ import { prisma, type WorkspaceQueries } from "./workspace-prisma";
 import { isSubjectEligible, subjectYearMismatch, pairedRequirementMismatch, requiredPeriodsByGroup, requirementSignature } from "./group-subject-requirements";
 import { evaluateSubjectRoomPolicy, missingRequiredRooms, roomRuleSignature, type RoomRuleRow, type SubjectRoomPolicy } from "./room-rules";
 
+// สร้างตารางจากข้อกำหนดของแต่ละวิชาและทรัพยากร โดยแยกการวางแผนออกจากการบันทึก
 const DAYS = [1, 2, 3, 4, 5];
 
 interface Assignment {
@@ -39,6 +40,7 @@ function groupIdsFor(row: Assignment) {
   return row.sharedGroupId === undefined ? [row.classGroupId] : [row.classGroupId, row.sharedGroupId];
 }
 
+// โหลดข้อมูลกลุ่มเรียน ภาคเรียน วิชา ครู ห้อง และคาบ พร้อมเตรียมสถานะที่ใช้ตรวจว่าทรัพยากรว่างหรือไม่
 async function loadState(db: Db, targets: number[], requestedTermId?: number | null) {
   const allGroups = await db.classGroup.findMany({ include: { subjectRequirements: true } });
   const groups = allGroups.filter(group => targets.includes(group.id));
@@ -186,6 +188,7 @@ function shuffle<T>(items: readonly T[], random: () => number) {
   return copy;
 }
 
+// วางคาบตามจำนวนที่แต่ละกลุ่มต้องเรียน ตรวจข้อจำกัด และคืนรายการที่ยังจัดไม่ครบให้ผู้เรียกตัดสินใจ
 async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: number, termId?: number | null): Promise<Plan<AssignmentMap>> {
   const random = seed === undefined ? Math.random : generationRandom(seed);
   const state = await loadState(db, groupIds, termId);
@@ -314,6 +317,7 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
       return penalty;
     }
 
+    // ลองวันและช่วงคาบต่อเนื่องที่ว่าง โดยคำนึงถึงห้องที่บังคับใช้และกฎของกลุ่ม ครู และห้อง
     function place(size: number, mustUseRoomIds: readonly number[] = []) {
       blocked.clear();
       let fallback: { penalty: number; commit: () => void } | undefined;
@@ -426,11 +430,13 @@ async function generate(groupIds: number[], pairs: number[][], db: Db, seed?: nu
   return Object.assign(plan, { unplaced, requirements: state.signature, termId: state.termId });
 }
 
+// จุดเรียกสร้างตารางสำหรับกลุ่มเรียนเดียว โดยส่งผลและรายการคาบที่จัดไม่ครบกลับไปให้หน้าหรือ API
 export async function generateSchedule(classGroupId: number, db: Db = prisma, seed?: number, termId?: number | null) {
   const plan = await generate([classGroupId], [], db, seed, termId);
   return Object.assign(plan.get(classGroupId)!, { unplaced: plan.unplaced, requirements: plan.requirements, termId: plan.termId });
 }
 
+// ตรวจรูปแบบคู่กลุ่มเรียนก่อนส่งให้ตัวจัดตารางจัดวิชาที่เรียนร่วมกัน
 export async function generateSchedulePaired(pairs: number[][], db: Db = prisma, seed?: number, termId?: number | null) {
   const groupIds = pairs.flat();
   if (pairs.some((pair) => pair.length !== 2) || new Set(groupIds).size !== groupIds.length) {
@@ -447,6 +453,7 @@ export async function saveSchedule(classGroupId: number, assignments: PendingPla
   }), db);
 }
 
+// ตรวจแผนกับกฎและข้อมูลปัจจุบันอีกครั้งใน transaction แล้วจึงแทนที่/บันทึกคาบ เพื่อไม่บันทึกแผนเก่าหรือชนกัน
 export async function saveAllSchedules(plan: PendingPlan<AssignmentMap>, db = prisma, termId?: number | null) {
   if (plan.unplaced?.length) {
     const details = plan.unplaced.map((item) =>

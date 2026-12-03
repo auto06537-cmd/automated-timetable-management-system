@@ -9,6 +9,7 @@ import {
   type RoomRuleRow,
 } from "./room-rules";
 
+// การย้ายคาบมีขั้น preview เพื่อดูผลกระทบ และ confirm ที่ตรวจเงื่อนไขซ้ำก่อนบันทึกจริง
 type TxClient = Prisma.TransactionClient;
 
 const DAY_NAMES = ["", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์"];
@@ -150,6 +151,7 @@ type LoadedWorkspaceState = {
   activePublishedVersionId: number | null;
 };
 
+// โหลดตารางและกฎของ workspace/ภาคเรียนเดียวกัน พร้อม hash สำหรับตรวจว่าข้อมูลเปลี่ยนระหว่าง preview หรือไม่
 async function loadWorkspaceState(tx: TxClient, workspaceId: number, termId: number | null): Promise<LoadedWorkspaceState> {
   const [schedulesRaw, groups, periods, rooms, roomRules, teachers, teacherBusy, lockedSlots, subjects, groupReqs, activePub] =
     await Promise.all([
@@ -343,6 +345,7 @@ function areAdjacentPeriods(
   return second.periodNo === first.periodNo + 1 && first.endTime === second.startTime;
 }
 
+// ตรวจรายการย้ายทั้งชุดกับข้อจำกัดกลุ่ม ครู ห้อง คาบล็อก และกฎห้อง แล้วรวบรวมข้อขัดแย้งกับคำเตือน
 function evaluateMoveBatch(
   state: LoadedWorkspaceState,
   moves: ReplanMoveInput[],
@@ -704,6 +707,7 @@ function evaluateMoveBatch(
   };
 }
 
+// เมื่อย้ายตรง ๆ ชนคาบ จะค้นหาชุดการขยับคาบที่เกี่ยวข้องเพื่อเปิดตำแหน่งเป้าหมาย
 function generateAlternatives(
   state: LoadedWorkspaceState,
   sourceId: number,
@@ -930,6 +934,7 @@ function generateAlternatives(
   }));
 }
 
+// จำลองการย้ายโดยไม่บันทึกฐานข้อมูล ส่ง conflict แผนตรง/ทางเลือก และ stateHash ให้หน้าจอใช้ยืนยัน
 export async function previewScheduleMove(
   root: PrismaClient,
   workspaceId: number,
@@ -1051,6 +1056,7 @@ function isTransientLockError(error: unknown): boolean {
   return false;
 }
 
+// ยืนยันการย้ายใน transaction: ตรวจ idempotency/hash และกฎปัจจุบัน, ปรับคาบ, แล้วสร้างฉบับร่างพร้อมประวัติ
 export async function confirmScheduleReplan(
   root: PrismaClient,
   workspaceId: number,

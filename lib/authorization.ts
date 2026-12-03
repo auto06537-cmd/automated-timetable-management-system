@@ -15,6 +15,7 @@ export type WorkspacePermission =
 
 // Admin/member workspace permissions are kept separate from teacher self-service (`teacher:read_own`).
 // Viewer cannot write or read draft timetables/management APIs until published versions exist in Phase 6.
+// ตารางนี้กำหนดสิทธิ์ของแต่ละบทบาท; endpoint ต้องขอ permission จากรายการนี้ก่อนทำงาน
 const ROLE_PERMISSIONS: Record<WorkspaceRole, ReadonlySet<WorkspacePermission>> = {
   LEGACY_ADMIN: new Set(["workspace:manage", "workspace:write", "workspace:read_draft", "workspace:read"]),
   OWNER: new Set(["workspace:manage", "workspace:write", "workspace:read_draft", "workspace:read"]),
@@ -57,6 +58,7 @@ function deny(message: string, status: number, extraHeaders?: Record<string, str
   };
 }
 
+// ตรวจ session, ต้นทางคำขอ, workspace และ permission แล้วคืน Prisma ที่จำกัดข้อมูลอยู่ใน workspace นั้น
 export async function authorizeWorkspaceAccess(
   req: NextRequest,
   permission: WorkspacePermission,
@@ -206,6 +208,7 @@ export async function authorizeWorkspaceAccess(
   }
 }
 
+// เลือกสิทธิ์อ่านหรือเขียนตาม HTTP method สำหรับ API ที่ทำงานกับชุดงานปัจจุบัน
 export async function resolveBusinessWorkspace(req: NextRequest) {
   const method = req.method ?? "GET";
   const permission: WorkspacePermission = method === "GET" || method === "HEAD" ? "workspace:read_draft" : "workspace:write";

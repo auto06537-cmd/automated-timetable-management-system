@@ -20,6 +20,7 @@ export type UserWorkspaceSession = {
   teacherId: number | null;
 };
 
+// ตรวจ session ผู้ดูแลจาก token hash และคืน workspace ที่ใช้ได้ หรือชุดงานเดิมในช่วงเปลี่ยนผ่าน
 export async function getWorkspaceSession(req: SessionCookies) {
   const tokenHash = requestTokenHash(req);
   if (!tokenHash) return null;
@@ -37,6 +38,7 @@ export async function getWorkspaceSession(req: SessionCookies) {
   return { tokenHash, adminId: session.adminId, active };
 }
 
+// ตรวจ session ผู้ดูแล/ผู้ใช้ และหาระดับสมาชิกหรือบัญชีครูใน workspace ที่เลือก
 export async function getAuthenticatedSession(req: SessionCookies): Promise<AdminWorkspaceSession | UserWorkspaceSession | null> {
   const adminTokenHash = requestTokenHash(req);
   const userTokenHash = requestUserTokenHash?.(req) ?? null;

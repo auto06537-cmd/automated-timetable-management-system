@@ -11,6 +11,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// ตรวจสิทธิ์และตำแหน่งปลายทาง ก่อนคืนผล preview โดยยังไม่แก้ตารางในฐานข้อมูล
 export async function POST(req: NextRequest) {
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
   if (!authz.ok) return authz.error;

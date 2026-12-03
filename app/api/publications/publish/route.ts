@@ -11,6 +11,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// รับคำสั่งเผยแพร่ฉบับร่าง ตรวจ permission และฉบับปัจจุบันก่อนเรียก publication service
 export async function POST(req: NextRequest) {
   // Only Owner and Legacy Admin can publish; Editor receives 403.
   const authz = await authorizeWorkspaceAccess(req, "workspace:manage");

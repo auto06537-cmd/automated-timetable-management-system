@@ -11,6 +11,7 @@ function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+// รับฉบับประวัติที่เลือกเพื่อสร้างร่างย้อนกลับ; การเผยแพร่ร่างเป็นอีกขั้นตอนหนึ่ง
 export async function POST(req: NextRequest) {
   // Owner, Editor, and Legacy Admin can create a rollback draft; active publication changes only on publish.
   const authz = await authorizeWorkspaceAccess(req, "workspace:write");
